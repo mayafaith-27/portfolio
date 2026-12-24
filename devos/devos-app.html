@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&amp;display=block" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #E3DED2; color: #24261E; font-family: 'Instrument Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: #4A5730; } a:hover { color: #24261E; }
+button, input, textarea { font-family: inherit; }
+:focus-visible { outline: 2px solid #5C6B3C; outline-offset: 2px; }
+input::placeholder, textarea::placeholder { color: #A8A495; }
+* { scrollbar-width: none; } *::-webkit-scrollbar { display: none; }
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:48px;padding:32px 20px">
+
+<div style="width:280px;display:flex;flex-direction:column;gap:6px">
+  <span style="font-family:Newsreader,serif;font-size:36px;font-weight:500;line-height:1">Devos</span>
+  <span style="font-size:14px;color:#6B6A60;line-height:1.45;padding-bottom:14px">Private devotional journal. Share chosen reflections with small groups.</span>
+  <span style="font-size:12px;font-weight:600;letter-spacing:.08em;color:#6B6A60;padding-bottom:2px">TRY A FLOW</span>
+  <sc-for list="{{ flows }}" as="f" hint-placeholder-count="8">
+    <button onClick="{{ f.go }}" style="display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 10px;border:none;border-radius:14px;background:{{ f.bg }};text-align:left;cursor:pointer;color:#24261E">
+      <span style="width:24px;height:24px;flex:none;border-radius:999px;background:#2F3A24;color:#FFFDF8;display:grid;place-items:center;font-size:12px;font-weight:600">{{ f.n }}</span>
+      <span style="font-size:14px;font-weight:600">{{ f.label }}</span>
+    </button>
+  </sc-for>
+  <sc-if value="{{ hasHint }}"><div style="margin-top:6px;padding:12px 14px;border-radius:14px;background:#FFFDF8;font-size:13px;line-height:1.45;color:#4A4A40">{{ hint }}</div></sc-if>
+  <sc-if value="{{ showApprove }}"><button onClick="{{ simApprove }}" style="margin-top:6px;height:44px;border:1.5px dashed #8A887A;border-radius:14px;background:transparent;font-size:14px;font-weight:600;color:#2F3A24;cursor:pointer">Simulate: admin approves</button></sc-if>
+  <span style="font-size:12px;font-weight:600;letter-spacing:.08em;color:#6B6A60;padding:16px 0 2px">SIMULATE STATE</span>
+  <div style="display:flex;flex-wrap:wrap;gap:6px">
+    <sc-for list="{{ sims }}" as="o" hint-placeholder-count="4"><button onClick="{{ o.pick }}" style="height:34px;padding:0 12px;border:none;border-radius:999px;background:{{ o.bg }};color:{{ o.fg }};font-size:13px;font-weight:600;cursor:pointer">{{ o.label }}</button></sc-for>
+  </div>
+</div>
+
+<div style="width:390px;height:844px;flex:none;border-radius:48px;overflow:hidden;background:#F5F1E8;box-shadow:0 0 0 10px #1E2118,0 30px 60px rgba(30,33,24,.28);display:flex;flex-direction:column;position:relative">
+  <div style="height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0;font-size:15px;font-weight:600"><span>9:41</span><span style="font-family:'Material Symbols Rounded';font-size:18px">{{ signalIcon }}</span></div>
+  <sc-if value="{{ isOffline }}"><div role="status" style="flex:none;display:flex;align-items:center;gap:8px;padding:8px 20px;background:#FBEBD0;color:#5A3A0E;font-size:13px"><span style="font-family:'Material Symbols Rounded';font-size:18px">cloud_off</span>Offline. Changes save on this device.</div></sc-if>
+
+  <div ref="{{ scrollRef }}" style="flex:1;min-height:0;overflow-y:auto;position:relative">
+
+    <sc-if value="{{ isLoading }}">
+      <div aria-busy="true" style="display:flex;flex-direction:column;gap:14px;padding:16px 20px">
+        <span style="width:55%;height:34px;border-radius:10px;background:#E6E0D2"></span>
+        <span style="width:35%;height:14px;border-radius:7px;background:#ECE6D8"></span>
+        <span style="height:150px;border-radius:24px;background:#ECE6D8"></span>
+        <span style="height:68px;border-radius:18px;background:#ECE6D8"></span>
+        <span style="height:68px;border-radius:18px;background:#ECE6D8"></span>
+        <span style="height:68px;border-radius:18px;background:#ECE6D8"></span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ v.home }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:22px;padding:10px 20px 28px">
+        <div style="display:flex;align-items:flex-start;gap:12px">
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;color:#6B6A60">Thursday, November 12</span><h1 style="margin:0;font-family:Newsreader,serif;font-size:32px;font-weight:500;line-height:1.1">Good evening, Hannah</h1></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:24px;background:#FFFDF8;box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 24px rgba(47,58,36,.07)">
+          <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:12px;font-weight:600;letter-spacing:.08em;color:#5C6B3C">TODAY</span><sc-if value="{{ hasStreak }}"><span style="display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:#8A5410"><span style="font-family:'Material Symbols Rounded';font-size:18px;color:#D98B2B;font-variation-settings:'FILL' 1">local_fire_department</span>{{ streakLine }}</span></sc-if></div>
+          <sc-if value="{{ wroteToday }}">
+            <span style="font-family:Newsreader,serif;font-size:26px;line-height:1.15">{{ todayTitle }}</span>
+            <span style="font-size:14px;color:#6B6A60">{{ todayShare }}</span>
+            <button onClick="{{ openToday }}" style="align-self:flex-start;height:44px;padding:0 18px;border:none;border-radius:999px;background:#ECE6D8;color:#2F3A24;font-size:15px;font-weight:600;cursor:pointer">Open reflection</button>
+          </sc-if>
+          <sc-if value="{{ notWroteToday }}" hint-placeholder-val="{{ true }}">
+            <span style="font-family:Newsreader,serif;font-size:26px;line-height:1.2;text-wrap:pretty">What is God showing you today?</span>
+            <span style="font-size:14px;color:#6B6A60;line-height:1.5;text-wrap:pretty">Read wherever you are in Scripture, then write what stays with you. Private unless you share it.</span>
+            <button onClick="{{ newReflection }}" style="height:52px;border:none;border-radius:999px;background:#2F3A24;color:#FFFDF8;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:20px">edit</span>{{ writeLabel }}</button>
+          </sc-if>
+          <div style="display:flex;justify-content:space-between;padding-top:6px;border-top:1px solid #F0EBDF">
+            <sc-for list="{{ week }}" as="d" hint-placeholder-count="7">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:10px">
+                <span style="font-size:12px;color:{{ d.lc }};font-weight:{{ d.fw }}">{{ d.l }}</span>
+                <span style="width:10px;height:10px;border-radius:999px;background:{{ d.dot }};box-shadow:{{ d.ring }}"></span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <sc-if value="{{ hasGroupNew }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ goGroupsTab }}" style="display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px;border:none;border-radius:20px;background:#FFFDF8;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 20px rgba(47,58,36,.05);text-align:left;cursor:pointer;color:#24261E">
+            <span style="display:flex;flex:none"><sc-for list="{{ groupAvs }}" as="a" hint-placeholder-count="2"><span style="width:32px;height:32px;margin-left:{{ a.ml }};border-radius:999px;background:{{ a.bg }};color:{{ a.fg }};display:grid;place-items:center;font-size:13px;font-weight:600;box-shadow:0 0 0 2px #FFFDF8">{{ a.initial }}</span></sc-for></span>
+            <span style="flex:1;min-width:0;font-size:15px;font-weight:600">{{ groupLine }}</span>
+            <span style="font-family:'Material Symbols Rounded';font-size:22px;color:#8A887A">chevron_right</span>
+          </button>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ v.journal }}">
+      <div style="display:flex;flex-direction:column;gap:14px;padding:10px 20px 28px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <h1 style="flex:1;margin:0;font-family:Newsreader,serif;font-size:32px;font-weight:500">Journal</h1>
+          <button aria-label="New reflection" onClick="{{ newReflection }}" style="width:44px;height:44px;border:none;border-radius:999px;background:#2F3A24;color:#FFFDF8;font-family:'Material Symbols Rounded';font-size:22px;cursor:pointer">add</button>
+        </div>
+        <label style="display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;border-radius:999px;background:#FFFDF8;box-shadow:0 1px 0 rgba(0,0,0,.04),0 4px 14px rgba(47,58,36,.05)">
+          <span style="font-family:'Material Symbols Rounded';font-size:20px;color:#8A887A">search</span>
+          <input aria-label="Search reflections" value="{{ q }}" onChange="{{ onQ }}" placeholder="Search titles, scripture, words" style="flex:1;min-width:0;height:100%;border:none;background:transparent;font-size:15px;color:#24261E;outline:none" />
+        </label>
+        <div style="display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:0 20px">
+          <sc-for list="{{ jFilters }}" as="f" hint-placeholder-count="4"><button onClick="{{ f.pick }}" style="flex:none;height:40px;padding:0 14px;border:none;border-radius:999px;background:{{ f.bg }};color:{{ f.fg }};font-size:14px;font-weight:600;cursor:pointer">{{ f.label }}</button></sc-for>
+        </div>
+        <sc-if value="{{ jHasRows }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;border-radius:20px;background:#FFFDF8;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 20px rgba(47,58,36,.05);overflow:hidden">
+            <sc-for list="{{ jRows }}" as="r" hint-placeholder-count="4">
+              <div style="display:flex;align-items:center;gap:2px;padding:4px 10px 4px 2px;border-top:{{ r.border }}">
+                <button aria-label="{{ r.favLabel }}" onClick="{{ r.toggleFav }}" style="width:44px;height:44px;flex:none;border:none;background:transparent;color:{{ r.starColor }};font-family:'Material Symbols Rounded';font-size:22px;font-variation-settings:'FILL' {{ r.fill }};cursor:pointer">star</button>
+                <button onClick="{{ r.open }}" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:10px 4px;border:none;background:transparent;text-align:left;cursor:pointer;color:#24261E">
+                  <span style="max-width:100%;font-family:Newsreader,serif;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.title }}</span>
+                  <span style="max-width:100%;font-size:13px;color:#6B6A60;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.meta }}</span>
+                </button>
+                <span title="{{ r.tagTitle }}" style="flex:none;display:flex;align-items:center;gap:4px;height:26px;padding:0 9px;border-radius:999px;background:{{ r.tagBg }};color:{{ r.tagFg }};font-size:12px;font-weight:600"><span style="font-family:'Material Symbols Rounded';font-size:15px">{{ r.tagIcon }}</span>{{ r.tag }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ jEmpty }}">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:40px 24px;border-radius:20px;border:1.5px dashed #CFC8B7;text-align:center">
+            <span style="font-family:Newsreader,serif;font-size:22px">{{ jEmptyTitle }}</span>
+            <span style="font-size:14px;color:#6B6A60;line-height:1.45">{{ jEmptySub }}</span>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ v.editor }}">
+      <div style="display:flex;flex-direction:column;min-height:100%;padding:4px 16px 0">
+        <div style="display:flex;align-items:center;gap:8px">
+          <button aria-label="Close" onClick="{{ back }}" style="width:44px;height:44px;flex:none;border:none;border-radius:999px;background:#ECE6D8;color:#24261E;font-family:'Material Symbols Rounded';font-size:22px;cursor:pointer">close</button>
+          <span style="flex:1"></span>
+          <span role="status" style="display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:{{ ed.pillBg }};color:{{ ed.pillFg }};font-size:13px;font-weight:600"><span style="font-family:'Material Symbols Rounded';font-size:16px">{{ ed.pillIcon }}</span>{{ ed.pill }}</span>
+          <sc-if value="{{ ed.failed }}"><button onClick="{{ ed.retry }}" style="height:32px;padding:0 12px;border:none;border-radius:999px;background:#2F3A24;color:#FFFDF8;font-size:13px;font-weight:600;cursor:pointer">Retry</button></sc-if>
+        </div>
+        <sc-if value="{{ ed.recovered }}"><div style="display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 14px;border-radius:14px;background:#E3E8D3;color:#2F3A24;font-size:13px"><span style="font-family:'Material Symbols Rounded';font-size:18px">history</span>Draft restored. Pick up where you left off.</div></sc-if>
+        <sc-if value="{{ ed.isFork }}"><div style="display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 14px;border-radius:14px;background:#F0EBDF;color:#4A4A40;font-size:13px"><span style="font-family:'Material Symbols Rounded';font-size:18px;color:#5C6B3C">reply</span>Responding to {{ ed.forkLabel }}</div></sc-if>
+        <span style="padding:20px 4px 0;font-family:Newsreader,serif;font-size:26px;line-height:1.2;text-wrap:pretty">What is God showing you today?</span>
+        <label style="flex:1;display:flex;flex-direction:column;padding:8px 4px 8px">
+          <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Reflection</span>
+          <textarea value="{{ ed.body }}" onChange="{{ ed.onBody }}" placeholder="Write what stays with you…" style="flex:1;min-height:240px;border:none;background:transparent;font-family:Newsreader,serif;font-size:19px;line-height:1.6;color:#24261E;resize:none;outline:none"></textarea>
+        </label>
+        <sc-if value="{{ ed.hasError }}"><span role="alert" style="display:flex;align-items:center;gap:6px;padding:0 4px 6px;font-size:14px;color:#A4442E"><span style="font-family:'Material Symbols Rounded';font-size:18px">error</span>{{ ed.error }}</span></sc-if>
+        <sc-if value="{{ ed.less }}" hint-placeholder-val="{{ true }}"><button onClick="{{ ed.toggleMore }}" style="align-self:flex-start;height:44px;padding:0 4px;border:none;background:transparent;color:#4A5730;font-size:14px;font-weight:600;display:flex;align-items:center;gap:4px;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:18px">add</span>Add verse or title</button></sc-if>
+        <sc-if value="{{ ed.more }}">
+          <div style="display:flex;flex-direction:column;padding:0 4px 8px;border-top:1px solid #E6E0D2">
+            <input aria-label="Scripture" value="{{ ed.scripture }}" onChange="{{ ed.onScripture }}" placeholder="Verse, e.g. Psalm 46:10" style="height:48px;border:none;border-bottom:1px solid #E6E0D2;background:transparent;font-size:16px;color:#24261E;outline:none" />
+            <input aria-label="Title" value="{{ ed.title }}" onChange="{{ ed.onTitle }}" placeholder="Title" style="height:48px;border:none;background:transparent;font-family:Newsreader,serif;font-size:20px;color:#24261E;outline:none" />
+          </div>
+        </sc-if>
+        <div style="position:sticky;bottom:0;margin:0 -16px;padding:12px 16px 30px;background:#F5F1E8;border-top:1px solid #E6E0D2;display:flex;flex-direction:column;gap:12px">
+          <button onClick="{{ ed.publish }}" style="height:56px;border:none;border-radius:999px;background:{{ ed.btnBg }};color:#FFFDF8;font-size:16px;font-weight:600;cursor:pointer">{{ ed.publishLabel }}</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ v.amen }}">
+      <div style="display:flex;flex-direction:column;min-height:100%;padding:24px 28px 30px">
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;text-align:center">
+          <span style="font-family:'Material Symbols Rounded';font-size:60px;color:#D98B2B;font-variation-settings:'FILL' 1">local_fire_department</span>
+          <span style="font-family:Newsreader,serif;font-size:40px;line-height:1.05">{{ streakLine }}</span>
+          <span style="font-size:15px;color:#6B6A60">Saved to your journal.</span>
+          <div style="display:flex;gap:14px;padding-top:10px">
+            <sc-for list="{{ week }}" as="d" hint-placeholder-count="7">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="font-size:12px;color:{{ d.lc }};font-weight:{{ d.fw }}">{{ d.l }}</span><span style="width:10px;height:10px;border-radius:999px;background:{{ d.dot }};box-shadow:{{ d.ring }}"></span></div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-if value="{{ hasGroups }}" hint-placeholder-val="{{ true }}">
+            <span style="font-size:15px;text-align:center;color:#4A4A40;padding-bottom:4px">Share it with your group?</span>
+            <button onClick="{{ amShare }}" style="height:56px;border:none;border-radius:999px;background:#2F3A24;color:#FFFDF8;font-size:16px;font-weight:600;cursor:pointer">Share with group</button>
+          </sc-if>
+          <button onClick="{{ amSkip }}" style="height:52px;border:none;border-radius:999px;background:#ECE6D8;color:#2F3A24;font-size:15px;font-weight:600;cursor:pointer">{{ amSkipLabel }}</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ v.entry }}">
+      <div style="display:flex;flex-direction:column;gap:16px;padding:4px 20px 24px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <button aria-label="Back" onClick="{{ back }}" style="width:44px;height:44px;flex:none;border:none;border-radius:999px;background:#ECE6D8;color:#24261E;font-family:'Material Symbols Rounded';font-size:22px;cursor:pointer">arrow_back</button>
+          <span style="flex:1;font-size:14px;color:#6B6A60;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ en.context }}</span>
+          <sc-if value="{{ en.isOwner }}">
+            <button aria-label="{{ en.favLabel }}" onClick="{{ en.toggleFav }}" style="width:44px;height:44px;flex:none;border:none;border-radius:999px;background:#ECE6D8;color:{{ en.starColor }};font-family:'Material Symbols Rounded';font-size:22px;font-variation-settings:'FILL' {{ en.fill }};cursor:pointer">star</button>
+            <button aria-label="Delete reflection" onClick="{{ en.del }}" style="width:44px;height:44px;flex:none;border:none;border-radius:999px;background:#ECE6D8;color:#24261E;font-family:'Material Symbols Rounded';font-size:22px;cursor:pointer">delete</button>
+          </sc-if>
+        </div>
+        <article style="display:flex;flex-direction:column;gap:12px">
+          <sc-if value="{{ en.hasScripture }}"><span style="font-size:12px;font-weight:600;letter-spacing:.08em;color:#5C6B3C">{{ en.scriptureCaps }}</span></sc-if>
+          <h1 style="margin:0;font-family:Newsreader,serif;font-size:34px;font-weight:500;line-height:1.1;text-wrap:pretty">{{ en.title }}</h1>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="width:28px;height:28px;border-radius:999px;background:{{ en.bg }};color:{{ en.fg }};display:grid;place-items:center;font-size:12px;font-weight:600">{{ en.initial }}</span>
+            <span style="font-size:14px;font-weight:600">{{ en.author }}</span><span style="font-size:14px;color:#6B6A60">{{ en.date }}</span>
+          </div>
+          <sc-if value="{{ en.isFork }}"><span style="display:flex;align-items:center;gap:6px;font-size:13px;color:#6B6A60"><span style="font-family:'Material Symbols Rounded';font-size:17px;color:#5C6B3C">reply</span>In response to {{ en.forkLabel }}</span></sc-if>
+          <sc-for list="{{ en.paras }}" as="pg" hint-placeholder-count="2"><p style="margin:0;font-family:Newsreader,serif;font-size:19px;line-height:1.6;text-wrap:pretty">{{ pg.t }}</p></sc-for>
+        </article>
+        <sc-if value="{{ en.isOwner }}">
+          <div style="display:flex;gap:8px">
+            <button onClick="{{ en.edit }}" style="flex:1;height:48px;border:none;border-radius:999px;background:#ECE6D8;color:#2F3A24;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:19px">edit</span>Edit</button>
+            <button onClick="{{ en.openShare }}" style="flex:1;height:48px;border:none;border-radius:999px;background:#2F3A24;color:#FFFDF8;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:19px">group_add</span>Share</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:#F0EBDF;font-size:14px;color:#4A4A40"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#5C6B3C">{{ en.shareIcon }}</span><span style="flex:1;line-height:1.4">{{ en.shareLine }}</span></div>
+        </sc-if>
+        <sc-if value="{{ en.notOwner }}">
+          <button onClick="{{ en.fork }}" style="height:48px;border:none;border-radius:999px;background:#ECE6D8;color:#2F3A24;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:19px">reply</span>Respond with your own reflection</button>
+        </sc-if>
+
+        <sc-if value="{{ en.hasDiscussion }}">
+          <div style="display:flex;flex-direction:column;gap:14px;padding-top:14px;border-top:1px solid #E6E0D2">
+            <div style="display:flex;align-items:center;gap:8px">
+              <h2 style="flex:1;margin:0;font-family:Newsreader,serif;font-size:22px;font-weight:500">Discussion</h2>
+              <span style="display:flex;align-items:center;gap:4px;font-size:13px;color:#6B6A60"><span style="font-family:'Material Symbols Rounded';font-size:17px">visibility</span>{{ en.seenLine }}</span>
+            </div>
+            <sc-if value="{{ en.multiGroup }}">
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <sc-for list="{{ en.groupTabs }}" as="t" hint-placeholder-count="2"><button onClick="{{ t.pick }}" style="height:36px;padding:0 12px;border:none;border-radius:999px;background:{{ t.bg }};color:{{ t.fg }};font-size:13px;font-weight:600;cursor:pointer">{{ t.name }}</button></sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ en.noComments }}"><span style="font-size:14px;color:#6B6A60">No comments yet in {{ en.groupName }}.</span></sc-if>
+            <sc-for list="{{ en.comments }}" as="c" hint-placeholder-count="2">
+              <div style="display:flex;gap:10px">
+                <span style="width:30px;height:30px;flex:none;border-radius:999px;background:{{ c.bg }};color:{{ c.fg }};display:grid;place-items:center;font-size:12px;font-weight:600">{{ c.initial }}</span>
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+                  <span style="font-size:13px"><strong style="font-weight:600">{{ c.who }}</strong> <span style="color:#6B6A60">{{ c.time }}</span></span>
+                  <span style="font-size:15px;line-height:1.45;overflow-wrap:anywhere"><sc-for list="{{ c.parts }}" as="pt" hint-placeholder-count="1"><sc-if value="{{ pt.m }}"><span style="color:#4A5730;font-weight:600">{{ pt.t }}</span></sc-if><sc-if value="{{ pt.plain }}">{{ pt.t }}</sc-if></sc-for></span>
+                  <sc-if value="{{ c.mine }}"><div style="display:flex;gap:4px;margin-left:-8px"><button onClick="{{ c.edit }}" style="height:32px;padding:0 8px;border:none;background:transparent;color:#6B6A60;font-size:13px;font-weight:600;cursor:pointer">Edit</button><button onClick="{{ c.del }}" style="height:32px;padding:0 8px;border:none;background:transparent;color:#6B6A60;font-size:13px;font-weight:600;cursor:pointer">Delete</button></div></sc-if>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ v.groups }}">
+      <div style="display:flex;flex-direction:column;gap:14px;padding:10px 20px 28px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <h1 style="flex:1;margin:0;font-family:Newsreader,serif;font-size:32px;font-weight:500">Groups</h1>
+          <button onClick="{{ openCreate }}" style="height:44px;padding:0 16px 0 12px;border:none;border-radius:999px;background:#2F3A24;color:#FFFDF8;font-size:14px;font-weight:600;display:flex;align-items:center;gap:4px;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:20px">add</span>New group</button>
+        </div>
+        <sc-for list="{{ groupRows }}" as="g" hint-placeholder-count="2">
+          <button onClick="{{ g.open }}" style="display:flex;align-items:center;gap:14px;padding:16px;border:none;border-radius:20px;background:#FFFDF8;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 20px rgba(47,58,36,.05);text-align:left;cursor:pointer;color:#24261E">
+            <span style="width:48px;height:48px;flex:none;border-radius:14px;background:#E3E8D3;color:#4A5730;display:grid;place-items:center;font-family:Newsreader,serif;font-size:22px">{{ g.initial }}</span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:600">{{ g.name }}</span><span style="font-size:13px;color:#6B6A60">{{ g.sub }}</span><span style="font-size:13px;color:#6B6A60">{{ g.last }}</span></span>
+            <sc-if value="{{ g.hasNew }}"><span style="flex:none;padding:3px 8px;border-radius:999px;background:#FBEBD0;color:#8A5410;font-size:12px;font-weight:600">{{ g.newCount }} new</span></sc-if>
+          </button>
+        </sc-for>
+        <sc-if value="{{ hasPending }}">
+          <h2 style="margin:8px 0 0;font-size:12px;font-weight:600;letter-spacing:.08em;color:#6B6A60">WAITING FOR APPROVAL</h2>
+          <sc-for list="{{ pendingRows }}" as="g" hint-placeholder-count="1">
+            <div style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;border:1.5px dashed #CFC8B7">
+              <span style="width:48px;height:48px;flex:none;border-radius:14px;background:#ECE6D8;color:#6B6A60;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:22px">hourglass_top</span>
+              <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:600">{{ g.name }}</span><span style="font-size:13px;color:#6B6A60">Requested today · an admin will review</span></span>
+            </div>
+          </sc-for>
+        </sc-if>
+        <sc-if value="{{ noGroups }}">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:36px 24px;border-radius:20px;border:1.5px dashed #CFC8B7;text-align:center"><span style="font-family:Newsreader,serif;font-size:22px">No groups yet</span><span style="font-size:14px;color:#6B6A60">Start one, or open an invite link from a friend.</span></div>
+        </sc-if>
+        <div style="display:flex;gap:10px;padding:14px 4px 0;font-size:13px;line-height:1.5;color:#6B6A60"><span style="font-family:'Material Symbols Rounded';font-size:18px;color:#5C6B3C">lock</span><span>Groups are private and invite-only. Members only see the reflections you choose to share with that group.</span></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ v.group }}">
+      <div style="display:flex;flex-direction:column;gap:16px;padding:4px 20px 28px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <button aria-label="Back" onClick="{{ back }}" style="width:44px;height:44px;flex:none;border:none;border-radius:999px;background:#ECE6D8;color:#24261E;font-family:'Material Symbols Rounded';font-size:22px;cursor:pointer">arrow_back</button>
+          <span style="flex:1"></span>
+          <button aria-label="Group settings" onClick="{{ gr.openSettings }}" style="width:44px;height:44px;flex:none;border:none;border-radius:999px;background:#ECE6D8;color:#24261E;font-family:'Material Symbols Rounded';font-size:22px;cursor:pointer">settings</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-family:Newsreader,serif;font-size:34px;font-weight:500;line-height:1.1">{{ gr.name }}</h1><span style="font-size:14px;color:#6B6A60">{{ gr.sub }}</span></div>
+        <div role="tablist" style="display:flex;padding:4px;border-radius:999px;background:#ECE6D8">
+          <button role="tab" onClick="{{ gr.setFeed }}" style="flex:1;height:40px;border:none;border-radius:999px;background:{{ gr.feedBg }};color:#24261E;font-size:14px;font-weight:600;cursor:pointer">Reflections</button>
+          <button role="tab" onClick="{{ gr.setMembers }}" style="flex:1;height:40px;border:none;border-radius:999px;background:{{ gr.memBg }};color:#24261E;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">Members<sc-if value="{{ gr.hasReq }}"><span style="min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#D98B2B;color:#FFFDF8;font-size:11px;display:grid;place-items:center">{{ gr.reqCount }}</span></sc-if></button>
+        </div>
+
+        <sc-if value="{{ gr.isFeed }}">
+          <button onClick="{{ gr.openPick }}" style="height:52px;border:none;border-radius:999px;background:#2F3A24;color:#FFFDF8;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:20px">ios_share</span>Share a reflection</button>
+          <sc-if value="{{ gr.feedEmpty }}"><div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:36px 24px;border-radius:20px;border:1.5px dashed #CFC8B7;text-align:center"><span style="font-family:Newsreader,serif;font-size:22px">Nothing shared yet</span><span style="font-size:14px;color:#6B6A60;line-height:1.45">When someone shares a reflection with this group, it shows up here.</span></div></sc-if>
+          <sc-for list="{{ gr.feed }}" as="p" hint-placeholder-count="2">
+            <button onClick="{{ p.open }}" style="display:flex;flex-direction:column;gap:8px;padding:18px;border:none;border-radius:22px;background:#FFFDF8;box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 24px rgba(47,58,36,.06);text-align:left;cursor:pointer;color:#24261E">
+              <span style="display:flex;align-items:center;gap:8px;width:100%"><span style="width:28px;height:28px;flex:none;border-radius:999px;background:{{ p.bg }};color:{{ p.fg }};display:grid;place-items:center;font-size:12px;font-weight:600">{{ p.initial }}</span><span style="font-size:13px;font-weight:600">{{ p.author }}</span><span style="flex:1;font-size:13px;color:#6B6A60">{{ p.date }}</span><sc-if value="{{ p.isNew }}"><span style="padding:3px 8px;border-radius:999px;background:#FBEBD0;color:#8A5410;font-size:12px;font-weight:600">New</span></sc-if></span>
+              <span style="font-family:Newsreader,serif;font-size:22px;line-height:1.2">{{ p.title }}</span>
+              <sc-if value="{{ p.hasScripture }}"><span style="font-size:12px;font-weight:600;letter-spacing:.08em;color:#5C6B3C">{{ p.scriptureCaps }}</span></sc-if>
+              <span style="font-family:Newsreader,serif;font-size:16px;line-height:1.5;color:#4A4A40;text-wrap:pretty">{{ p.excerpt }}</span>
+              <span style="display:flex;gap:14px;padding-top:4px;font-size:13px;color:#6B6A60"><span style="display:flex;align-items:center;gap:4px"><span style="font-family:'Material Symbols Rounded';font-size:17px">visibility</span>{{ p.seen }}</span><span style="display:flex;align-items:center;gap:4px"><span style="font-family:'Material Symbols Rounded';font-size:17px">chat_bubble</span>{{ p.comments }}</span></span>
+            </button>
+          </sc-for>
+        </sc-if>
+
+        <sc-if value="{{ gr.isMembers }}">
+          <div style="display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:20px;background:#FFFDF8;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 20px rgba(47,58,36,.05)">
+            <span style="font-size:15px;font-weight:600">Invite link</span>
+            <sc-if value="{{ gr.linkOn }}">
+              <span style="font-family:ui-monospace,monospace;font-size:14px;padding:10px 12px;border-radius:10px;background:#F5F1E8">devos.app/j/{{ gr.code }}</span>
+              <span style="font-size:13px;color:#6B6A60;line-height:1.4">Expires {{ gr.exp }}. Everyone who uses it needs admin approval.</span>
+              <div style="display:flex;gap:8px">
+                <button onClick="{{ gr.copy }}" style="flex:1;height:44px;border:none;border-radius:999px;background:#2F3A24;color:#FFFDF8;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:18px">content_copy</span>Copy link</button>
+                <sc-if value="{{ gr.isAdmin }}"><button onClick="{{ gr.revoke }}" style="height:44px;padding:0 16px;border:none;border-radius:999px;background:#ECE6D8;color:#2F3A24;font-size:14px;font-weight:600;cursor:pointer">Turn off</button></sc-if>
+              </div>
+            </sc-if>
+            <sc-if value="{{ gr.linkOff }}">
+              <span style="font-size:13px;color:#6B6A60;line-height:1.4">The invite link is off. No one new can request to join.</span>
+              <sc-if value="{{ gr.isAdmin }}"><button onClick="{{ gr.newLink }}" style="height:44px;border:none;border-radius:999px;background:#ECE6D8;color:#2F3A24;font-size:14px;font-weight:600;cursor:pointer">Create new link</button></sc-if>
+            </sc-if>
+          </div>
+          <sc-if value="{{ gr.showReq }}">
+            <h2 style="margin:6px 0 0;font-size:12px;font-weight:600;letter-spacing:.08em;color:#6B6A60">JOIN REQUESTS</h2>
+            <sc-for list="{{ gr.requests }}" as="r" hint-placeholder-count="1">
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:18px;background:#FBF3E4">
+                <span style="width:36px;height:36px;flex:none;border-radius:999px;background:{{ r.bg }};color:{{ r.fg }};display:grid;place-items:center;font-size:14px;font-weight:600">{{ r.initial }}</span>
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:15px;font-weight:600">{{ r.name }}</span><span style="font-size:12px;color:#6B6A60">{{ r.when }}</span></span>
+                <button aria-label="Decline" onClick="{{ r.decline }}" style="width:44px;height:44px;flex:none;border:none;border-radius:999px;background:#ECE6D8;color:#24261E;font-family:'Material Symbols Rounded';font-size:20px;cursor:pointer">close</button>
+                <button onClick="{{ r.approve }}" style="height:44px;padding:0 16px;flex:none;border:none;border-radius:999px;background:#2F3A24;color:#FFFDF8;font-size:14px;font-weight:600;cursor:pointer">Approve</button>
+              </div>
+            </sc-for>
+          </sc-if>
+          <h2 style="margin:6px 0 0;font-size:12px;font-weight:600;letter-spacing:.08em;color:#6B6A60">{{ gr.memberCount }} MEMBERS</h2>
+          <div style="display:flex;flex-direction:column;border-radius:20px;background:#FFFDF8;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 20px rgba(47,58,36,.05);overflow:hidden">
+            <sc-for list="{{ gr.members }}" as="m" hint-placeholder-count="4">
+              <div style="display:flex;align-items:center;gap:12px;padding:8px 8px 8px 14px;border-top:{{ m.border }};min-height:60px">
+                <span style="width:36px;height:36px;flex:none;border-radius:999px;background:{{ m.bg }};color:{{ m.fg }};display:grid;place-items:center;font-size:14px;font-weight:600">{{ m.initial }}</span>
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:15px;font-weight:600">{{ m.name }}</span><span style="font-size:12px;color:#6B6A60">{{ m.role }}</span></span>
+                <sc-if value="{{ m.canPromote }}"><button onClick="{{ m.promote }}" style="height:36px;padding:0 10px;border:none;border-radius:999px;background:transparent;color:#4A5730;font-size:13px;font-weight:600;cursor:pointer">Make admin</button></sc-if>
+                <sc-if value="{{ m.canRemove }}"><button aria-label="Remove {{ m.name }}" onClick="{{ m.remove }}" style="width:44px;height:44px;flex:none;border:none;border-radius:999px;background:transparent;color:#8A887A;font-family:'Material Symbols Rounded';font-size:20px;cursor:pointer">person_remove</button></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ v.notifs }}">
+      <div style="display:flex;flex-direction:column;gap:14px;padding:4px 20px 28px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <button aria-label="Back" onClick="{{ back }}" style="width:44px;height:44px;flex:none;border:none;border-radius:999px;background:#ECE6D8;color:#24261E;font-family:'Material Symbols Rounded';font-size:22px;cursor:pointer">arrow_back</button>
+          <span style="flex:1"></span>
+          <sc-if value="{{ hasUnread }}"><button onClick="{{ markAll }}" style="height:44px;padding:0 12px;border:none;background:transparent;color:#4A5730;font-size:14px;font-weight:600;cursor:pointer">Mark all read</button></sc-if>
+        </div>
+        <h1 style="margin:0;font-family:Newsreader,serif;font-size:32px;font-weight:500">Notifications</h1>
+        <sc-if value="{{ notifsEmpty }}"><div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:40px 24px;text-align:center"><span style="font-family:Newsreader,serif;font-size:22px">You're all caught up</span><span style="font-size:14px;color:#6B6A60">Comments, mentions and group updates show up here.</span></div></sc-if>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <sc-for list="{{ notifs }}" as="n" hint-placeholder-count="4">
+            <button onClick="{{ n.open }}" style="display:flex;align-items:flex-start;gap:12px;padding:14px;border:none;border-radius:18px;background:{{ n.bg }};text-align:left;cursor:pointer;color:#24261E">
+              <span style="width:36px;height:36px;flex:none;border-radius:999px;background:{{ n.avBg }};color:{{ n.avFg }};display:grid;place-items:center;font-size:14px;font-weight:600">{{ n.initial }}</span>
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;line-height:1.4"><strong style="font-weight:600">{{ n.who }}</strong> {{ n.text }}</span><span style="font-size:12px;color:#6B6A60">{{ n.time }}</span></span>
+              <sc-if value="{{ n.unread }}"><span aria-label="Unread" style="width:10px;height:10px;flex:none;margin-top:6px;border-radius:999px;background:#D98B2B"></span></sc-if>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ v.me }}">
+      <div style="display:flex;flex-direction:column;gap:12px;padding:10px 20px 28px">
+        <h1 style="margin:0 0 8px;font-family:Newsreader,serif;font-size:32px;font-weight:500">You</h1>
+        <div style="display:flex;align-items:center;gap:14px;padding-bottom:8px"><span style="width:64px;height:64px;border-radius:999px;background:#C9D1B3;color:#2F3A24;display:grid;place-items:center;font-size:24px;font-weight:600">H</span><div style="display:flex;flex-direction:column"><span style="font-family:Newsreader,serif;font-size:24px">{{ myName }}</span><span style="font-size:14px;color:#6B6A60">@hannahr · {{ myCount }} reflections</span></div></div>
+        <div style="display:flex;flex-direction:column;border-radius:20px;background:#FFFDF8;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 20px rgba(47,58,36,.05)">
+          <label style="display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px"><span style="flex:1;font-size:15px">Display name</span><input value="{{ myName }}" onChange="{{ onMyName }}" style="width:150px;height:40px;border:none;background:transparent;text-align:right;font-size:15px;color:#4A4A40;outline:none" /></label>
+          <button onClick="{{ goNotifs }}" style="display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border:none;border-top:1px solid #F0EBDF;background:transparent;text-align:left;cursor:pointer;color:#24261E"><span style="flex:1;font-size:15px">Activity</span><sc-if value="{{ hasUnread }}"><span style="min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#D98B2B;color:#FFFDF8;font-size:12px;font-weight:600;display:grid;place-items:center">{{ unreadCount }}</span></sc-if><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#8A887A">chevron_right</span></button>
+          <div style="display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border-top:1px solid #F0EBDF"><span style="flex:1;font-size:15px">Username</span><span style="font-size:15px;color:#6B6A60">@hannahr</span></div>
+          <button onClick="{{ togglePush }}" style="display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 16px;border:none;border-top:1px solid #F0EBDF;background:transparent;text-align:left;cursor:pointer;color:#24261E">
+            <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px">Push notifications</span><span style="font-size:12px;color:#6B6A60">Comments, mentions and join requests</span></span>
+            <span style="width:52px;height:32px;flex:none;padding:3px;border-radius:999px;background:{{ pushTrack }};display:flex;justify-content:{{ pushJustify }}"><span style="width:26px;height:26px;border-radius:999px;background:#FFFDF8;box-shadow:0 1px 3px rgba(0,0,0,.2)"></span></span>
+          </button>
+        </div>
+        <div style="display:flex;flex-direction:column;margin-top:8px;border-radius:20px;background:#FFFDF8;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 20px rgba(47,58,36,.05)">
+          <button onClick="{{ signOut }}" style="min-height:56px;padding:0 16px;border:none;background:transparent;text-align:left;font-size:15px;color:#24261E;cursor:pointer">Sign out</button>
+          <button onClick="{{ deleteAccount }}" style="min-height:56px;padding:0 16px;border:none;border-top:1px solid #F0EBDF;background:transparent;text-align:left;font-size:15px;color:#A4442E;cursor:pointer">Delete account</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ v.create }}">
+      <div style="display:flex;flex-direction:column;min-height:100%;padding:4px 20px 30px">
+        <button aria-label="Close" onClick="{{ back }}" style="width:44px;height:44px;border:none;border-radius:999px;background:#ECE6D8;color:#24261E;font-family:'Material Symbols Rounded';font-size:22px;cursor:pointer">close</button>
+        <div style="flex:1;display:flex;flex-direction:column;gap:12px;padding-top:28px">
+          <h1 style="margin:0;font-family:Newsreader,serif;font-size:32px;font-weight:500">Name your group</h1>
+          <input aria-label="Group name" value="{{ newName }}" onChange="{{ onNewName }}" placeholder="e.g. Tuesday Small Group" style="height:56px;padding:0 18px;border:none;border-radius:16px;background:#FFFDF8;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 20px rgba(47,58,36,.06);font-size:17px;color:#24261E;outline:none" />
+          <span style="font-size:14px;color:#6B6A60;line-height:1.5">You'll be the admin. You can invite people next, and approve who joins.</span>
+        </div>
+        <button onClick="{{ createGroup }}" style="height:56px;border:none;border-radius:999px;background:{{ createBg }};color:#FFFDF8;font-size:16px;font-weight:600;cursor:pointer">Create group</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ v.invite }}">
+      <div style="display:flex;flex-direction:column;min-height:100%;padding:24px 28px 30px">
+        <span style="display:flex;align-items:center;gap:6px;font-family:Newsreader,serif;font-size:20px;letter-spacing:.06em"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#5C6B3C">eco</span>DEVOS</span>
+        <sc-if value="{{ inviteOk }}">
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px">
+            <span style="font-size:15px;color:#6B6A60">Daniel invited you to join</span>
+            <span style="font-family:Newsreader,serif;font-size:42px;line-height:1.05">Wednesday Table</span>
+            <span style="font-size:14px;color:#6B6A60">Private group · 6 members</span>
+            <div style="display:flex;gap:10px;margin-top:8px;padding:14px;border-radius:16px;background:#F0EBDF;font-size:14px;line-height:1.5;color:#4A4A40"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#5C6B3C">lock</span><span>An admin approves every new member. Your journal stays private; you choose what to share.</span></div>
+          </div>
+          <button onClick="{{ requestJoin }}" style="height:56px;border:none;border-radius:999px;background:#2F3A24;color:#FFFDF8;font-size:16px;font-weight:600;cursor:pointer">Request to join</button>
+        </sc-if>
+        <sc-if value="{{ inviteExpired }}">
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px">
+            <span style="font-family:'Material Symbols Rounded';font-size:40px;color:#8A887A">link_off</span>
+            <span style="font-family:Newsreader,serif;font-size:32px;line-height:1.1">This invite has expired</span>
+            <span style="font-size:15px;color:#6B6A60;line-height:1.5">Invite links last 7 days. Ask Daniel to send you a new one.</span>
+          </div>
+          <button onClick="{{ goGroupsTab }}" style="height:56px;border:none;border-radius:999px;background:#ECE6D8;color:#2F3A24;font-size:16px;font-weight:600;cursor:pointer">Go to Devos</button>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ v.pending }}">
+      <div style="display:flex;flex-direction:column;min-height:100%;padding:24px 28px 30px">
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px">
+          <span style="width:64px;height:64px;border-radius:20px;background:#FBEBD0;color:#B86E14;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:32px">hourglass_top</span>
+          <span style="font-family:Newsreader,serif;font-size:32px;line-height:1.1">Request sent</span>
+          <span style="font-size:15px;color:#6B6A60;line-height:1.5">An admin of Wednesday Table will review it. We'll notify you when you're in.</span>
+        </div>
+        <button onClick="{{ goGroupsTab }}" style="height:56px;border:none;border-radius:999px;background:#2F3A24;color:#FFFDF8;font-size:16px;font-weight:600;cursor:pointer">Go to Groups</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ v.forbidden }}">
+      <div style="display:flex;flex-direction:column;min-height:100%;padding:4px 28px 30px">
+        <button aria-label="Back" onClick="{{ back }}" style="width:44px;height:44px;margin-left:-8px;border:none;border-radius:999px;background:#ECE6D8;color:#24261E;font-family:'Material Symbols Rounded';font-size:22px;cursor:pointer">arrow_back</button>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px">
+          <span style="font-family:'Material Symbols Rounded';font-size:40px;color:#8A887A">lock</span>
+          <span style="font-family:Newsreader,serif;font-size:32px;line-height:1.1">{{ fbTitle }}</span>
+          <span style="font-size:15px;color:#6B6A60;line-height:1.5">{{ fbText }}</span>
+        </div>
+        <button onClick="{{ back }}" style="height:56px;border:none;border-radius:999px;background:#ECE6D8;color:#2F3A24;font-size:16px;font-weight:600;cursor:pointer">Go back</button>
+      </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ showComposer }}">
+    <div style="flex:none;display:flex;flex-direction:column;gap:8px;padding:10px 14px 28px;background:#F5F1E8;border-top:1px solid #E6E0D2;position:relative">
+      <sc-if value="{{ mentionOpen }}">
+        <div style="position:absolute;left:14px;right:14px;bottom:100%;margin-bottom:6px;display:flex;flex-direction:column;padding:6px;border-radius:18px;background:#FFFDF8;box-shadow:0 10px 30px rgba(0,0,0,.14)">
+          <span style="padding:6px 10px;font-size:12px;color:#6B6A60">Members of {{ en.groupName }}</span>
+          <sc-for list="{{ mentionList }}" as="m" hint-placeholder-count="3"><button onClick="{{ m.pick }}" style="display:flex;align-items:center;gap:10px;height:44px;padding:0 10px;border:none;border-radius:12px;background:transparent;text-align:left;cursor:pointer;color:#24261E"><span style="width:28px;height:28px;border-radius:999px;background:{{ m.bg }};color:{{ m.fg }};display:grid;place-items:center;font-size:12px;font-weight:600">{{ m.initial }}</span><span style="font-size:15px">{{ m.name }}</span></button></sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ editingComment }}"><div style="display:flex;align-items:center;font-size:13px;color:#6B6A60"><span style="flex:1">Editing comment</span><button onClick="{{ cancelEdit }}" style="height:28px;border:none;background:transparent;color:#4A5730;font-size:13px;font-weight:600;cursor:pointer">Cancel</button></div></sc-if>
+      <div style="display:flex;gap:8px">
+        <input aria-label="Write a comment" value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onDraftKey }}" placeholder="{{ composerPh }}" style="flex:1;min-width:0;height:44px;padding:0 16px;border:none;border-radius:999px;background:#FFFDF8;box-shadow:0 1px 0 rgba(0,0,0,.04);font-size:15px;color:#24261E;outline:none" />
+        <button aria-label="Send" onClick="{{ sendComment }}" style="width:44px;height:44px;flex:none;border:none;border-radius:999px;background:#2F3A24;color:#FFFDF8;font-family:'Material Symbols Rounded';font-size:20px;cursor:pointer">arrow_upward</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showTabs }}" hint-placeholder-val="{{ true }}">
+    <nav aria-label="Main" style="flex:none;display:flex;padding:6px 8px 26px;background:#F5F1E8;border-top:1px solid #E6E0D2">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+        <button onClick="{{ t.go }}" aria-current="{{ t.current }}" style="flex:1;height:54px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:{{ t.color }};cursor:pointer">
+          <span style="position:relative;width:56px;height:30px;border-radius:999px;background:{{ t.pill }};display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:22px;font-variation-settings:'FILL' {{ t.fill }}">{{ t.icon }}<sc-if value="{{ t.dot }}"><span style="position:absolute;top:3px;right:14px;width:8px;height:8px;border-radius:999px;background:#D98B2B"></span></sc-if></span>
+          <span style="font-size:12px;font-weight:600">{{ t.label }}</span>
+        </button>
+      </sc-for>
+    </nav>
+  </sc-if>
+
+  <sc-if value="{{ hasToast }}">
+    <div role="status" style="position:absolute;left:20px;right:20px;bottom:{{ toastBottom }};display:flex;justify-content:center;pointer-events:none"><span style="padding:12px 18px;border-radius:999px;background:#24261E;color:#FFFDF8;font-size:14px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.2)">{{ toast }}</span></div>
+  </sc-if>
+
+  <sc-if value="{{ hasSheet }}">
+    <div onClick="{{ closeSheet }}" style="position:absolute;inset:0;background:rgba(30,33,24,.42)"></div>
+    <div role="dialog" aria-modal="true" style="position:absolute;left:8px;right:8px;bottom:8px;max-height:80%;overflow-y:auto;padding:12px 16px 24px;border-radius:32px;background:#F5F1E8;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.25)">
+      <span style="align-self:center;width:40px;height:5px;margin-bottom:6px;border-radius:3px;background:#DAD5C8"></span>
+
+      <sc-if value="{{ sh.confirm }}">
+        <span style="font-family:Newsreader,serif;font-size:24px;line-height:1.2;padding:0 4px">{{ cf.title }}</span>
+        <span style="font-size:15px;line-height:1.5;color:#4A4A40;padding:0 4px 8px">{{ cf.body }}</span>
+        <button onClick="{{ cf.ok }}" style="height:52px;border:none;border-radius:999px;background:{{ cf.okBg }};color:#FFFDF8;font-size:16px;font-weight:600;cursor:pointer">{{ cf.label }}</button>
+        <sc-if value="{{ cf.hasCancel }}"><button onClick="{{ closeSheet }}" style="height:48px;border:none;border-radius:999px;background:#ECE6D8;color:#24261E;font-size:15px;font-weight:600;cursor:pointer">Cancel</button></sc-if>
+      </sc-if>
+
+      <sc-if value="{{ sh.share }}">
+        <span style="font-family:Newsreader,serif;font-size:24px;padding:0 4px">Share with groups</span>
+        <span style="font-size:14px;color:#6B6A60;padding:0 4px">Each group has its own discussion. Edits you make show everywhere it's shared.</span>
+        <div style="display:flex;flex-direction:column;border-radius:20px;background:#FFFDF8">
+          <sc-for list="{{ shareRows }}" as="g" hint-placeholder-count="2">
+            <button onClick="{{ g.toggle }}" style="display:flex;align-items:center;gap:12px;min-height:60px;padding:0 16px;border:none;border-top:{{ g.border }};background:transparent;text-align:left;cursor:pointer;color:#24261E">
+              <span style="flex:1;display:flex;flex-direction:column"><span style="font-size:16px;font-weight:600">{{ g.name }}</span><span style="font-size:12px;color:#6B6A60">{{ g.sub }}</span></span>
+              <span style="width:26px;height:26px;border-radius:8px;border:2px solid {{ g.box }};background:{{ g.fillBg }};color:#FFFDF8;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:18px">{{ g.check }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <button onClick="{{ shareDone }}" style="height:52px;border:none;border-radius:999px;background:#2F3A24;color:#FFFDF8;font-size:16px;font-weight:600;cursor:pointer">Done</button>
+      </sc-if>
+
+      <sc-if value="{{ sh.pick }}">
+        <span style="font-family:Newsreader,serif;font-size:24px;padding:0 4px">Share to {{ gr.name }}</span>
+        <sc-if value="{{ pickEmpty }}"><span style="font-size:14px;color:#6B6A60;padding:0 4px 8px">All your published reflections are already here.</span></sc-if>
+        <div style="display:flex;flex-direction:column;border-radius:20px;background:#FFFDF8;overflow:hidden">
+          <sc-for list="{{ pickRows }}" as="r" hint-placeholder-count="2">
+            <button onClick="{{ r.pick }}" style="display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:none;border-top:{{ r.border }};background:transparent;text-align:left;cursor:pointer;color:#24261E"><span style="font-family:Newsreader,serif;font-size:18px">{{ r.title }}</span><span style="font-size:13px;color:#6B6A60">{{ r.meta }}</span></button>
+          </sc-for>
+        </div>
+        <button onClick="{{ newReflection }}" style="height:48px;border:none;border-radius:999px;background:#ECE6D8;color:#2F3A24;font-size:15px;font-weight:600;cursor:pointer">Write a new one</button>
+      </sc-if>
+
+      <sc-if value="{{ sh.settings }}">
+        <span style="font-family:Newsreader,serif;font-size:24px;padding:0 4px">Group settings</span>
+        <sc-if value="{{ gr.isAdmin }}">
+          <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#6B6A60;padding:0 4px">Group name</span>
+            <div style="display:flex;gap:8px"><input value="{{ renameVal }}" onChange="{{ onRename }}" style="flex:1;min-width:0;height:48px;padding:0 16px;border:none;border-radius:14px;background:#FFFDF8;font-size:16px;color:#24261E;outline:none" /><button onClick="{{ saveRename }}" style="height:48px;padding:0 16px;border:none;border-radius:999px;background:#2F3A24;color:#FFFDF8;font-size:14px;font-weight:600;cursor:pointer">Save</button></div>
+          </label>
+        </sc-if>
+        <div style="display:flex;flex-direction:column;margin-top:6px;border-radius:20px;background:#FFFDF8">
+          <button onClick="{{ leaveGroup }}" style="min-height:56px;padding:0 16px;border:none;background:transparent;text-align:left;font-size:15px;color:#24261E;cursor:pointer">Leave group</button>
+          <sc-if value="{{ gr.isAdmin }}"><button onClick="{{ deleteGroup }}" style="min-height:56px;padding:0 16px;border:none;border-top:1px solid #F0EBDF;background:transparent;text-align:left;font-size:15px;color:#A4442E;cursor:pointer">Delete group</button></sc-if>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;start&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;tour&quot;,&quot;publish&quot;,&quot;share&quot;,&quot;join&quot;,&quot;mention&quot;,&quot;notif&quot;,&quot;removed&quot;,&quot;admin&quot;,&quot;expired&quot;],&quot;default&quot;:&quot;tour&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+const P = { me: 'Hannah Reyes', maya: 'Maya Chen', josh: 'Josh Park', grace: 'Grace Liu', eli: 'Eli Brooks', daniel: 'Daniel Yang', leah: 'Leah Kim', sam: 'Sam Ortiz' };
+const AV = { me: ['#C9D1B3','#2F3A24'], maya: ['#E3E8D3','#4A5730'], josh: ['#DCE3EE','#3F4A5C'], grace: ['#F3E2C8','#8A5A1E'], eli: ['#EFDDE3','#6E3F4F'], daniel: ['#E6E0F0','#4E4470'], leah: ['#D9ECE6','#2E5E50'], sam: ['#ECE6D8','#6B6A60'] };
+const TODAY = 12;
+const first = id => id === 'me' ? 'You' : P[id].split(' ')[0];
+const av = id => ({ initial: P[id][0], bg: AV[id][0], fg: AV[id][1] });
+const dLabel = d => d === TODAY ? 'Today' : d === TODAY - 1 ? 'Yesterday' : 'Nov ' + d;
+const list = a => a.length <= 2 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const mem = (id, role) => ({ id, role });
+const FLOWS = [
+  ['tour', 'Home & tabs', 'One action on Home: write today’s reflection. Group activity is a single row.'],
+  ['publish', 'Write & tap Amen', 'Just write and tap Amen. Verse and title are optional under “Add verse or title”. Sharing is asked after.'],
+  ['share', 'Share a reflection to a group', 'Tap Share, tick a group. Untick one to see the consequence warning.'],
+  ['join', 'Join through invite approval', 'Request to join, then use “Simulate: admin approves”.'],
+  ['mention', 'Comment & mention', 'Type @ in the comment box to mention a group member.'],
+  ['notif', 'Open a notification', 'Tap any notification to jump to the right place.'],
+  ['removed', 'Removed-member access', 'Tap Leah’s notification. You were removed from The Walk.'],
+  ['admin', 'Admin: requests & members', 'Approve Sam, remove or promote members, turn off the invite link.'],
+  ['expired', 'Expired invite', 'What someone sees when an invite link is more than 7 days old.'],
+];
+function seed() {
+  return {
+    entries: [
+      { id: 'e5', owner: 'maya', title: 'Be still', scripture: 'Psalm 46:10', day: 12, body: "I've been rushing my mornings and this hit hard. Be still isn't advice to slow down so I can do more. It's an invitation to remember who is God.\n\nTrying no phone until 8 this week.", shares: ['dy'], seen: { dy: ['josh', 'grace'] } },
+      { id: 'e6', owner: 'josh', title: 'The thorn and the grace', scripture: '2 Corinthians 12:9', day: 12, body: "Paul didn't ask for the thorn to make him better. He asked for it to go away. Grace was the answer anyway.", shares: ['dy'], seen: { dy: ['maya', 'me'] } },
+      { id: 'e1', owner: 'me', title: 'Held in His Hands', scripture: 'Psalm 139:23–24', day: 11, fav: true, body: 'Today I noticed how quickly I try to solve what I have not yet surrendered. The invitation here is not to perform calmness, but to let God meet the anxious places honestly.\n\nBeing held does not mean having every answer. It means I can bring the unfinished parts of myself into prayer without fear.', shares: ['dy'], seen: { dy: ['maya', 'josh', 'grace', 'daniel'] } },
+      { id: 'e7', owner: 'grace', title: 'New every morning', scripture: 'Lamentations 3:22–23', day: 11, body: 'New every morning. Even this one. Even after yesterday.', shares: ['mp'], seen: { mp: ['me'] } },
+      { id: 'e2', owner: 'me', title: 'Strength for Today', scripture: 'Isaiah 40:31', day: 10, body: 'Waiting can feel passive, but today it felt like making room for a strength I cannot manufacture.', shares: [], seen: {} },
+      { id: 'e3', owner: 'me', title: 'Grace for the Weary', scripture: 'Matthew 11:28–30', day: 8, body: 'Rest is not the reward after I finish everything. It is part of how I learn to walk with God.', shares: ['dy', 'mp'], seen: { dy: ['maya'], mp: ['grace', 'eli'] } },
+      { id: 'e4', owner: 'me', title: 'Notes on rest', scripture: '', day: 4, draft: true, body: 'Sabbath as a kind of trust…', shares: [], seen: {} },
+      { id: 'e8', owner: 'leah', title: 'Rest is not a reward', scripture: 'Hebrews 4:9', day: 9, body: '', shares: ['tw'], seen: {} },
+    ],
+    groups: [
+      { id: 'dy', name: 'Davis Youth', members: [mem('me', 'admin'), mem('maya', 'admin'), mem('josh', 'member'), mem('grace', 'member'), mem('daniel', 'member')], requests: [{ id: 'sam', when: 'Requested 2h ago via invite link' }], link: { code: 'dy-7Kq2', exp: 'Nov 18', on: true } },
+      { id: 'mp', name: 'Morning Prayer', members: [mem('me', 'admin'), mem('grace', 'member'), mem('eli', 'member')], requests: [], link: { code: 'mp-3Fz9', exp: 'Nov 16', on: true } },
+    ],
+    removed: { tw: 'The Walk' },
+    pending: [],
+    comments: [
+      { id: 'c1', e: 'e5', g: 'dy', who: 'grace', text: 'Same!! Trying no phone till 8 too.', time: '40m' },
+      { id: 'c2', e: 'e5', g: 'dy', who: 'josh', text: '@Hannah this is what you said Sunday', time: '12m' },
+      { id: 'c3', e: 'e1', g: 'dy', who: 'maya', text: 'Thank you for sharing this. I needed the reminder.', time: '1h' },
+      { id: 'c4', e: 'e1', g: 'dy', who: 'josh', text: 'The unfinished parts line stayed with me.', time: '3h' },
+      { id: 'c5', e: 'e3', g: 'mp', who: 'eli', text: 'Rest as part of the walk. Yes.', time: 'Nov 8' },
+    ],
+    notifs: [
+      { id: 'n1', who: 'josh', text: 'mentioned you on “Be still”', time: '12 min ago', unread: true, to: { v: 'entry', id: 'e5', gid: 'dy' } },
+      { id: 'n2', who: 'maya', text: 'commented on your reflection “Held in His Hands”', time: '1 hour ago', unread: true, to: { v: 'entry', id: 'e1', gid: 'dy' } },
+      { id: 'n3', who: 'sam', text: 'asked to join Davis Youth', time: '2 hours ago', unread: true, to: { v: 'group', id: 'dy', tab: 'members' } },
+      { id: 'n4', who: 'grace', text: 'shared “New every morning” in Morning Prayer', time: 'Yesterday', unread: false, to: { v: 'entry', id: 'e7', gid: 'mp' } },
+      { id: 'n5', who: 'leah', text: 'shared “Rest is not a reward” in The Walk', time: 'Nov 9', unread: false, to: { v: 'entry', id: 'e8', gid: 'tw' } },
+    ],
+  };
+}
+class Component extends DCLogic {
+  constructor(props) { super(props); this.scrollRef = React.createRef(); this.state = this.fresh(props.start || 'tour'); }
+  fresh(flow) {
+    const s = { ...seed(), flow, sim: 'normal', tab: 'home', stack: [], sheet: null, toast: '', q: '', jf: 'all', ed: null, draft: '', editC: null, gtab: 'feed', newName: '', push: true, renameVal: '', myName: 'Hannah Reyes', dgid: null };
+    const E = (id, gid) => ({ v: 'entry', id, gid });
+    if (flow === 'publish') { s.tab = 'journal'; s.stack = [{ v: 'editor' }]; s.ed = this.blankEd(); }
+    if (flow === 'share') { s.tab = 'journal'; s.stack = [E('e2')]; }
+    if (flow === 'join') { s.tab = 'groups'; s.stack = [{ v: 'invite' }]; }
+    if (flow === 'expired') { s.tab = 'groups'; s.stack = [{ v: 'invite', expired: true }]; }
+    if (flow === 'mention') { s.tab = 'groups'; s.stack = [{ v: 'group', id: 'dy' }, E('e5', 'dy')]; s.draft = ''; }
+    if (flow === 'notif' || flow === 'removed') { s.stack = [{ v: 'notifs' }]; }
+    if (flow === 'admin') { s.tab = 'groups'; s.stack = [{ v: 'group', id: 'dy' }]; s.gtab = 'members'; }
+    return s;
+  }
+  blankEd(extra) { return { id: null, title: '', scripture: '', body: '', shareTo: [], save: 'idle', error: '', recovered: false, isDraft: true, fork: null, more: !!(extra && extra.scripture), ...extra }; }
+  componentDidUpdate(pp, ps) { if (ps.stack !== this.state.stack || ps.tab !== this.state.tab) { const el = this.scrollRef.current; if (el) el.scrollTop = 0; } }
+  componentWillUnmount() { clearTimeout(this.tt); clearTimeout(this.st); clearTimeout(this.pt); }
+  toast(msg) { this.setState({ toast: msg }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  cur() { const s = this.state; return s.stack.length ? s.stack[s.stack.length - 1] : { v: s.tab }; }
+  push(item) {
+    this.setState(s => {
+      let entries = s.entries;
+      if (item.v === 'entry' && item.gid) entries = entries.map(e => e.id === item.id && e.owner !== 'me' && !(e.seen[item.gid] || []).includes('me') ? { ...e, seen: { ...e.seen, [item.gid]: [...(e.seen[item.gid] || []), 'me'] } } : e);
+      return { stack: [...s.stack, item], sheet: null, entries, draft: '', editC: null, dgid: null, gtab: item.v === 'group' ? (item.tab || 'feed') : s.gtab };
+    });
+  }
+  back = () => this.setState(s => ({ stack: s.stack.slice(0, -1), sheet: null, draft: '', editC: null, ed: s.stack.length && s.stack[s.stack.length - 1].v === 'editor' ? null : s.ed }));
+  goTab = t => this.setState({ tab: t, stack: [], sheet: null, q: t === 'journal' ? this.state.q : this.state.q });
+  openEntry = (id, gid) => this.push({ v: 'entry', id, gid });
+  openEditor = (id, extra) => {
+    const e = id && this.state.entries.find(x => x.id === id);
+    const ed = e ? { id, title: e.title, scripture: e.scripture, body: e.body, shareTo: [...e.shares], save: 'saved', error: '', recovered: !!e.draft, isDraft: !!e.draft, fork: e.fork || null, more: !!(e.title || e.scripture) } : this.blankEd(extra);
+    this.setState({ ed }); this.push({ v: 'editor' });
+  };
+  edField(k, val) {
+    this.setState(s => ({ ed: { ...s.ed, [k]: val, save: 'saving', error: k === 'body' && val.trim() ? '' : s.ed.error } }));
+    clearTimeout(this.st); this.st = setTimeout(this.autosave, 700);
+  }
+  autosave = () => {
+    const s = this.state, ed = s.ed; if (!ed) return;
+    if (s.sim === 'fail') return this.setState({ ed: { ...ed, save: 'failed' } });
+    let entries = s.entries, id = ed.id;
+    if (ed.isDraft) {
+      if (!id) { id = 'd' + Date.now(); entries = [{ id, owner: 'me', title: ed.title, scripture: ed.scripture, body: ed.body, day: TODAY, draft: true, shares: [], seen: {}, fork: ed.fork }, ...entries]; }
+      else entries = entries.map(e => e.id === id ? { ...e, title: ed.title, scripture: ed.scripture, body: ed.body } : e);
+    }
+    this.setState({ entries, ed: { ...ed, id, save: s.sim === 'offline' ? 'local' : 'saved' } });
+  };
+  publish = () => {
+    const ed = this.state.ed;
+    if (!ed.body.trim()) return this.setState({ ed: { ...ed, error: 'Write a line or two first.' } });
+    clearTimeout(this.st);
+    this.setState({ ed: { ...ed, save: 'publishing' } });
+    this.pt = setTimeout(() => {
+      const s = this.state; let id = ed.id, entries = s.entries;
+      const words = ed.body.trim().split(/\s+/), auto = words.slice(0, 5).join(' ').replace(/[.,;:!?…]+$/, '') + (words.length > 5 ? '…' : '');
+      const data = { title: ed.title.trim() || auto, scripture: ed.scripture.trim(), body: ed.body, draft: false, shares: ed.shareTo };
+      if (!id) { id = 'r' + Date.now(); entries = [{ id, owner: 'me', day: TODAY, seen: {}, fork: ed.fork, ...data }, ...entries]; }
+      else entries = entries.map(e => e.id === id ? { ...e, ...data, day: e.draft ? TODAY : e.day } : e);
+      const names = s.groups.filter(g => ed.shareTo.includes(g.id)).map(g => g.name);
+      const wasNew = ed.isDraft;
+      if (wasNew) return this.setState({ entries, ed: null, stack: [{ v: 'amen', id }] });
+      this.setState({ entries, ed: null, stack: [...s.stack.slice(0, -1).filter(x => !(x.v === 'entry' && x.id === id)), { v: 'entry', id }] });
+      this.toast('Changes saved everywhere it’s shared');
+    }, 650);
+  };
+  confirm(cfg) { this.setState({ sheet: { type: 'confirm', ...cfg } }); }
+  closeSheet = () => this.setState({ sheet: null });
+  updGroup(gid, fn) { this.setState(s => ({ groups: s.groups.map(g => g.id === gid ? fn(g) : g) })); }
+  resolve(to) {
+    const s = this.state;
+    if (to.v === 'group') { if (!s.groups.find(g => g.id === to.id)) return this.push({ v: 'forbidden', title: 'You no longer have access', text: 'This group was deleted or you were removed.' }); return this.push(to); }
+    if (s.removed[to.gid]) return this.push({ v: 'forbidden', title: 'You no longer have access', text: 'You were removed from ' + s.removed[to.gid] + ', so its reflections and discussions aren’t available to you.' });
+    const e = s.entries.find(x => x.id === to.id);
+    if (!e || (to.gid && !e.shares.includes(to.gid))) return this.push({ v: 'forbidden', title: 'This reflection isn’t available', text: 'It was deleted or is no longer shared with this group.' });
+    this.push(to);
+  }
+  sendComment = () => {
+    const s = this.state, t = s.draft.trim(), c = this.cur(); if (!t || c.v !== 'entry') return;
+    const gid = this.discGid();
+    if (s.editC) this.setState({ comments: s.comments.map(x => x.id === s.editC ? { ...x, text: t } : x), draft: '', editC: null });
+    else this.setState({ comments: [...s.comments, { id: 'c' + Date.now(), e: c.id, g: gid, who: 'me', text: t, time: 'now' }], draft: '' });
+    const m = t.match(/@(\w+)/); if (m && !s.editC) this.toast(m[1] + ' will be notified');
+  };
+  discGid() { const s = this.state, c = this.cur(); const e = s.entries.find(x => x.id === c.id); if (!e) return null; if (c.gid) return c.gid; const live = e.shares.filter(g => s.groups.find(x => x.id === g)); return live.includes(s.dgid) ? s.dgid : live[0] || null; }
+
+  renderVals() {
+    const s = this.state, c = this.cur(), set = o => () => this.setState(o);
+    const gName = id => (s.groups.find(g => g.id === id) || {}).name || s.removed[id] || 'a group';
+    const myGroups = s.groups.map(g => g.id);
+    const mine = s.entries.filter(e => e.owner === 'me');
+    const unread = s.notifs.filter(n => n.unread).length;
+    const loading = s.sim === 'loading' && !['editor', 'invite', 'pending', 'amen'].includes(c.v);
+    const v = {}; ['amen', 'home', 'journal', 'groups', 'me', 'entry', 'group', 'notifs', 'editor', 'create', 'invite', 'pending', 'forbidden'].forEach(k => v[k] = !loading && c.v === k);
+    const flowDef = FLOWS.find(f => f[0] === s.flow);
+    const isRoot = !s.stack.length;
+
+    const week = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l, i) => { const d = 9 + i, has = mine.some(e => !e.draft && e.day === d), today = d === TODAY;
+      return { l, lc: today ? '#24261E' : '#8A887A', fw: today ? 600 : 500, dot: has ? '#5C6B3C' : 'transparent', ring: has ? 'none' : today ? 'inset 0 0 0 2px #5C6B3C' : 'inset 0 0 0 1.5px #CFC8B7' }; });
+    const todayE = mine.find(e => !e.draft && e.day === TODAY);
+    const hasDay = d => mine.some(e => !e.draft && e.day === d);
+    let sd = hasDay(TODAY) ? TODAY : TODAY - 1, streak = 0; while (hasDay(sd)) { streak++; sd--; }
+    const unseenN = s.entries.filter(e => e.owner !== 'me' && e.shares.some(g => myGroups.includes(g) && !(e.seen[g] || []).includes('me'))).length;
+    const replyN = s.notifs.filter(n => n.unread && n.to.v === 'entry').length;
+    const groupLine = [unseenN ? unseenN + ' new reflection' + (unseenN > 1 ? 's' : '') : '', replyN ? replyN + ' repl' + (replyN > 1 ? 'ies' : 'y') + ' for you' : ''].filter(Boolean).join(' · ');
+    const avIds = [...new Set([...s.entries.filter(e => e.owner !== 'me' && e.shares.some(g => myGroups.includes(g) && !(e.seen[g] || []).includes('me'))).map(e => e.owner), ...s.notifs.filter(n => n.unread && n.to.v === 'entry').map(n => n.who)])].slice(0, 3);
+    const draftE = mine.find(e => e.draft);
+    const others = s.entries.filter(e => e.owner !== 'me' && e.shares.some(g => myGroups.includes(g)));
+    const groupNew = others.map(e => { const g = e.shares.find(x => myGroups.includes(x)); const isNew = !(e.seen[g] || []).includes('me'); return { e, g, isNew }; })
+      .sort((a, b) => (b.isNew - a.isNew) || (b.e.day - a.e.day)).slice(0, 3)
+      .map((r, i) => ({ ...av(r.e.owner), title: r.e.title, meta: first(r.e.owner) + ' · ' + gName(r.g) + ' · ' + dLabel(r.e.day), isNew: r.isNew, border: i ? '1px solid #F0EBDF' : 'none', open: () => this.openEntry(r.e.id, r.g) }));
+    const recent = mine.filter(e => !e.draft).slice(0, 2).map(e => ({ title: e.title, meta: [e.scripture, dLabel(e.day)].filter(Boolean).join(' · '), open: () => this.openEntry(e.id) }));
+
+    const qq = s.q.trim().toLowerCase();
+    const jDefs = [['all', 'All'], ['fav', 'Favorites'], ['shared', 'Shared'], ['drafts', 'Drafts']];
+    const jRowsRaw = mine.filter(e => (s.jf === 'all' || (s.jf === 'fav' && e.fav) || (s.jf === 'shared' && e.shares.length) || (s.jf === 'drafts' && e.draft)) && (!qq || (e.title + ' ' + e.scripture + ' ' + e.body).toLowerCase().includes(qq)));
+    const jRows = jRowsRaw.map((e, i) => ({ title: e.title || 'Untitled draft', meta: [e.scripture, (e.draft ? 'Edited ' : '') + dLabel(e.day)].filter(Boolean).join(' · '), border: i ? '1px solid #F0EBDF' : 'none',
+      starColor: e.fav ? '#D98B2B' : '#B5AF9F', fill: e.fav ? 1 : 0, favLabel: e.fav ? 'Unfavorite' : 'Favorite',
+      toggleFav: () => this.setState({ entries: s.entries.map(x => x.id === e.id ? { ...x, fav: !x.fav } : x) }),
+      open: () => e.draft ? this.openEditor(e.id) : this.openEntry(e.id),
+      tag: e.draft ? 'Draft' : e.shares.length ? String(e.shares.length) : 'Private', tagTitle: e.shares.length ? 'Shared with ' + list(e.shares.map(gName)) : '',
+      tagIcon: e.draft ? 'edit_note' : e.shares.length ? 'group' : 'lock', tagBg: e.draft ? '#FBEBD0' : e.shares.length ? '#E3E8D3' : '#F0EBDF', tagFg: e.draft ? '#8A5410' : e.shares.length ? '#2F3A24' : '#6B6A60' }));
+
+    let ed = {};
+    if (s.ed) {
+      const E = s.ed, P = { idle: ['New draft', 'edit_note', '#ECE6D8', '#4A4A40'], saving: ['Saving…', 'sync', '#ECE6D8', '#4A4A40'], saved: ['Saved', 'check', '#E3E8D3', '#2F3A24'], local: ['Saved on device', 'cloud_off', '#FBEBD0', '#5A3A0E'], failed: ['Couldn’t save', 'error', '#F6DED6', '#A4442E'], publishing: ['Publishing…', 'sync', '#ECE6D8', '#4A4A40'] }[E.save];
+      const forkE = E.fork && s.entries.find(x => x.id === E.fork);
+      ed = { title: E.title, scripture: E.scripture, body: E.body, pill: P[0], pillIcon: P[1], pillBg: P[2], pillFg: P[3], failed: E.save === 'failed', retry: () => { this.setState({ sim: 'normal' }); setTimeout(this.autosave, 50); },
+        recovered: E.recovered, isFork: !!forkE, forkLabel: forkE ? first(forkE.owner) + '’s “' + forkE.title + '”' : '',
+        hasError: !!E.error, error: E.error,
+        onTitle: e => this.edField('title', e.target.value), onScripture: e => this.edField('scripture', e.target.value), onBody: e => this.edField('body', e.target.value),
+        vis: [{ name: 'Only me', icon: 'lock', on: !E.shareTo.length, toggle: () => this.setState({ ed: { ...this.state.ed, shareTo: [] } }) },
+          ...s.groups.map(g => ({ name: g.name, icon: 'group', on: E.shareTo.includes(g.id), toggle: () => { const cur = this.state.ed.shareTo; this.setState({ ed: { ...this.state.ed, shareTo: cur.includes(g.id) ? cur.filter(x => x !== g.id) : [...cur, g.id] } }); } }))]
+          .map(x => ({ ...x, bg: x.on ? '#2F3A24' : '#ECE6D8', fg: x.on ? '#FFFDF8' : '#4A4A40', icon: x.on && x.icon === 'group' ? 'check' : x.icon })),
+        more: E.more, less: !E.more, toggleMore: () => this.setState({ ed: { ...this.state.ed, more: true } }),
+        publish: this.publish, btnBg: E.save === 'publishing' ? '#6B7558' : '#2F3A24',
+        publishLabel: E.save === 'publishing' ? 'Saving…' : !E.isDraft ? 'Save changes' : 'Amen' };
+    }
+
+    let en = {}, mentionList = [], mentionOpen = false;
+    if (c.v === 'entry') {
+      const e = s.entries.find(x => x.id === c.id);
+      if (e) {
+        const isOwner = e.owner === 'me', gid = this.discGid();
+        const liveShares = e.shares.filter(g => myGroups.includes(g));
+        const forkE = e.fork && s.entries.find(x => x.id === e.fork);
+        const seenBy = (e.seen[gid] || []).filter(x => x !== e.owner);
+        const cm = s.comments.filter(x => x.e === e.id && x.g === gid);
+        const group = s.groups.find(g => g.id === gid);
+        en = { ...av(e.owner), author: isOwner ? 'You' : P[e.owner], date: dLabel(e.day), title: e.title, hasScripture: !!e.scripture, scriptureCaps: e.scripture.toUpperCase(),
+          context: c.gid ? gName(c.gid) : 'Journal', isOwner, notOwner: !isOwner, isFork: !!forkE, forkLabel: forkE ? first(forkE.owner) + '’s “' + forkE.title + '”' : '',
+          paras: (e.body || '').split(/\n+/).filter(Boolean).map(t => ({ t })),
+          starColor: e.fav ? '#D98B2B' : '#4A4A40', fill: e.fav ? 1 : 0, favLabel: e.fav ? 'Unfavorite' : 'Favorite',
+          toggleFav: () => this.setState({ entries: s.entries.map(x => x.id === e.id ? { ...x, fav: !x.fav } : x) }),
+          edit: () => this.openEditor(e.id), openShare: set({ sheet: { type: 'share', id: e.id } }),
+          fork: () => this.openEditor(null, { fork: e.id, scripture: e.scripture }),
+          shareIcon: liveShares.length ? 'group' : 'lock', shareLine: liveShares.length ? 'Shared with ' + list(liveShares.map(gName)) : 'Private. Only you can see this.',
+          del: () => { const n = s.comments.filter(x => x.e === e.id).length; this.confirm({ title: 'Delete “' + e.title + '”?', body: 'This permanently removes it from your journal' + (liveShares.length ? ' and from ' + list(liveShares.map(gName)) + (n ? ', including ' + n + ' comment' + (n > 1 ? 's' : '') : '') : '') + '. This can’t be undone.', label: 'Delete reflection', danger: true,
+            ok: () => { this.setState(st => ({ entries: st.entries.filter(x => x.id !== e.id), comments: st.comments.filter(x => x.e !== e.id), sheet: null, stack: st.stack.slice(0, -1) })); this.toast('Reflection deleted'); } }); },
+          hasDiscussion: !!gid && !!group, groupName: group ? group.name : '', multiGroup: !c.gid && liveShares.length > 1,
+          groupTabs: liveShares.map(g => ({ name: gName(g), bg: g === gid ? '#2F3A24' : '#ECE6D8', fg: g === gid ? '#FFFDF8' : '#4A4A40', pick: set({ dgid: g, draft: '', editC: null }) })),
+          seenLine: isOwner ? (seenBy.length ? 'Seen by ' + (seenBy.length > 2 ? seenBy.slice(0, 2).map(first).join(', ') + ' +' + (seenBy.length - 2) : list(seenBy.map(first))) : 'Not seen yet') : 'Seen by ' + seenBy.length,
+          noComments: !cm.length,
+          comments: cm.map(x => ({ ...av(x.who), who: x.who === 'me' ? 'You' : P[x.who], time: x.time, mine: x.who === 'me',
+            parts: x.text.split(/(@\w+)/).filter(Boolean).map(t => ({ t, m: t[0] === '@', plain: t[0] !== '@' })),
+            edit: set({ editC: x.id, draft: x.text }),
+            del: () => this.confirm({ title: 'Delete comment?', body: 'It will be removed from the discussion in ' + gName(x.g) + '.', label: 'Delete', danger: true, ok: () => this.setState(st => ({ comments: st.comments.filter(y => y.id !== x.id), sheet: null })) }) })) };
+        const m = s.draft.match(/@(\w*)$/);
+        if (m && group) { const q = m[1].toLowerCase(); mentionList = group.members.filter(x => x.id !== 'me' && P[x.id].toLowerCase().startsWith(q)).map(x => ({ ...av(x.id), name: P[x.id], pick: () => this.setState({ draft: s.draft.replace(/@(\w*)$/, '@' + first(x.id) + ' ') }) })); mentionOpen = mentionList.length > 0; }
+      } else en = { title: '', paras: [] };
+    }
+
+    let gr = {};
+    const G = c.v === 'group' || (s.sheet && (s.sheet.type === 'pick' || s.sheet.type === 'settings')) ? s.groups.find(g => g.id === c.id) : null;
+    if (G) {
+      const me = G.members.find(m => m.id === 'me'), isAdmin = me && me.role === 'admin';
+      const feed = s.entries.filter(e => !e.draft && e.shares.includes(G.id)).sort((a, b) => b.day - a.day);
+      gr = { name: G.name, sub: 'Private · ' + G.members.length + ' members · ' + (isAdmin ? 'You’re an admin' : 'Member'), isAdmin,
+        isFeed: s.gtab === 'feed', isMembers: s.gtab === 'members', feedBg: s.gtab === 'feed' ? '#FFFDF8' : 'transparent', memBg: s.gtab === 'members' ? '#FFFDF8' : 'transparent',
+        setFeed: set({ gtab: 'feed' }), setMembers: set({ gtab: 'members' }), hasReq: isAdmin && G.requests.length > 0, reqCount: G.requests.length,
+        openSettings: set({ sheet: { type: 'settings' }, renameVal: G.name }), openPick: set({ sheet: { type: 'pick' } }),
+        feedEmpty: !feed.length,
+        feed: feed.map(e => { const seen = (e.seen[G.id] || []).filter(x => x !== e.owner).length; const n = s.comments.filter(x => x.e === e.id && x.g === G.id).length;
+          return { ...av(e.owner), author: e.owner === 'me' ? 'You' : P[e.owner], date: dLabel(e.day), title: e.title, hasScripture: !!e.scripture, scriptureCaps: e.scripture.toUpperCase(),
+            excerpt: e.body.length > 120 ? e.body.slice(0, 118).trim() + '…' : e.body, seen: 'Seen by ' + seen, comments: n + (n === 1 ? ' comment' : ' comments'),
+            isNew: e.owner !== 'me' && !(e.seen[G.id] || []).includes('me'), open: () => this.openEntry(e.id, G.id) }; }),
+        linkOn: G.link.on, linkOff: !G.link.on, code: G.link.code, exp: G.link.exp,
+        copy: () => this.toast('Invite link copied'),
+        revoke: () => this.confirm({ title: 'Turn off invite link?', body: 'The current link stops working right away. Pending requests stay in your list.', label: 'Turn off link', danger: true, ok: () => { this.updGroup(G.id, g => ({ ...g, link: { ...g.link, on: false } })); this.setState({ sheet: null }); this.toast('Invite link turned off'); } }),
+        newLink: () => { this.updGroup(G.id, g => ({ ...g, link: { code: g.id + '-' + Math.random().toString(36).slice(2, 6), exp: 'Nov 19', on: true } })); this.toast('New link ready. Expires in 7 days'); },
+        showReq: isAdmin && G.requests.length > 0,
+        requests: G.requests.map(r => ({ ...av(r.id), name: P[r.id], when: r.when,
+          approve: () => { this.updGroup(G.id, g => ({ ...g, requests: g.requests.filter(x => x.id !== r.id), members: [...g.members, mem(r.id, 'member')] })); this.toast(first(r.id) + ' joined ' + G.name); },
+          decline: () => { this.updGroup(G.id, g => ({ ...g, requests: g.requests.filter(x => x.id !== r.id) })); this.toast('Request declined'); } })),
+        memberCount: G.members.length,
+        members: G.members.map((m, i) => ({ ...av(m.id), name: m.id === 'me' ? s.myName + ' (you)' : P[m.id], role: m.role === 'admin' ? 'Admin' : 'Member', border: i ? '1px solid #F0EBDF' : 'none',
+          canRemove: isAdmin && m.id !== 'me', canPromote: isAdmin && m.role === 'member',
+          promote: () => { this.updGroup(G.id, g => ({ ...g, members: g.members.map(x => x.id === m.id ? { ...x, role: 'admin' } : x) })); this.toast(first(m.id) + ' is now an admin'); },
+          remove: () => this.confirm({ title: 'Remove ' + first(m.id) + '?', body: first(m.id) + ' will lose access to ' + G.name + ' and its discussions, and can’t rejoin with the current invite link. Their own reflections stay in their journal.', label: 'Remove from group', danger: true,
+            ok: () => { this.updGroup(G.id, g => ({ ...g, members: g.members.filter(x => x.id !== m.id) })); this.setState({ sheet: null }); this.toast(first(m.id) + ' was removed'); } }) })) };
+    }
+
+    const sh = s.sheet || {};
+    let cf = {};
+    if (sh.type === 'confirm') cf = { title: sh.title, body: sh.body, label: sh.label, okBg: sh.danger ? '#A4442E' : '#2F3A24', ok: sh.ok || this.closeSheet, hasCancel: !sh.noCancel };
+    let shareRows = [];
+    if (sh.type === 'share') {
+      const e = s.entries.find(x => x.id === sh.id);
+      shareRows = s.groups.map((g, i) => { const on = e.shares.includes(g.id); return { name: g.name, sub: g.members.length + ' members' + (on ? ' · shared' : ''), border: i ? '1px solid #F0EBDF' : 'none', box: on ? '#2F3A24' : '#CFC8B7', fillBg: on ? '#2F3A24' : 'transparent', check: on ? 'check' : '',
+        toggle: () => {
+          if (!on) { this.setState(st => ({ entries: st.entries.map(x => x.id === e.id ? { ...x, shares: [...x.shares, g.id], seen: { ...x.seen, [g.id]: [] } } : x) })); this.toast('Shared with ' + g.name); return; }
+          const n = s.comments.filter(x => x.e === e.id && x.g === g.id).length;
+          this.confirm({ title: 'Stop sharing with ' + g.name + '?', body: 'Members of ' + g.name + ' won’t see it anymore' + (n ? ', and its ' + n + ' comment' + (n > 1 ? 's' : '') + ' there will be deleted' : '') + '. It stays in your journal and in any other groups.', label: 'Stop sharing', danger: true,
+            ok: () => { this.setState(st => ({ entries: st.entries.map(x => x.id === e.id ? { ...x, shares: x.shares.filter(y => y !== g.id) } : x), comments: st.comments.filter(x => !(x.e === e.id && x.g === g.id)), sheet: { type: 'share', id: e.id }, dgid: null })); this.toast('No longer shared with ' + g.name); } });
+        } }; });
+    }
+    const pickRows = G && sh.type === 'pick' ? mine.filter(e => !e.draft && !e.shares.includes(G.id)).map((e, i) => ({ title: e.title, meta: [e.scripture, dLabel(e.day)].filter(Boolean).join(' · '), border: i ? '1px solid #F0EBDF' : 'none',
+      pick: () => { this.setState(st => ({ entries: st.entries.map(x => x.id === e.id ? { ...x, shares: [...x.shares, G.id], seen: { ...x.seen, [G.id]: [] } } : x), sheet: null })); this.toast('Shared with ' + G.name); } })) : [];
+
+    const lastAdminOf = s.groups.filter(g => g.members.length > 1 && g.members.filter(m => m.role === 'admin').length === 1 && g.members.find(m => m.id === 'me' && m.role === 'admin'));
+    const tabDefs = [['home', 'Home', 'home'], ['journal', 'Journal', 'book_2'], ['groups', 'Groups', 'group'], ['me', 'You', 'person']];
+    const showComposer = v.entry && en.hasDiscussion;
+    const showTabs = isRoot && !loading ? true : isRoot;
+
+    return {
+      scrollRef: this.scrollRef,
+      flows: FLOWS.map(([k, label], i) => ({ n: i + 1, label, bg: s.flow === k ? '#FFFDF8' : 'transparent', go: () => { clearTimeout(this.st); clearTimeout(this.pt); this.setState(this.fresh(k)); } })),
+      hint: flowDef ? flowDef[2] : '', hasHint: !!flowDef, showApprove: s.pending.length > 0,
+      simApprove: () => { this.setState(st => ({ pending: [], groups: [...st.groups, { id: 'wt', name: 'Wednesday Table', members: [mem('daniel', 'admin'), mem('leah', 'member'), mem('eli', 'member'), mem('me', 'member')], requests: [], link: { code: 'wt-9Pd1', exp: 'Nov 17', on: true } }],
+        notifs: [{ id: 'n' + Date.now(), who: 'daniel', text: 'approved your request. You’re in Wednesday Table.', time: 'Just now', unread: true, to: { v: 'group', id: 'wt' } }, ...st.notifs] })); this.toast('Daniel approved your request'); },
+      sims: [['normal', 'Normal'], ['offline', 'Offline'], ['fail', 'Save fails'], ['loading', 'Loading']].map(([k, label]) => ({ label, bg: s.sim === k ? '#2F3A24' : '#D6D0C2', fg: s.sim === k ? '#FFFDF8' : '#24261E', pick: set({ sim: k }) })),
+      isOffline: s.sim === 'offline', signalIcon: s.sim === 'offline' ? 'signal_cellular_off' : 'signal_cellular_alt', isLoading: loading, v,
+      back: this.back, goNotifs: () => this.push({ v: 'notifs' }), goJournal: () => this.goTab('journal'), goGroupsTab: () => this.setState({ tab: 'groups', stack: [] }),
+      hasUnread: unread > 0, unreadCount: unread,
+      wroteToday: !!todayE, notWroteToday: !todayE, todayTitle: todayE ? todayE.title : '', openToday: () => todayE && this.openEntry(todayE.id),
+      todayShare: todayE ? (todayE.shares.length ? 'Shared with ' + list(todayE.shares.map(gName)) : 'Private · only you') : '',
+      hasDraft: !!draftE, draftTitle: draftE ? (draftE.title || 'Untitled') : '', openDraft: () => draftE && this.openEditor(draftE.id),
+      newReflection: () => { this.setState({ sheet: null }); this.openEditor(draftE ? draftE.id : null); },
+      writeLabel: draftE ? 'Continue writing' : 'Write today’s reflection',
+      hasStreak: streak > 0, streakLine: streak + '-day streak',
+      hasGroupNew: !!groupLine, groupLine, groupAvs: avIds.map((id, i) => ({ ...av(id), ml: i ? '-8px' : '0' })),
+      hasGroups: s.groups.length > 0, amSkipLabel: s.groups.length ? 'Not today' : 'Done',
+      amShare: () => c.id && this.setState({ sheet: { type: 'share', id: c.id } }),
+      amSkip: () => this.setState({ stack: [], tab: 'home', sheet: null }),
+      shareDone: () => c.v === 'amen' ? this.setState({ stack: [], tab: 'home', sheet: null }) : this.closeSheet(),
+      week, groupNew, recent,
+      q: s.q, onQ: e => this.setState({ q: e.target.value }),
+      jFilters: jDefs.map(([k, label]) => ({ label, bg: s.jf === k ? '#2F3A24' : '#ECE6D8', fg: s.jf === k ? '#FFFDF8' : '#4A4A40', pick: set({ jf: k }) })),
+      jRows, jHasRows: jRows.length > 0, jEmpty: !jRows.length,
+      jEmptyTitle: qq ? 'No matches' : s.jf === 'fav' ? 'No favorites yet' : s.jf === 'drafts' ? 'No drafts' : s.jf === 'shared' ? 'Nothing shared yet' : 'Your journal is empty',
+      jEmptySub: qq ? 'Try a different word or verse.' : s.jf === 'fav' ? 'Tap the star on a reflection to keep it here.' : s.jf === 'drafts' ? 'Unfinished reflections save here automatically.' : 'Write your first reflection. It stays private unless you share it.',
+      ed, en, gr, mentionList, mentionOpen,
+      showComposer, draft: s.draft, onDraft: e => this.setState({ draft: e.target.value }), onDraftKey: e => { if (e.key === 'Enter') this.sendComment(); }, sendComment: this.sendComment,
+      editingComment: !!s.editC, cancelEdit: set({ editC: null, draft: '' }), composerPh: en.groupName ? 'Comment in ' + en.groupName + '…' : 'Comment…',
+      groupRows: s.groups.map(g => { const nw = s.entries.filter(e => e.owner !== 'me' && e.shares.includes(g.id) && !(e.seen[g.id] || []).includes('me')).length; const me = g.members.find(m => m.id === 'me');
+        const last = s.entries.filter(e => !e.draft && e.shares.includes(g.id)).sort((a, b) => b.day - a.day)[0];
+        return { name: g.name, initial: g.name[0], sub: g.members.length + ' members · ' + (me.role === 'admin' ? 'Admin' : 'Member'), last: last ? first(last.owner) + ' shared ' + dLabel(last.day).toLowerCase() : 'No reflections yet', hasNew: nw > 0, newCount: nw, open: () => this.push({ v: 'group', id: g.id }) }; }),
+      hasPending: s.pending.length > 0, pendingRows: s.pending, noGroups: !s.groups.length && !s.pending.length,
+      openCreate: () => { this.setState({ newName: '' }); this.push({ v: 'create' }); },
+      newName: s.newName, onNewName: e => this.setState({ newName: e.target.value }), createBg: s.newName.trim() ? '#2F3A24' : '#B9B4A6',
+      createGroup: () => { const n = s.newName.trim(); if (!n) return; const id = 'g' + Date.now();
+        this.setState(st => ({ groups: [...st.groups, { id, name: n, members: [mem('me', 'admin')], requests: [], link: { code: n.toLowerCase().replace(/[^a-z]/g, '').slice(0, 4) + '-' + Math.random().toString(36).slice(2, 6), exp: 'Nov 19', on: true } }], stack: [{ v: 'group', id }], tab: 'groups', gtab: 'members', newName: '' })); this.toast('Group created. Invite your people'); },
+      notifs: s.notifs.map(n => ({ ...av(n.who), avBg: AV[n.who][0], avFg: AV[n.who][1], who: P[n.who], text: n.text, time: n.time, unread: n.unread, bg: n.unread ? '#FFFDF8' : 'transparent',
+        open: () => { this.setState(st => ({ notifs: st.notifs.map(x => x.id === n.id ? { ...x, unread: false } : x) })); this.resolve(n.to); } })),
+      notifsEmpty: !s.notifs.length, markAll: () => this.setState({ notifs: s.notifs.map(n => ({ ...n, unread: false })) }),
+      myName: s.myName, onMyName: e => this.setState({ myName: e.target.value }), myCount: mine.filter(e => !e.draft).length,
+      pushTrack: s.push ? '#2F3A24' : '#DAD5C8', pushJustify: s.push ? 'flex-end' : 'flex-start', togglePush: () => { this.setState({ push: !s.push }); this.toast(s.push ? 'Push notifications off' : 'Push notifications on'); },
+      signOut: () => this.confirm({ title: 'Sign out?', body: 'Unsynced drafts on this device will be kept until you sign back in.', label: 'Sign out', ok: () => { this.setState({ sheet: null }); this.toast('Signed out (demo)'); } }),
+      deleteAccount: () => lastAdminOf.length
+        ? this.confirm({ title: 'Make another admin first', body: 'You’re the only admin of ' + list(lastAdminOf.map(g => g.name)) + '. Promote someone else before deleting your account, so the group isn’t left without an admin.', label: 'Got it', noCancel: true })
+        : this.confirm({ title: 'Delete your account?', body: 'All your reflections, shares and comments will be permanently deleted.', label: 'Delete account', danger: true }),
+      inviteOk: !c.expired, inviteExpired: !!c.expired,
+      requestJoin: () => this.setState({ pending: [{ name: 'Wednesday Table' }], stack: [{ v: 'pending' }], tab: 'groups' }),
+      fbTitle: c.title || '', fbText: c.text || '',
+      tabs: tabDefs.map(([k, label, icon]) => { const on = s.tab === k; return { label, icon, current: on ? 'page' : 'false', color: on ? '#24261E' : '#6B6A60', pill: on ? '#E3E8D3' : 'transparent', fill: on ? 1 : 0, dot: k === 'me' && unread > 0, go: () => this.goTab(k) }; }),
+      showTabs, hasToast: !!s.toast, toast: s.toast, toastBottom: showTabs ? '100px' : showComposer ? '96px' : '110px',
+      hasSheet: !!s.sheet, closeSheet: this.closeSheet,
+      sh: { confirm: sh.type === 'confirm', share: sh.type === 'share', pick: sh.type === 'pick', settings: sh.type === 'settings' }, cf, shareRows, pickRows, pickEmpty: sh.type === 'pick' && !pickRows.length,
+      renameVal: s.renameVal, onRename: e => this.setState({ renameVal: e.target.value }),
+      saveRename: () => { if (!G || !s.renameVal.trim()) return; this.updGroup(G.id, g => ({ ...g, name: s.renameVal.trim() })); this.setState({ sheet: null }); this.toast('Group renamed'); },
+      leaveGroup: () => { if (!G) return; const me = G.members.find(m => m.id === 'me'); const admins = G.members.filter(m => m.role === 'admin').length;
+        if (me.role === 'admin' && admins === 1 && G.members.length > 1) return this.confirm({ title: 'Make another admin first', body: 'You’re the only admin of ' + G.name + '. Promote another member before you leave.', label: 'Got it', noCancel: true });
+        this.confirm({ title: 'Leave ' + G.name + '?', body: 'You’ll lose access to its reflections and discussions. Your own reflections stay in your journal.', label: 'Leave group', danger: true, ok: () => { this.setState(st => ({ groups: st.groups.filter(g => g.id !== G.id), stack: [], tab: 'groups', sheet: null })); this.toast('You left ' + G.name); } }); },
+      deleteGroup: () => G && this.confirm({ title: 'Delete ' + G.name + '?', body: 'All ' + G.members.length + ' members lose access and every discussion in this group is deleted. Reflections stay in each author’s journal.', label: 'Delete group', danger: true,
+        ok: () => { this.setState(st => ({ groups: st.groups.filter(g => g.id !== G.id), entries: st.entries.map(e => ({ ...e, shares: e.shares.filter(x => x !== G.id) })), stack: [], tab: 'groups', sheet: null })); this.toast('Group deleted'); } }),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Story &amp; Spoon — Case study · Maya Yoo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:oklch(0.955 0.015 75);font-family:'Work Sans',sans-serif;color:oklch(0.22 0.01 50);}
+a{color:oklch(0.55 0.14 40);text-decoration:none;}
+a:hover{color:oklch(0.45 0.14 40);}
+@media (max-width:920px){
+  [data-g2]{grid-template-columns:minmax(0,1fr) !important;}
+  [data-g4]{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+  [data-g3]{grid-template-columns:minmax(0,1fr) !important;}
+  [data-g5]{grid-template-columns:minmax(0,1fr) !important;}
+  [data-vs]>div{grid-template-columns:minmax(0,0.9fr) minmax(0,1fr) minmax(0,1fr) !important;font-size:13.5px !important;}
+}
+</style>
+</helmet>
+<div style="min-height:100vh;">
+  <nav style="position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(20px,4vw,48px);background:oklch(0.955 0.015 75 / 0.92);backdrop-filter:blur(12px);font-size:13.5px;font-weight:600;">
+    <a href="index.html" style="font-family:'DM Serif Display',serif;font-weight:400;font-size:20px;color:oklch(0.22 0.01 50);">Maya Yoo</a>
+    <div style="display:flex;gap:clamp(12px,2.2vw,26px);align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+      <sc-for list="{{ jump }}" as="j" hint-placeholder-count="4"><a href="{{ j.href }}" data-jump="" style="color:oklch(0.45 0.02 50);" style-hover="color:oklch(0.22 0.01 50);">{{ j.l }}</a></sc-for>
+      <a href="daviswithmaya.html" style="color:oklch(0.22 0.01 50);">Next →</a>
+    </div>
+  </nav>
+
+  <section data-g2="" style="max-width:1240px;margin:0 auto;padding:clamp(36px,6vw,80px) clamp(20px,4vw,48px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center;box-sizing:border-box;">
+    <div style="display:flex;flex-direction:column;gap:22px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:1.8px;color:oklch(0.55 0.14 40);">STORY &amp; SPOON · RESTAURANT MARKETING STUDIO</div>
+      <h1 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(48px,6.6vw,92px);line-height:0.95;letter-spacing:-0.02em;margin:0;text-wrap:balance;">A marketing studio for the restaurants <em style="color:oklch(0.55 0.14 40);">nobody markets.</em></h1>
+      <p style="font-size:18px;line-height:1.55;margin:0;max-width:480px;color:oklch(0.35 0.02 50);text-wrap:pretty;">Local restaurants have great food and no time for marketing. We build their website, Instagram and Google presence from one shoot day, then hand it all back.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid oklch(0.82 0.02 60);padding-top:18px;font-size:13.5px;line-height:1.45;">
+        <div style="display:flex;flex-direction:column;gap:4px;"><span style="font-size:11px;font-weight:700;letter-spacing:1.4px;color:oklch(0.5 0.02 50);">MY ROLE</span><span style="font-weight:600;">Co-founder, Creative &amp; Marketing Director</span></div>
+        <div style="display:flex;flex-direction:column;gap:4px;"><span style="font-size:11px;font-weight:700;letter-spacing:1.4px;color:oklch(0.5 0.02 50);">PARTNER</span><span style="font-weight:600;">Lucas Yoo, Technical Director</span></div>
+        <div style="display:flex;flex-direction:column;gap:4px;"><span style="font-size:11px;font-weight:700;letter-spacing:1.4px;color:oklch(0.5 0.02 50);">FOUNDED</span><a href="https://storyandspoon.co/" style="font-weight:600;">July 2026 · storyandspoon.co ↗</a></div>
+      </div>
+    </div>
+    <div style="border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -40px oklch(0.2 0.02 50 / 0.5);border:1px solid oklch(0.85 0.02 60);">
+      <div style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:oklch(0.93 0.01 60);border-bottom:1px solid oklch(0.85 0.02 60);"><span style="width:10px;height:10px;border-radius:50%;background:oklch(0.7 0.15 25);"></span><span style="width:10px;height:10px;border-radius:50%;background:oklch(0.8 0.14 85);"></span><span style="width:10px;height:10px;border-radius:50%;background:oklch(0.72 0.14 145);"></span><span style="margin-left:10px;font-size:12px;color:oklch(0.45 0.02 50);">storyandspoon.co</span><span style="margin-left:auto;font-size:11px;font-weight:700;letter-spacing:1px;color:oklch(0.55 0.14 40);">LIVE · SCROLL</span></div>
+      <iframe src="https://storyandspoon.co/" title="Story &amp; Spoon website" loading="lazy" style="display:block;width:100%;height:clamp(340px,42vw,520px);border:0;"></iframe>
+    </div>
+  </section>
+
+  <section style="max-width:1240px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(20px,4vw,48px) 0;box-sizing:border-box;">
+    <div data-g4="" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,36px);border-top:1.5px solid oklch(0.22 0.01 50);padding-top:22px;">
+      <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="font-family:'DM Serif Display',serif;font-size:clamp(44px,5vw,68px);line-height:1;color:{{ s.c }};">{{ s.v }}</div>
+          <div style="font-size:14px;line-height:1.4;color:oklch(0.38 0.02 50);">{{ s.l }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="different" style="max-width:1240px;margin:0 auto;padding:clamp(80px,10vw,136px) clamp(20px,4vw,48px) 0;box-sizing:border-box;scroll-margin-top:70px;">
+    <div style="font-size:12px;font-weight:700;letter-spacing:1.8px;color:oklch(0.55 0.14 40);margin-bottom:14px;">01 · WHY WE’RE DIFFERENT</div>
+    <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(40px,5vw,68px);line-height:0.98;letter-spacing:-0.015em;margin:0 0 clamp(32px,4vw,48px);max-width:900px;text-wrap:balance;">We’re not an agency that studies students. <em style="color:oklch(0.55 0.14 40);">We are the audience.</em></h2>
+    <div data-g3="" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-bottom:clamp(40px,5vw,64px);">
+      <sc-for list="{{ diffs }}" as="d" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="font-family:'DM Serif Display',serif;font-size:56px;line-height:1;color:oklch(0.55 0.14 40);">{{ d.big }}</div>
+          <div style="font-size:19px;font-weight:600;line-height:1.25;">{{ d.t }}</div>
+          <div style="font-size:15.5px;line-height:1.55;color:oklch(0.38 0.02 50);text-wrap:pretty;">{{ d.d }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div data-vs="" style="border-radius:18px;overflow:hidden;border:1px solid oklch(0.82 0.02 60);background:#fff;">
+      <div style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1fr) minmax(0,1fr);background:oklch(0.22 0.01 50);color:oklch(0.955 0.015 75);font-size:12px;font-weight:700;letter-spacing:1.4px;">
+        <div style="padding:14px 18px;"></div><div style="padding:14px 18px;color:oklch(0.75 0.01 60);">A TYPICAL AGENCY</div><div style="padding:14px 18px;color:oklch(0.78 0.12 45);">STORY &amp; SPOON</div>
+      </div>
+      <sc-for list="{{ vs }}" as="v" hint-placeholder-count="5">
+        <div style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1fr) minmax(0,1fr);border-top:1px solid oklch(0.9 0.01 60);font-size:15px;line-height:1.45;">
+          <div style="padding:16px 18px;font-weight:700;">{{ v.k }}</div>
+          <div style="padding:16px 18px;color:oklch(0.5 0.02 50);">{{ v.a }}</div>
+          <div style="padding:16px 18px;font-weight:600;background:oklch(0.97 0.02 60);">{{ v.b }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="offer" style="max-width:1240px;margin:0 auto;padding:clamp(80px,10vw,136px) clamp(20px,4vw,48px) 0;box-sizing:border-box;scroll-margin-top:70px;">
+    <div style="font-size:12px;font-weight:700;letter-spacing:1.8px;color:oklch(0.55 0.14 40);margin-bottom:14px;">02 · THE OFFER</div>
+    <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(40px,5vw,68px);line-height:0.98;letter-spacing:-0.015em;margin:0 0 clamp(32px,4vw,48px);">One shoot day. Every channel.</h2>
+    <div data-g5="" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1.5px solid oklch(0.22 0.01 50);">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
+        <div style="padding:20px 18px 0 0;display:flex;flex-direction:column;gap:10px;position:relative;">
+          <div style="width:12px;height:12px;border-radius:50%;background:oklch(0.55 0.14 40);margin-top:-27px;"></div>
+          <div style="font-size:12px;font-weight:700;color:oklch(0.5 0.02 50);">{{ s.n }}</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:30px;line-height:1;">{{ s.t }}</div>
+          <div style="font-size:14.5px;line-height:1.5;color:oklch(0.38 0.02 50);">{{ s.d }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="client" style="margin-top:clamp(80px,10vw,136px);background:oklch(0.88 0.04 45);scroll-margin-top:70px;">
+    <div style="max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,104px) clamp(20px,4vw,48px);box-sizing:border-box;display:flex;flex-direction:column;gap:clamp(36px,5vw,56px);">
+      <div data-g2="" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:end;">
+        <div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:1.8px;margin-bottom:14px;">03 · CLIENT 01 · NAYA DESSERT CAFE</div>
+          <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(44px,5.6vw,80px);line-height:0.95;letter-spacing:-0.015em;margin:0;">Dessert, <em style="color:oklch(0.5 0.16 35);">told</em> like a story.</h2>
+        </div>
+        <p style="font-size:17px;line-height:1.55;margin:0;text-wrap:pretty;">I cold-DMed the owner, walked in with a written proposal, and ran a 30-day engagement: strategy, shoots, editing, captions and community. The insight that drove it: students follow people, not promos. A staff birthday reel got 2,022 views; the flyers got about 650.</p>
+      </div>
+      <div data-g4="" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,36px);">
+        <sc-for list="{{ naya }}" as="s" hint-placeholder-count="4">
+          <div style="border-top:1.5px solid oklch(0.22 0.01 50);padding-top:14px;display:flex;flex-direction:column;gap:6px;">
+            <div style="font-family:'DM Serif Display',serif;font-size:clamp(40px,4.4vw,60px);line-height:1;">{{ s.v }}</div>
+            <div style="font-size:14px;line-height:1.4;">{{ s.l }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px;"><div style="font-family:'DM Serif Display',serif;font-size:30px;">Same account, 30 days apart.</div><div style="font-size:13px;font-weight:600;">drag the line ↔</div></div>
+        <div data-ba="" onPointerDown="{{ baDown }}" style="position:relative;aspect-ratio:2166/1716;max-height:760px;width:100%;border-radius:18px;overflow:hidden;background:#0b0d10;cursor:ew-resize;touch-action:pan-y;user-select:none;">
+          <img src="naya-after.png" alt="naYa Instagram in November, after" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;">
+          <div style="position:absolute;inset:0;clip-path:{{ baClip }};"><img src="naya-before.png" alt="naYa Instagram in September, before" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;"></div>
+          <div style="position:absolute;top:0;bottom:0;left:{{ baPos }};width:2px;background:#fff;transform:translateX(-1px);pointer-events:none;"><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;color:oklch(0.22 0.01 50);display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);">↔</div></div>
+          <div style="position:absolute;left:14px;bottom:14px;font-size:12px;font-weight:600;background:rgba(0,0,0,.6);color:#fff;padding:6px 10px;border-radius:6px;pointer-events:none;">Before · Sep · flyers, 467 followers</div>
+          <div style="position:absolute;right:14px;bottom:14px;font-size:12px;font-weight:600;background:oklch(0.5 0.16 35);color:#fff;padding:6px 10px;border-radius:6px;pointer-events:none;">After · Nov · people first, 596 followers</div>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px;"><div style="font-family:'DM Serif Display',serif;font-size:30px;">Shot + edited by me.</div><a href="story-and-spoon-naya.html" style="font-size:14px;font-weight:700;color:oklch(0.22 0.01 50);border-bottom:1.5px solid oklch(0.22 0.01 50);">The full naYa case study →</a></div>
+        <div style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;">
+          <sc-for list="{{ reels }}" as="r" hint-placeholder-count="7">
+            <div style="flex:0 0 clamp(150px,15vw,190px);scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;">
+              <div style="aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;"><video data-inview="" src="{{ r.f }}" muted="{{ true }}" loop="{{ true }}" playsinline="{{ true }}" autoplay="{{ true }}" preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;"></video></div>
+              <div style="font-size:12.5px;font-weight:600;">{{ r.l }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="build" style="max-width:1240px;margin:0 auto;padding:clamp(80px,10vw,136px) clamp(20px,4vw,48px) 0;box-sizing:border-box;scroll-margin-top:70px;">
+    <div data-g2="" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:end;margin-bottom:clamp(28px,4vw,44px);">
+      <div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:1.8px;color:oklch(0.55 0.14 40);margin-bottom:14px;">04 · THE SALES DEMO</div>
+        <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(40px,5vw,68px);line-height:0.98;letter-spacing:-0.015em;margin:0;">Half Past: a client we invented to win real ones.</h2>
+      </div>
+      <p style="font-size:16.5px;line-height:1.55;margin:0;color:oklch(0.38 0.02 50);text-wrap:pretty;">A concept café-by-day, bar-by-night, branded like a paying client, so owners see exactly what they’d get before they sign. I did the brand, design and build.</p>
+    </div>
+    <div data-g2="" style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;">
+      <div style="display:flex;flex-direction:column;gap:8px;"><iframe src="halfpast.html" title="Half Past website" loading="lazy" style="width:100%;height:clamp(380px,40vw,520px);border:1px solid oklch(0.82 0.02 60);border-radius:14px;background:#fff;"></iframe><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;"><span>The website · scroll inside</span><a href="halfpast.html">Open ↗</a></div></div>
+      <div style="display:flex;flex-direction:column;gap:8px;"><iframe src="halfpast-instagram.html" title="Half Past Instagram system" loading="lazy" style="width:100%;height:clamp(380px,40vw,520px);border:1px solid oklch(0.82 0.02 60);border-radius:14px;background:#fff;"></iframe><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;"><span>Instagram system · templates staff can reuse</span><a href="halfpast-instagram.html">Open ↗</a></div></div>
+    </div>
+    <div style="margin-top:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px;"><div style="font-family:'DM Serif Display',serif;font-size:28px;">The pitch deck</div><div style="font-size:13px;font-weight:600;color:oklch(0.45 0.02 50);">9 slides · scroll →</div></div>
+      <div style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;">
+        <sc-for list="{{ deck }}" as="d" hint-placeholder-count="4">
+          <div style="flex:0 0 clamp(260px,30vw,380px);scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;"><img src="{{ d.src }}" alt="{{ d.label }}" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid oklch(0.85 0.02 60);"><div style="font-size:13px;font-weight:600;">{{ d.label }}</div></div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1240px;margin:0 auto;padding:clamp(80px,10vw,136px) clamp(20px,4vw,48px) 0;box-sizing:border-box;">
+    <div data-g2="" style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:1.8px;color:oklch(0.55 0.14 40);">05 · HOW WE RUN IT</div>
+        <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(38px,4.6vw,60px);line-height:0.98;letter-spacing:-0.015em;margin:0;">The back office, built before client one.</h2>
+        <img src="screenshot-2026-09-02-at-4-30-08-pm.jpg" alt="Client pipeline tracker" loading="lazy" style="width:100%;border-radius:12px;border:1px solid oklch(0.85 0.02 60);margin-top:8px;">
+        <div style="font-size:13px;color:oklch(0.45 0.02 50);">Pipeline tracker: Researched → Contacted → Meeting → Proposal → Client</div>
+      </div>
+      <div style="display:flex;flex-direction:column;">
+        <sc-for list="{{ tools }}" as="t" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid oklch(0.85 0.02 60);">
+            <div style="font-family:'DM Serif Display',serif;font-size:22px;color:oklch(0.55 0.14 40);">{{ t.n }}</div>
+            <div style="display:flex;flex-direction:column;gap:4px;"><div style="font-size:17px;font-weight:600;">{{ t.name }}</div><div style="font-size:14.5px;line-height:1.5;color:oklch(0.42 0.02 50);">{{ t.desc }}</div></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof" style="max-width:1240px;margin:0 auto;padding:clamp(80px,10vw,136px) clamp(20px,4vw,48px) 0;box-sizing:border-box;scroll-margin-top:70px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px;">
+      <div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:1.8px;color:oklch(0.55 0.14 40);margin-bottom:14px;">06 · THE TRACK RECORD</div>
+        <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(40px,5vw,68px);line-height:0.98;letter-spacing:-0.015em;margin:0;max-width:760px;">30+ local collabs owners had already seen.</h2>
+      </div>
+      <div style="font-size:13.5px;font-weight:600;color:oklch(0.45 0.02 50);">From DavisWithMaya, before the studio existed</div>
+    </div>
+    <div style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;">
+      <sc-for list="{{ proof }}" as="p" hint-placeholder-count="6">
+        <div style="flex:0 0 clamp(160px,17vw,210px);scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;">
+          <div style="aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;"><video data-inview="" src="{{ p.f }}" muted="{{ true }}" loop="{{ true }}" playsinline="{{ true }}" autoplay="{{ true }}" preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;"></video></div>
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:13.5px;"><span style="font-weight:600;">{{ p.n }}</span><span style="font-weight:700;color:oklch(0.55 0.14 40);">{{ p.v }}</span></div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1240px;margin:0 auto;padding:clamp(80px,10vw,136px) clamp(20px,4vw,48px) 0;box-sizing:border-box;">
+    <div style="font-size:12px;font-weight:700;letter-spacing:1.8px;color:oklch(0.55 0.14 40);margin-bottom:14px;">WHAT THIS PROVES</div>
+    <div data-g4="" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,36px);">
+      <sc-for list="{{ proves }}" as="p" hint-placeholder-count="4">
+        <div style="border-top:1.5px solid oklch(0.22 0.01 50);padding-top:16px;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-family:'DM Serif Display',serif;font-size:28px;line-height:1.05;">{{ p.t }}</div>
+          <div style="font-size:15px;line-height:1.5;color:oklch(0.38 0.02 50);">{{ p.d }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="margin-top:clamp(80px,10vw,136px);background:oklch(0.22 0.01 50);color:oklch(0.955 0.015 75);">
+    <div style="max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,112px) clamp(20px,4vw,48px) clamp(40px,5vw,56px);box-sizing:border-box;">
+      <div style="font-family:'DM Serif Display',serif;font-size:clamp(52px,8.4vw,124px);line-height:0.9;letter-spacing:-0.02em;">Got a menu worth <em style="color:oklch(0.75 0.12 45);">talking about?</em></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-top:1px solid oklch(0.38 0.01 50);margin-top:clamp(40px,6vw,72px);padding-top:24px;">
+        <div style="display:flex;gap:24px;flex-wrap:wrap;font-size:14px;font-weight:600;"><a href="https://storyandspoon.co/" style="color:oklch(0.955 0.015 75);border-bottom:1px solid oklch(0.6 0.01 60);">storyandspoon.co ↗</a><a href="story-and-spoon-full.html" style="color:oklch(0.955 0.015 75);border-bottom:1px solid oklch(0.6 0.01 60);">Full breakdown →</a></div>
+        <a href="daviswithmaya.html" style="display:flex;align-items:center;gap:18px;color:oklch(0.955 0.015 75);" style-hover="color:oklch(0.75 0.12 45);"><div style="text-align:right;"><div style="font-size:11.5px;letter-spacing:1.8px;font-weight:700;color:oklch(0.7 0.01 60);">NEXT CASE STUDY</div><div style="font-family:'DM Serif Display',serif;font-size:clamp(34px,4.6vw,56px);line-height:1;margin-top:6px;">DavisWithMaya</div></div><div style="width:56px;height:56px;border-radius:50%;border:1.5px solid oklch(0.5 0.01 60);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">→</div></a>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { ba: 50 };
+  componentDidMount() {
+    const tick = () => document.querySelectorAll('video[data-inview]').forEach(v => {
+      const b = v.getBoundingClientRect(); const p = v.closest('[style*="overflow-x"]'); let vis = b.bottom > 0 && b.top < innerHeight && b.right > 0 && b.left < innerWidth;
+      if (vis && p) { const r = p.getBoundingClientRect(); vis = b.right > r.left && b.left < r.right; }
+      v.muted = true; if (vis) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause();
+    });
+    this._u = () => { if (this._r) return; this._r = requestAnimationFrame(() => { this._r = 0; tick(); }); };
+    addEventListener('scroll', this._u, { passive: true, capture: true }); addEventListener('resize', this._u);
+    this._poll = setInterval(tick, 1200); setTimeout(tick, 200);
+    this._mv = e => { if (!this._drag) return; const el = document.querySelector('[data-ba]'); if (!el) return; const r = el.getBoundingClientRect(); this.setState({ ba: Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)) }); };
+    this._up = () => { this._drag = false; };
+    addEventListener('pointermove', this._mv); addEventListener('pointerup', this._up); addEventListener('pointercancel', this._up);
+  }
+  componentWillUnmount() { clearInterval(this._poll); removeEventListener('scroll', this._u, { capture: true }); removeEventListener('resize', this._u); removeEventListener('pointermove', this._mv); removeEventListener('pointerup', this._up); removeEventListener('pointercancel', this._up); }
+  renderVals() {
+    const acc = 'oklch(0.55 0.14 40)', ink = 'oklch(0.22 0.01 50)';
+    return {
+      jump: [{ l: 'Why us', href: '#different' }, { l: 'Offer', href: '#offer' }, { l: 'Client 01', href: '#client' }, { l: 'Demo build', href: '#build' }],
+      stats: [{ v: '50', l: 'restaurants researched', c: ink }, { v: '20', l: 'owners contacted', c: ink }, { v: '3', l: 'proposal decks built', c: ink }, { v: '1', l: 'client signed, delivered, handed back', c: acc }],
+      diffs: [
+        { big: '6.5M+', t: 'We already own the audience.', d: 'Our founder runs DavisWithMaya (5.4M profile views in a month) and Daily UC Davis (1.1M views in 30 days). We know what makes Davis students walk in, because they’re who we post for every day.' },
+        { big: '1 day', t: 'One shoot feeds every channel.', d: 'A single organized shoot becomes the website, the Instagram, and the Google listing, so owners give us one afternoon, not a month of meetings.' },
+        { big: '100%', t: 'Built to hand back.', d: 'Owners keep everything: the templates, the playbook and the login. No lock-in, no retainer they can’t walk away from.' },
+      ],
+      vs: [
+        { k: 'Who makes it', a: 'Account managers and outsourced creators', b: 'The founders, on set and in the edit' },
+        { k: 'Audience', a: 'Paid ads to find students', b: 'Already reaching them organically' },
+        { k: 'Scope', a: 'Social only, or web only', b: 'Website, Instagram and Google in one launch' },
+        { k: 'Timeline', a: 'Months of onboarding', b: 'One shoot day to launch' },
+        { k: 'At the end', a: 'You keep paying, or lose it', b: 'You own every asset and template' },
+      ],
+      steps: [
+        { n: '01', t: 'Visit', d: 'Walk the space and find what makes it worth talking about.' },
+        { n: '02', t: 'Film', d: 'Food, room, people and motion in one organized shoot day.' },
+        { n: '03', t: 'Build', d: 'Website, Instagram, Google presence and brand assets.' },
+        { n: '04', t: 'Launch', d: 'A rollout across every channel guests actually use.' },
+        { n: '05', t: 'Hand off', d: 'Train the team and deliver every asset, or stay on monthly.' },
+      ],
+      naya: [{ v: '52.5K', l: 'views in 30 days' }, { v: '20×', l: 'top reel vs. the old average' }, { v: '+28%', l: 'followers, 467 → 596' }, { v: '16.4K', l: 'views on one collab reel, a third of the month' }],
+      reels: [{ f: 'gv-naya.mp4', l: '5 of you get free dessert · 16.4K' }].concat([1, 2, 3, 4, 5, 6].map(n => ({ f: 'naya-reel-' + n + '.mp4', l: 'naYa reel ' + n }))),
+      deck: [['sas-deck-cover-patio.jpg', 'Cover · the proposal'], ['sas-slide-truth.jpg', 'People choose how they feel'], ['sas-slide-story.jpg', 'Why story matters'], ['sas-slide-whatwedo.jpg', 'What we do for you'], ['sas-slide-posts.jpg', 'Five kinds of posts'], ['sas-slide-howwework.jpg', 'Run, build, hand off'], ['sas-slide-proof.jpg', 'Proof, not promises'], ['sas-slide-team.jpg', 'Who we are'], ['sas-slide-close.jpg', 'Close']].map(([src, label]) => ({ src, label })),
+      tools: [
+        ['Prospect list', '50 Davis and Sacramento restaurants scored on their digital presence'], ['Client pipeline tracker', 'Every lead, stage and next step in one place'], ['Services agreement', 'Signed before the first shoot day'], ['Onboarding questionnaire', 'Story, menu, hours and voice, collected once'], ['Invoice template', 'Ready to send the day a client says yes'], ['Content calendar & package guide', 'What ships each week, per package'],
+      ].map(([name, desc], i) => ({ n: '0' + (i + 1), name, desc })),
+      proof: [['gv-aggie-mental-health.mp4', 'Aggie Mental Health', '20K'], ['gv-guads.mp4', 'Guads', '19.8K'], ['gv-volt.mp4', 'Volt Coffee', '18.9K'], ['gv-naya.mp4', 'NaYa', '16.7K'], ['gv-jasmine-tea.mp4', 'Jasmine Tea', '13.8K'], ['gv-t-percent.mp4', 'T%', '11K'], ['gv-little-gem.mp4', 'Little Gem', '10.1K'], ['gv-crazy-hot-chicken.mp4', 'Crazy D’s', '9.6K'], ['gv-shabu-shack.mp4', 'Shabu Shack', '9K']].map(([f, n, v]) => ({ f, n, v })),
+      proves: [
+        { t: 'Business judgment', d: 'Spotted a gap firsthand and turned it into a product.' },
+        { t: 'Sales', d: 'Researched 50 restaurants, contacted 20, built 3 proposals, closed 1 from a cold DM.' },
+        { t: 'Brand & design', d: 'Studio identity, a client rebrand, and a demo site and Instagram system.' },
+        { t: 'Operations', d: 'Contracts, pipeline and delivery built before revenue.' },
+      ],
+      baPos: this.state.ba + '%', baClip: 'inset(0 ' + (100 - this.state.ba) + '% 0 0)',
+      baDown: e => { this._drag = true; this._mv(e); },
+    };
+  }
+}
+</script>
+</body>
+</html>

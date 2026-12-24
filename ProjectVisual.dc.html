@@ -52,12 +52,13 @@ new MutationObserver(function(){document.querySelectorAll('video').forEach(m);})
           <div style="width:8px;height:8px;border-radius:50%;background:oklch(0.72 0.14 145);"></div>
           <div style="margin-left:8px;flex:1;min-width:0;background:oklch(0.35 0.02 50);border-radius:6px;padding:4px 10px;font-size:10px;color:oklch(0.8 0.01 55);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ embedLabel }}</div>
         </div>
-        <div style="position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:oklch(0.97 0.005 55);">
-          <iframe src="{{ embed }}" title="Live site preview" loading="eager" scrolling="yes" style="position:absolute;top:0;left:0;width:250%;height:250%;border:0;transform:scale(0.4);transform-origin:0 0;display:block;"></iframe>
+        <div onMouseLeave="{{ siteOff }}" style="position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:oklch(0.97 0.005 55);contain:strict;isolation:isolate;">
+          <sc-if value="{{ hasPoster }}" hint-placeholder-val="{{ false }}"><img src="{{ poster }}" alt="" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block;"></sc-if><iframe data-live-frame="" src="{{ embed }}" title="Live site preview" loading="eager" scrolling="yes" style="{{ frameStyle }}"></iframe>
+          <div data-site-ov="" onClick="{{ siteOn }}" style="position:absolute;inset:0;z-index:2;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:linear-gradient(to top, oklch(0.2 0.015 50 / 0.35), transparent 45%);"><div style="background:oklch(0.2 0.015 50);color:oklch(0.97 0.01 60);padding:9px 16px;border-radius:100px;font-size:12px;font-weight:700;">Click to explore the live site</div></div>
         </div>
       </div>
       <div style="display:flex;justify-content:center;margin-top:12px;">
-        <a href="{{ embed }}" target="_blank" style="background:oklch(0.56 0.13 45);color:oklch(0.97 0.01 60);padding:9px 14px;border-radius:100px;font-size:11px;font-weight:800;letter-spacing:0.6px;white-space:nowrap;" style-hover="background:oklch(0.2 0.015 50);">SCROLL IT · OR OPEN FULL SITE ↗</a>
+        <a href="{{ embed }}" target="_blank" style="background:oklch(0.56 0.13 45);color:oklch(0.97 0.01 60);padding:9px 14px;border-radius:100px;font-size:11px;font-weight:800;letter-spacing:0.6px;white-space:nowrap;" style-hover="background:oklch(0.2 0.015 50);">OPEN FULL SITE ↗</a>
       </div>
     </div>
   </sc-if>
@@ -188,7 +189,7 @@ class Component extends DCLogic {
       isProtoWide: isProtoEmbed && !proj.embedTall,
       isProtoTall: isProtoEmbed && !!proj.embedTall,
       embedOpen: proj.embedLink || embed,
-      embedLabel: proj.embedLabel || 'live preview',
+      embedLabel: proj.embedLabel || 'live preview', siteOn: (e) => { const box = e.currentTarget.parentNode; const f = box.querySelector('iframe'); if (f) f.style.pointerEvents = 'auto'; e.currentTarget.style.display = 'none'; }, siteOff: (e) => { const box = e.currentTarget; const f = box.querySelector('iframe'); if (f) f.style.pointerEvents = 'none'; const o = box.querySelector('[data-site-ov]'); if (o) o.style.display = 'flex'; }, frameStyle: { position: 'absolute', top: 0, left: 0, width: '250%', height: '250%', border: 0, transform: 'scale(0.4) translateZ(0)', transformOrigin: '0 0', display: 'block', willChange: 'transform', pointerEvents: 'none' }, poster: proj.cover || screen || '', hasPoster: !!(proj.cover || screen),
       isStat: !isSlides && !embed && visual === 'stat',
       isComputer: !isSlides && !embed && visual === 'mockup' && mt === 'computer',
       isPhone: !isSlides && !embed && visual === 'mockup' && mt === 'phone',

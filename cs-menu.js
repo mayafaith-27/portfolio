@@ -12,8 +12,8 @@ const GROUPS = [
     ['Worship on the Lawn', 'Founded a monthly campus event', 'marketing.html#p-worship'],
   ]},
   { label: 'Design', items: [
-    ['Fourth & Hope', 'Nonprofit site redesign', 'design.html#p-nonprofit'],
     ['Yesterday Vintage', 'App + web redesign', 'design.html#p-vintage'],
+    ['Fourth & Hope', 'Nonprofit site redesign', 'design.html#p-nonprofit'],
     ['CampusBites', 'Mobile app, research to prototype', 'design.html#p-quickbite'],
     ['Nova Open Source', 'Contributor leaderboard', 'design.html#p-nova'],
     ['Green Haven', 'Design research', 'design.html#p-green'],

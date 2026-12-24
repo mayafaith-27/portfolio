@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Daily UC Davis — Case study · Maya Yoo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:oklch(0.97 0.01 60);font-family:'Public Sans',sans-serif;color:oklch(0.2 0.015 50);}
+a{color:oklch(0.5 0.13 45);text-decoration:none;}
+a:hover{color:oklch(0.4 0.13 45);}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+[data-tag]{animation:bob 6s ease-in-out infinite;}
+@media (max-width:900px){[data-g2]{grid-template-columns:minmax(0,1fr) !important;}[data-g4]{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}[data-g3]{grid-template-columns:minmax(0,1fr) !important;}[data-tag]{display:none !important;}}
+@media (max-width:760px){[data-cs]{display:none !important;}}
+@media (prefers-reduced-motion:reduce){[data-tag]{animation:none !important;}}
+</style>
+</helmet>
+<div style="min-height:100vh;">
+  <header style="position:sticky;top:0;z-index:30;background:oklch(0.97 0.01 60 / 0.92);backdrop-filter:blur(14px);border-bottom:1px solid oklch(0.85 0.01 55);">
+    <nav style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px clamp(16px,3vw,40px);">
+      <a href="index.html" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:19px;color:oklch(0.2 0.015 50);">Maya Yoo</a>
+      <div style="display:flex;align-items:center;gap:clamp(14px,2vw,30px);flex-wrap:wrap;">
+        <a href="index.html#work" style="font-size:13.5px;font-weight:600;padding-bottom:4px;color:oklch(0.2 0.015 50);border-bottom:2px solid oklch(0.56 0.13 45);" style-hover="color:oklch(0.2 0.015 50);">Work</a>
+        <a href="marketing.html" style="font-size:13.5px;font-weight:600;padding-bottom:4px;color:oklch(0.5 0.02 50);border-bottom:2px solid transparent;" style-hover="color:oklch(0.2 0.015 50);">Marketing</a>
+        <a href="design.html" style="font-size:13.5px;font-weight:600;padding-bottom:4px;color:oklch(0.5 0.02 50);border-bottom:2px solid transparent;" style-hover="color:oklch(0.2 0.015 50);">Design</a>
+        <a href="storytelling.html" style="font-size:13.5px;font-weight:600;padding-bottom:4px;color:oklch(0.5 0.02 50);border-bottom:2px solid transparent;" style-hover="color:oklch(0.2 0.015 50);">Content</a>
+        <a href="about.html" style="font-size:13.5px;font-weight:600;padding-bottom:4px;color:oklch(0.5 0.02 50);border-bottom:2px solid transparent;" style-hover="color:oklch(0.2 0.015 50);">About</a>
+        <a href="maya-yoo-resume.pdf" download="MayaYoo_Resume.pdf" style="background:oklch(0.2 0.015 50);color:oklch(0.97 0.01 60);padding:10px 20px;border-radius:100px;font-weight:700;font-size:13px;" style-hover="background:oklch(0.56 0.13 45);color:oklch(0.97 0.01 60);">Résumé ↓</a>
+      </div>
+    </nav>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px clamp(16px,3vw,40px);border-top:1px solid oklch(0.9 0.008 60);font-size:12.5px;font-weight:600;">
+      <div style="display:flex;align-items:center;gap:8px;color:oklch(0.5 0.02 50);white-space:nowrap;"><a href="index.html#work" style="color:oklch(0.5 0.02 50);" style-hover="color:oklch(0.2 0.015 50);">Work</a><span>/</span><span style="color:oklch(0.2 0.015 50);">Case study 02 of 03</span></div>
+      <div data-cs="" style="display:flex;gap:4px;">
+        <a href="daviswithmaya.html" style="padding:6px 12px;border-radius:100px;color:oklch(0.45 0.02 50);white-space:nowrap;" style-hover="background:oklch(0.92 0.01 60);color:oklch(0.2 0.015 50);">01 · DavisWithMaya</a>
+        <span style="padding:6px 12px;border-radius:100px;background:oklch(0.2 0.015 50);color:oklch(0.97 0.01 60);white-space:nowrap;">02 · Daily UC Davis</span>
+        <a href="story-and-spoon.html" style="padding:6px 12px;border-radius:100px;color:oklch(0.45 0.02 50);white-space:nowrap;" style-hover="background:oklch(0.92 0.01 60);color:oklch(0.2 0.015 50);">03 · Story &amp; Spoon</a>
+      </div>
+      <a href="story-and-spoon.html" style="color:oklch(0.2 0.015 50);white-space:nowrap;">Next: Story &amp; Spoon →</a>
+    </div>
+  </header>
+  <section data-g2="" style="max-width:1200px;margin:0 auto;padding:clamp(36px,5vw,64px) clamp(20px,4vw,40px) 0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:clamp(32px,6vw,88px);align-items:center;box-sizing:border-box;">
+    <div style="display:flex;flex-direction:column;gap:22px;">
+      <div style="display:flex;gap:12px;align-items:baseline;font-size:11.5px;letter-spacing:1.8px;font-weight:700;color:oklch(0.5 0.02 50);"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:14px;letter-spacing:0;color:oklch(0.45 0.12 262);">02</span>DAILY UC DAVIS · FOUNDER &amp; OWNER</div>
+      <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(44px,6vw,80px);font-weight:800;letter-spacing:-0.045em;line-height:0.95;margin:0;text-wrap:balance;">UC Davis didn’t have a page for campus life. So I built one.</h1>
+      <p style="font-size:18px;line-height:1.55;color:oklch(0.38 0.02 50);margin:0;max-width:500px;text-wrap:pretty;">I spotted the gap as a student, then founded and ran the fix myself: named it, designed it, filmed and edited every post, and grew it to 3.3M views in 90 days with no team, no budget and no ads.</p>
+      <div style="display:flex;gap:clamp(24px,4vw,48px);flex-wrap:wrap;padding-top:6px;">
+        <sc-for list="{{ heroStats }}" as="s" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;gap:4px;"><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(36px,3.6vw,50px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:oklch(0.42 0.13 262);">{{ s.v }}</div><div style="font-size:13.5px;font-weight:600;color:oklch(0.38 0.02 50);max-width:160px;line-height:1.35;">{{ s.l }}</div></div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="position:relative;display:flex;justify-content:center;">
+      <div style="width:min(420px,100%);aspect-ratio:3/4;border-radius:24px;overflow:hidden;box-shadow:0 50px 90px -40px oklch(0.2 0.02 50 / 0.55);"><img src="daily-founder.jpg" alt="Maya at the Daily UC Davis × ASUCD giveaway" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+      <div data-tag="" style="position:absolute;right:-2%;top:10%;background:#fff;border-radius:6px;padding:12px 15px 13px;box-shadow:0 1px 0 oklch(0.2 0.02 50 / 0.06),0 22px 36px -18px oklch(0.2 0.02 50 / 0.4);display:flex;gap:10px;"><div style="width:7px;height:7px;border-radius:50%;background:oklch(0.56 0.13 45);margin-top:6px;"></div><div><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;letter-spacing:-0.03em;line-height:1;">+1,535</div><div style="font-size:12px;font-weight:600;color:oklch(0.45 0.02 50);margin-top:3px;">new followers in 30 days</div></div></div>
+      <div data-tag="" style="position:absolute;left:-4%;bottom:10%;background:#fff;border-radius:6px;padding:12px 15px 13px;box-shadow:0 1px 0 oklch(0.2 0.02 50 / 0.06),0 22px 36px -18px oklch(0.2 0.02 50 / 0.4);display:flex;gap:10px;animation-delay:-3s;"><div style="width:7px;height:7px;border-radius:50%;background:oklch(0.45 0.12 262);margin-top:6px;"></div><div><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;letter-spacing:-0.03em;line-height:1;">57.8%</div><div style="font-size:12px;font-weight:600;color:oklch(0.45 0.02 50);margin-top:3px;">of views from non-followers</div></div></div>
+    </div>
+  </section>
+
+  <section style="max-width:1200px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(20px,4vw,40px) 0;box-sizing:border-box;">
+    <div style="border-top:1px solid oklch(0.85 0.01 55);padding-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px;font-size:14.5px;">
+      <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:11px;letter-spacing:1.6px;font-weight:700;color:oklch(0.5 0.02 50);">ROLE</span><span style="font-weight:600;">Founder &amp; sole operator</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:11px;letter-spacing:1.6px;font-weight:700;color:oklch(0.5 0.02 50);">I DID</span><span style="font-weight:600;">Strategy, brand design, filming, editing, partnerships</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:11px;letter-spacing:1.6px;font-weight:700;color:oklch(0.5 0.02 50);">PLATFORM</span><span style="font-weight:600;">Instagram · @dailyucdavis</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:11px;letter-spacing:1.6px;font-weight:700;color:oklch(0.5 0.02 50);">TIMELINE</span><span style="font-weight:600;">2025–present</span></div>
+    </div>
+  </section>
+
+  <section data-g2="" style="max-width:1200px;margin:0 auto;padding:clamp(80px,10vw,136px) clamp(20px,4vw,40px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);box-sizing:border-box;">
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <div style="display:flex;gap:12px;align-items:baseline;font-size:11.5px;letter-spacing:1.8px;font-weight:700;color:oklch(0.5 0.02 50);"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:14px;letter-spacing:0;color:oklch(0.45 0.12 262);">01</span>THE GAP</div>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(36px,4.6vw,60px);font-weight:800;letter-spacing:-0.045em;line-height:0.95;margin:0;text-wrap:balance;">UC Davis had no page every student follows.</h2>
+      <p style="font-size:17px;line-height:1.6;color:oklch(0.38 0.02 50);margin:0;max-width:480px;text-wrap:pretty;">Other big campuses have one. At Davis, news, events and food recs lived in group chats and club pages. If you weren’t in the right chat, you missed it. Local businesses had the same problem from the other side: flyers got ignored and there was no trusted way to reach students.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:flex-end;">
+      <sc-for list="{{ before }}" as="b" hint-placeholder-count="4">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-top:1px solid oklch(0.85 0.01 55);"><span style="font-size:16px;font-weight:600;">{{ b.k }}</span><span style="font-size:14px;color:oklch(0.5 0.02 50);text-align:right;">{{ b.v }}</span></div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1200px;margin:0 auto;padding:clamp(80px,10vw,136px) clamp(20px,4vw,40px) 0;box-sizing:border-box;">
+    <div data-g2="" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:end;margin-bottom:clamp(28px,4vw,44px);">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div style="display:flex;gap:12px;align-items:baseline;font-size:11.5px;letter-spacing:1.8px;font-weight:700;color:oklch(0.5 0.02 50);"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:14px;letter-spacing:0;color:oklch(0.45 0.12 262);">02</span>WHAT I DID · THE BRAND</div>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(36px,4.6vw,60px);font-weight:800;letter-spacing:-0.045em;line-height:0.95;margin:0;text-wrap:balance;">One page for campus life, run like a publication.</h2>
+      </div>
+      <p style="font-size:17px;line-height:1.6;color:oklch(0.38 0.02 50);margin:0;text-wrap:pretty;">I designed the wordmark, the navy-and-cream palette and one cover template, so every post was recognizable in a second. Then I set three content pillars and four profile sections students still tap.</p>
+    </div>
+    <div data-g2="" style="display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start;">
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;gap:6px;padding:18px 0;border-top:1px solid oklch(0.85 0.01 55);">
+            <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;letter-spacing:-0.4px;">{{ p.t }}</div>
+            <div style="font-size:15px;line-height:1.5;color:oklch(0.38 0.02 50);">{{ p.d }}</div>
+          </div>
+        </sc-for>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:18px;border-top:1px solid oklch(0.85 0.01 55);">
+          <span style="font-size:13px;font-weight:600;padding:7px 13px;border-radius:100px;border:1.5px solid oklch(0.82 0.01 55);">about us</span><span style="font-size:13px;font-weight:600;padding:7px 13px;border-radius:100px;border:1.5px solid oklch(0.82 0.01 55);">dorm tours</span><span style="font-size:13px;font-weight:600;padding:7px 13px;border-radius:100px;border:1.5px solid oklch(0.82 0.01 55);">academics</span><span style="font-size:13px;font-weight:600;padding:7px 13px;border-radius:100px;border:1.5px solid oklch(0.82 0.01 55);">roommates</span>
+        </div>
+      </div>
+      <div style="position:relative;">
+        <img src="dud-grid-full.png" alt="The Daily UC Davis grid" loading="lazy" style="width:100%;max-height:560px;object-fit:cover;object-position:top;border-radius:20px;display:block;">
+        <img data-tag="" src="dud-logo.png" alt="Daily UC Davis wordmark" loading="lazy" style="position:absolute;left:-18px;bottom:-18px;width:clamp(90px,11vw,130px);aspect-ratio:1;object-fit:contain;border-radius:50%;background:#fff;box-shadow:0 22px 36px -18px oklch(0.2 0.02 50 / 0.45);">
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1200px;margin:0 auto;padding:clamp(80px,10vw,136px) clamp(20px,4vw,40px) 0;box-sizing:border-box;">
+    <div data-g2="" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.8fr);gap:clamp(32px,6vw,88px);align-items:center;">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div style="display:flex;gap:12px;align-items:baseline;font-size:11.5px;letter-spacing:1.8px;font-weight:700;color:oklch(0.5 0.02 50);"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:14px;letter-spacing:0;color:oklch(0.45 0.12 262);">03</span>WHAT HAPPENED · GROWTH</div>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(36px,4.6vw,60px);font-weight:800;letter-spacing:-0.045em;line-height:0.95;margin:0;text-wrap:balance;">It became the page students checked first.</h2>
+        <p style="font-size:17px;line-height:1.6;color:oklch(0.38 0.02 50);margin:0;max-width:480px;text-wrap:pretty;">The consistent format made it easy to share. I read the insights every week and made more of whatever reached non-followers. Students started sending in tips, events and questions on their own.</p>
+        <div data-g4="" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;padding-top:8px;">
+          <sc-for list="{{ growth }}" as="s" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid oklch(0.85 0.01 55);padding-top:14px;"><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(34px,3.4vw,46px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:oklch(0.42 0.13 262);">{{ s.v }}</div><div style="font-size:13.5px;font-weight:600;color:oklch(0.38 0.02 50);line-height:1.35;">{{ s.l }}</div></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <img src="daily-90day.png" alt="Instagram Insights, last 90 days: 3,360,530 views, 57.8% non-followers, 608,348 accounts reached" loading="lazy" style="width:100%;border-radius:16px;box-shadow:0 30px 60px -36px oklch(0.2 0.02 50 / 0.45);border:1px solid oklch(0.88 0.01 55);">
+        <img src="daily-linkhub.png" alt="Link hub lifetime: 2.51K views, 2.45K clicks, 98% click rate" loading="lazy" style="width:100%;border-radius:12px;border:1px solid oklch(0.88 0.01 55);">
+        <div style="font-size:12.5px;font-weight:600;color:oklch(0.5 0.02 50);">Instagram Insights, May 2–Jul 30 · link hub, lifetime</div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section style="max-width:1200px;margin:0 auto;padding:clamp(80px,10vw,136px) clamp(20px,4vw,40px) 0;box-sizing:border-box;">
+    <div data-g2="" style="display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px);align-items:start;">
+      <div style="display:flex;flex-direction:column;gap:20px;position:sticky;top:130px;">
+        <div style="display:flex;gap:12px;align-items:baseline;font-size:11.5px;letter-spacing:1.8px;font-weight:700;color:oklch(0.5 0.02 50);"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:14px;letter-spacing:0;color:oklch(0.45 0.12 262);">04</span>THE GAP, FILLED</div>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(36px,4.6vw,60px);font-weight:800;letter-spacing:-0.045em;line-height:0.95;margin:0;text-wrap:balance;">Students told me it was the page they needed.</h2>
+        <p style="font-size:17px;line-height:1.6;color:oklch(0.38 0.02 50);margin:0;max-width:440px;text-wrap:pretty;">Real DMs and comments. Posts got shared across dorms and clubs, and new students started messaging the page before they even moved in.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <sc-for list="{{ quotes }}" as="q" hint-placeholder-count="3">
+          <div style="align-self:{{ q.side }};max-width:88%;display:flex;flex-direction:column;gap:8px;">
+            <div style="background:#fff;border-radius:22px;padding:18px 22px;font-size:clamp(17px,1.6vw,21px);line-height:1.45;box-shadow:0 1px 0 oklch(0.2 0.02 50 / 0.05),0 20px 40px -28px oklch(0.2 0.02 50 / 0.35);text-wrap:pretty;">“{{ q.t }}”</div>
+            <div style="font-size:12.5px;font-weight:600;color:oklch(0.5 0.02 50);padding:0 12px;">{{ q.who }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  <section style="max-width:1200px;margin:0 auto;padding:clamp(80px,10vw,136px) clamp(20px,4vw,40px) 0;box-sizing:border-box;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;gap:12px;align-items:baseline;font-size:11.5px;letter-spacing:1.8px;font-weight:700;color:oklch(0.5 0.02 50);"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:14px;letter-spacing:0;color:oklch(0.45 0.12 262);">05</span>PROOF · THE POSTS</div>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(32px,3.6vw,48px);font-weight:800;letter-spacing:-0.04em;line-height:1;margin:0;">The posts students shared.</h2>
+      </div>
+      <span style="font-size:13.5px;font-weight:600;color:oklch(0.5 0.02 50);">Filmed and edited by me · scroll →</span>
+    </div>
+    <div style="display:flex;gap:clamp(12px,1.6vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;">
+      <sc-for list="{{ posts }}" as="p" hint-placeholder-count="3">
+        <div style="flex:0 0 clamp(220px,26vw,320px);scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;">
+          <div style="aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;"><video data-inview="" src="{{ p.f }}" muted="{{ true }}" loop="{{ true }}" playsinline="{{ true }}" preload="none" style="width:100%;height:100%;object-fit:cover;display:block;"></video></div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;"><span style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:15px;font-weight:700;">{{ p.t }}</span><span style="font-size:13px;color:oklch(0.5 0.02 50);">{{ p.sub }}</span></span><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:800;letter-spacing:-0.03em;color:oklch(0.42 0.13 262);">{{ p.v }}</span></div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-g2="" style="max-width:1200px;margin:0 auto;padding:clamp(80px,10vw,136px) clamp(20px,4vw,40px) 0;display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,88px);align-items:center;box-sizing:border-box;">
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <div style="display:flex;gap:12px;align-items:baseline;font-size:11.5px;letter-spacing:1.8px;font-weight:700;color:oklch(0.5 0.02 50);"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:14px;letter-spacing:0;color:oklch(0.45 0.12 262);">06</span>WHAT I DID · PARTNERSHIPS</div>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(36px,4.6vw,60px);font-weight:800;letter-spacing:-0.045em;line-height:0.95;margin:0;text-wrap:balance;">30+ collaborations, run end to end.</h2>
+      <p style="font-size:17px;line-height:1.6;color:oklch(0.38 0.02 50);margin:0;max-width:480px;text-wrap:pretty;">With a proven audience, I opened the page to student orgs, ASUCD student government and local businesses. I handled almost every one myself: the pitch, scheduling, shoot, edit and follow-up, each built into the format so it never read like an ad.</p>
+      <div style="display:flex;gap:clamp(24px,4vw,48px);flex-wrap:wrap;">
+        <div style="display:flex;flex-direction:column;gap:4px;"><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(34px,3.4vw,46px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:oklch(0.42 0.13 262);">3,140</div><div style="font-size:13.5px;font-weight:600;color:oklch(0.38 0.02 50);max-width:170px;">entries on the ASUCD giveaway</div></div>
+        <div style="display:flex;flex-direction:column;gap:4px;"><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(34px,3.4vw,46px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:oklch(0.42 0.13 262);">588</div><div style="font-size:13.5px;font-weight:600;color:oklch(0.38 0.02 50);max-width:170px;">shares on that one post</div></div>
+      </div>
+      <div style="font-size:13px;font-weight:600;color:oklch(0.5 0.02 50);border-top:1px solid oklch(0.88 0.01 55);padding-top:12px;">ASUCD · Kobe Mini Mart · AATC Tutoring · student orgs · local cafes &amp; restaurants</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+      <sc-for list="{{ collabs }}" as="c" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;gap:8px;"><img src="{{ c.img }}" alt="{{ c.t }}" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;"><div style="font-size:13.5px;font-weight:600;">{{ c.t }}</div></div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="max-width:1200px;margin:0 auto;padding:clamp(80px,10vw,128px) clamp(20px,4vw,40px) clamp(64px,8vw,112px);box-sizing:border-box;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-top:1px solid oklch(0.85 0.01 55);padding-top:28px;">
+      <a href="daily-full.html" style="font-size:15px;font-weight:700;color:oklch(0.2 0.015 50);border-bottom:1.5px solid oklch(0.82 0.01 55);padding-bottom:3px;" style-hover="border-color:oklch(0.2 0.015 50);color:oklch(0.2 0.015 50);">Read the full breakdown →</a>
+      <a href="story-and-spoon.html" style="display:flex;align-items:center;gap:20px;color:oklch(0.2 0.015 50);" style-hover="color:oklch(0.5 0.13 45);">
+        <div style="text-align:right;"><div style="font-size:11.5px;letter-spacing:1.8px;font-weight:700;color:oklch(0.5 0.02 50);">NEXT CASE STUDY · 03</div><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(36px,5vw,64px);font-weight:800;letter-spacing:-0.04em;line-height:1;margin-top:8px;">Story &amp; Spoon</div></div>
+        <div style="width:60px;height:60px;border-radius:50%;border:1.5px solid oklch(0.82 0.01 55);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">→</div>
+      </a>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    const tick = () => document.querySelectorAll('video[data-inview]').forEach(v => { const b = v.getBoundingClientRect(); const vis = b.bottom > 0 && b.top < innerHeight; v.muted = true; if (vis) { if (v.preload === 'none') v.preload = 'auto'; if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause(); });
+    this._u = () => { if (this._r) return; this._r = requestAnimationFrame(() => { this._r = 0; tick(); }); };
+    addEventListener('scroll', this._u, { passive: true }); this._poll = setInterval(tick, 1200); setTimeout(tick, 200);
+  }
+  componentWillUnmount() { clearInterval(this._poll); removeEventListener('scroll', this._u); }
+  renderVals() {
+    return {
+      heroStats: [{ v: '3.3M', l: 'views in 90 days, all organic' }, { v: '608K', l: 'accounts reached' }, { v: '30+', l: 'collaborations coordinated' }],
+      before: [{ k: 'Campus news', v: 'group chats' }, { k: 'Events', v: 'club pages, word of mouth' }, { k: 'Food recs', v: 'whoever you asked' }, { k: 'Local businesses', v: 'flyers students ignored' }],
+      pillars: [
+        { t: 'Campus news', d: 'The daily reason to check in.' },
+        { t: 'Food & places', d: 'The most-saved posts, and where businesses fit in naturally.' },
+        { t: 'Student life', d: 'Relatable posts that travel far past followers.' },
+      ],
+      growth: [{ v: '1.1M', l: 'views in 30 days' }, { v: '+1,535', l: 'new followers in 30 days' }, { v: '38.5K', l: 'interactions in 30 days' }, { v: '98%', l: 'click rate on the link hub' }],
+      posts: [
+        { f: 'daily-asucd-giveaway.mp4', t: 'ASUCD giveaway', sub: 'with student government · 3,140 entries', v: '103K' },
+        { f: 'daily-grads.mp4', t: 'Graduates', sub: 'campus life', v: '102K' },
+        { f: 'daily-dorm.mp4', t: 'Dorm essentials', sub: 'freshman guide', v: '63K' },
+      ],
+      quotes: [
+        { t: 'I just graduated from Davis and I just want to say that this account is such a helpful thing for incoming students. I wish I had this when I was coming here.', who: 'DM from a UC Davis graduate', side: 'flex-start' },
+        { t: 'This whole acc is genuinely such a godsend and rly helping with all the anxiety abt moving in, thank you so much', who: 'DM from an incoming student', side: 'flex-end' },
+        { t: 'I love this account sm and its been super helpful for me as an incoming freshman', who: 'DM from an incoming freshman', side: 'flex-start' },
+      ],
+      collabs: [{ img: 'daily-founder.jpg', t: 'ASUCD giveaway' }, { img: 'asucd-booth-maya.jpg', t: 'On campus with ASUCD' }, { img: 'dud-dorm-challenge.jpg', t: 'Dorm challenge' }, { img: 'dud-t-challenge.jpg', t: 'T challenge' }],
+    };
+  }
+}
+</script>
+</body>
+</html>

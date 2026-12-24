@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>DavisWithMaya — Case study · Maya Yoo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:oklch(0.97 0.01 60);font-family:'Public Sans',sans-serif;color:oklch(0.2 0.015 50);}
+a{color:oklch(0.5 0.13 45);text-decoration:none;}
+a:hover{color:oklch(0.4 0.13 45);}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media (max-width:860px){
+  [data-feed]{grid-template-columns:minmax(0,1fr) !important;}
+  [data-stage]{order:-1;top:96px !important;height:auto !important;padding:12px 0 18px !important;background:oklch(0.97 0.01 60);z-index:5;}
+  [data-phone]{width:min(200px,46vw,calc((50vh - 60px) * 9 / 19)) !important;}
+  [data-tag]{right:2% !important;bottom:14% !important;}
+  [data-ch]{min-height:62vh !important;}
+  [data-dots]{display:none !important;}
+}
+@media (max-width:760px){[data-row4]{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}[data-row3]>*{flex-basis:62% !important;}}
+@media (max-width:760px){[data-cs]{display:none !important;}}
+@media (prefers-reduced-motion:reduce){[data-tag]{animation:none !important;}}
+</style>
+</helmet>
+<div style="min-height:100vh;">
+  <header style="position:sticky;top:0;z-index:30;background:oklch(0.97 0.01 60 / 0.92);backdrop-filter:blur(14px);border-bottom:1px solid oklch(0.85 0.01 55);">
+    <nav style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px clamp(16px,3vw,40px);">
+      <a href="index.html" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:19px;color:oklch(0.2 0.015 50);">Maya Yoo</a>
+      <div style="display:flex;align-items:center;gap:clamp(14px,2vw,30px);flex-wrap:wrap;">
+        <a href="index.html#work" style="font-size:13.5px;font-weight:600;padding-bottom:4px;color:oklch(0.2 0.015 50);border-bottom:2px solid oklch(0.56 0.13 45);" style-hover="color:oklch(0.2 0.015 50);">Work</a>
+        <a href="marketing.html" style="font-size:13.5px;font-weight:600;padding-bottom:4px;color:oklch(0.5 0.02 50);border-bottom:2px solid transparent;" style-hover="color:oklch(0.2 0.015 50);">Marketing</a>
+        <a href="design.html" style="font-size:13.5px;font-weight:600;padding-bottom:4px;color:oklch(0.5 0.02 50);border-bottom:2px solid transparent;" style-hover="color:oklch(0.2 0.015 50);">Design</a>
+        <a href="storytelling.html" style="font-size:13.5px;font-weight:600;padding-bottom:4px;color:oklch(0.5 0.02 50);border-bottom:2px solid transparent;" style-hover="color:oklch(0.2 0.015 50);">Content</a>
+        <a href="about.html" style="font-size:13.5px;font-weight:600;padding-bottom:4px;color:oklch(0.5 0.02 50);border-bottom:2px solid transparent;" style-hover="color:oklch(0.2 0.015 50);">About</a>
+        <a href="maya-yoo-resume.pdf" download="MayaYoo_Resume.pdf" style="background:oklch(0.2 0.015 50);color:oklch(0.97 0.01 60);padding:10px 20px;border-radius:100px;font-weight:700;font-size:13px;" style-hover="background:oklch(0.56 0.13 45);color:oklch(0.97 0.01 60);">Résumé ↓</a>
+      </div>
+    </nav>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px clamp(16px,3vw,40px);border-top:1px solid oklch(0.9 0.008 60);font-size:12.5px;font-weight:600;">
+      <div style="display:flex;align-items:center;gap:8px;color:oklch(0.5 0.02 50);white-space:nowrap;"><a href="index.html#work" style="color:oklch(0.5 0.02 50);" style-hover="color:oklch(0.2 0.015 50);">Work</a><span>/</span><span style="color:oklch(0.2 0.015 50);">Case study 01 of 03</span></div>
+      <div data-cs="" style="display:flex;gap:4px;">
+        <span style="padding:6px 12px;border-radius:100px;background:oklch(0.2 0.015 50);color:oklch(0.97 0.01 60);white-space:nowrap;">01 · DavisWithMaya</span>
+        <a href="daily.html" style="padding:6px 12px;border-radius:100px;color:oklch(0.45 0.02 50);white-space:nowrap;" style-hover="background:oklch(0.92 0.01 60);color:oklch(0.2 0.015 50);">02 · Daily UC Davis</a>
+        <a href="story-and-spoon.html" style="padding:6px 12px;border-radius:100px;color:oklch(0.45 0.02 50);white-space:nowrap;" style-hover="background:oklch(0.92 0.01 60);color:oklch(0.2 0.015 50);">03 · Story &amp; Spoon</a>
+      </div>
+      <a href="daily.html" style="color:oklch(0.2 0.015 50);white-space:nowrap;">Next: Daily UC Davis →</a>
+    </div>
+  </header>
+
+  <div data-feed="" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,40px);box-sizing:border-box;">
+    <div>
+      <sc-for list="{{ chapters }}" as="c" hint-placeholder-count="5">
+        <div data-ch="" style="min-height:88vh;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:40px 0;box-sizing:border-box;">
+          <div style="display:flex;gap:12px;align-items:baseline;font-size:11.5px;letter-spacing:1.8px;font-weight:700;text-transform:uppercase;color:oklch(0.5 0.02 50);"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:14px;letter-spacing:0;color:oklch(0.56 0.13 45);">{{ c.n }}</span>{{ c.kicker }}</div>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(38px,5vw,68px);font-weight:800;letter-spacing:-0.045em;line-height:0.95;margin:0;text-wrap:balance;">{{ c.title }}</h2>
+          <p style="font-size:18px;line-height:1.55;color:oklch(0.38 0.02 50);margin:0;max-width:440px;text-wrap:pretty;">{{ c.body }}</p>
+          <div style="display:flex;gap:clamp(20px,3vw,40px);flex-wrap:wrap;padding-top:8px;">
+            <sc-for list="{{ c.stats }}" as="s" hint-placeholder-count="2">
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(34px,3.4vw,46px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:oklch(0.56 0.13 45);">{{ s.v }}</div>
+                <div style="font-size:13.5px;font-weight:600;color:oklch(0.38 0.02 50);max-width:170px;line-height:1.35;">{{ s.l }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ c.hasR }}" hint-placeholder-val="{{ true }}">
+            <div style="font-size:13px;font-weight:600;color:oklch(0.5 0.02 50);border-top:1px solid oklch(0.88 0.01 55);padding-top:12px;max-width:440px;">{{ c.receipts }}</div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <div data-stage="" style="position:sticky;top:104px;height:calc(100vh - 104px);display:flex;align-items:center;justify-content:center;">
+      <div style="position:relative;">
+        <div data-phone="" style="position:relative;width:min(330px,30vw,calc((100vh - 190px) * 9 / 19));aspect-ratio:9/19;border-radius:46px;background:oklch(0.16 0.01 50);padding:10px;box-sizing:border-box;box-shadow:0 50px 90px -40px oklch(0.2 0.02 50 / 0.55);">
+          <div style="position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;background:#fff;">
+            <sc-for list="{{ screens }}" as="s" hint-placeholder-count="1">
+              <div data-scr="" style="position:absolute;inset:0;transition:opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1);opacity:{{ s.op }};transform:{{ s.tf }};background:{{ s.bg }};pointer-events:{{ s.pe }};">
+                <sc-if value="{{ s.isCar }}" hint-placeholder-val="{{ false }}">
+                  <div onClick="{{ carNext }}" style="position:absolute;inset:0;overflow:hidden;cursor:pointer;">
+                    <sc-for list="{{ carSlides }}" as="cs" hint-placeholder-count="1">
+                      <img src="{{ cs.src }}" alt="Carousel slide" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.3,.7,.2,1);transform:{{ cs.tf }};">
+                    </sc-for>
+                  </div>
+                  <div style="position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:4px;">
+                    <sc-for list="{{ carDots }}" as="cd" hint-placeholder-count="9">
+                      <div onClick="{{ cd.go }}" style="width:{{ cd.w }};height:5px;border-radius:5px;background:#fff;opacity:{{ cd.o }};transition:width .3s ease;cursor:pointer;"></div>
+                    </sc-for>
+                  </div>
+                  <div style="position:absolute;top:14px;right:14px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:100px;pointer-events:none;">{{ carCount }}</div>
+                </sc-if>
+                <sc-if value="{{ s.isGuide }}" hint-placeholder-val="{{ false }}">
+                  <div data-guide="" style="position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;gap:6px;padding:28px 0 40px;box-sizing:border-box;">
+                    <sc-for list="{{ guidePages }}" as="g" hint-placeholder-count="3">
+                      <img src="{{ g }}" alt="Free guide page" loading="lazy" style="width:100%;display:block;box-shadow:0 1px 0 oklch(0.2 0.02 50 / 0.08);">
+                    </sc-for>
+                    <div style="padding:16px;text-align:center;font-size:12px;font-weight:700;color:oklch(0.45 0.02 50);">+ 21 more pages</div>
+                  </div>
+                  <div style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:oklch(0.2 0.015 50);color:#fff;font-size:11px;font-weight:700;padding:6px 11px;border-radius:100px;pointer-events:none;white-space:nowrap;">Scroll the guide ↓</div>
+                </sc-if>
+                <sc-if value="{{ s.isVideo }}" hint-placeholder-val="{{ true }}">
+                  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:oklch(0.75 0.01 60);font-size:12px;font-weight:600;text-align:center;padding:20px;">
+                    <div style="width:40px;height:40px;border-radius:50%;border:1.5px dashed oklch(0.55 0.01 60);display:flex;align-items:center;justify-content:center;font-size:16px;">▶</div>{{ s.ph }}
+                  </div>
+                  <video src="{{ s.src }}" muted="{{ true }}" loop="{{ true }}" playsinline="{{ true }}" preload="metadata" style="position:relative;width:100%;height:100%;object-fit:cover;display:block;"></video>
+                </sc-if>
+                <sc-if value="{{ s.isImage }}" hint-placeholder-val="{{ false }}">
+                  <img src="{{ s.src }}" alt="{{ s.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:{{ s.fit }};object-position:top;display:block;">
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div data-tag="" style="position:absolute;right:-22%;bottom:18%;background:#fff;border-radius:6px;padding:12px 15px 13px;box-shadow:0 1px 0 oklch(0.2 0.02 50 / 0.06),0 22px 36px -18px oklch(0.2 0.02 50 / 0.4);animation:bob 6s ease-in-out infinite;display:flex;gap:10px;align-items:flex-start;">
+          <div style="width:7px;height:7px;border-radius:50%;background:oklch(0.62 0.22 15);margin-top:6px;flex-shrink:0;"></div>
+          <div>
+            <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;letter-spacing:-0.03em;line-height:1;">{{ tagV }}</div>
+            <div style="font-size:12px;font-weight:600;color:oklch(0.45 0.02 50);margin-top:3px;white-space:nowrap;">{{ tagL }}</div>
+          </div>
+        </div>
+        <div data-dots="" style="position:absolute;left:-36px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;">
+          <sc-for list="{{ dots }}" as="d" hint-placeholder-count="5">
+            <div style="width:4px;height:{{ d.h }};border-radius:4px;background:{{ d.c }};transition:height .3s ease,background .3s ease;"></div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section style="max-width:1200px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(20px,4vw,40px) 0;box-sizing:border-box;display:flex;flex-direction:column;gap:clamp(56px,7vw,88px);">
+    <div style="display:flex;flex-direction:column;gap:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;"><h3 style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-0.035em;margin:0;">The posts</h3><span style="font-size:13.5px;font-weight:600;color:oklch(0.5 0.02 50);">10M+ views across these four</span></div>
+      <div data-row4="" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px);">
+      <sc-for list="{{ posts }}" as="p" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:oklch(0.92 0.012 60);">
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:12.5px;font-weight:600;color:oklch(0.5 0.02 50);text-align:center;padding:16px;border:1.5px dashed oklch(0.8 0.01 55);border-radius:14px;"></div>
+            <video src="{{ p.file }}" data-inview="" autoplay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsinline="{{ true }}" preload="metadata" style="position:relative;width:100%;height:100%;object-fit:cover;display:block;"></video>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+            <span style="font-size:14px;font-weight:600;">{{ p.title }}</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800;letter-spacing:-0.03em;color:oklch(0.56 0.13 45);">{{ p.views }}</span>
+          </div>
+        </div>
+      </sc-for>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;"><h3 style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-0.035em;margin:0;">The giveaways</h3><div style="display:flex;align-items:center;gap:14px;"><span style="font-size:13.5px;font-weight:600;color:oklch(0.5 0.02 50);">128.9K views · 9 giveaways</span><button onClick="{{ givePrev }}" aria-label="Scroll left" style="width:44px;height:44px;border-radius:50%;border:1.5px solid oklch(0.82 0.01 55);background:transparent;cursor:pointer;font-size:17px;color:oklch(0.2 0.015 50);" style-hover="background:oklch(0.2 0.015 50);color:oklch(0.97 0.01 60);border-color:oklch(0.2 0.015 50);">←</button><button onClick="{{ giveNext }}" aria-label="Scroll right" style="width:44px;height:44px;border-radius:50%;border:1.5px solid oklch(0.82 0.01 55);background:transparent;cursor:pointer;font-size:17px;color:oklch(0.2 0.015 50);" style-hover="background:oklch(0.2 0.015 50);color:oklch(0.97 0.01 60);border-color:oklch(0.2 0.015 50);">→</button></div></div>
+      <div data-row3="" style="cursor:grab;display:flex;gap:clamp(12px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1 * clamp(20px,4vw,40px));padding:0 clamp(20px,4vw,40px) 4px;scroll-padding:0 clamp(20px,4vw,40px);">
+      <sc-for list="{{ gives }}" as="g" hint-placeholder-count="4">
+        <div style="flex:0 0 clamp(200px,22vw,260px);scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;">
+          <div style="position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:oklch(0.92 0.012 60);">
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:12.5px;font-weight:600;color:oklch(0.5 0.02 50);text-align:center;padding:16px;border:1.5px dashed oklch(0.8 0.01 55);border-radius:14px;"><span>Drop {{ g.name }} giveaway clip</span></div>
+            <sc-if value="{{ g.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ g.poster }}" alt="{{ g.name }} giveaway" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></sc-if><sc-if value="{{ g.hasVid }}" hint-placeholder-val="{{ true }}"><video src="{{ g.file }}" poster="{{ g.poster }}" data-inview="" autoplay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsinline="{{ true }}" preload="metadata" style="position:relative;width:100%;height:100%;object-fit:cover;display:block;"></video></sc-if>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+            <span style="font-size:14px;font-weight:600;">{{ g.name }}</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800;letter-spacing:-0.03em;color:oklch(0.56 0.13 45);">{{ g.viewsShort }}</span>
+          </div>
+        </div>
+      </sc-for>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:22px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;"><h3 style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-0.035em;margin:0;">Brands I’ve worked with</h3><span style="font-size:13.5px;font-weight:600;color:oklch(0.5 0.02 50);">30+ paid partnerships · national to local</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;border-top:1px solid oklch(0.88 0.01 55);padding-top:22px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.03em;line-height:1.15;">
+        <span style="font-size:clamp(26px,3vw,38px);display:flex;align-items:baseline;gap:10px;">Hero Cosmetics<span style="font-family:'Public Sans',sans-serif;font-size:12px;letter-spacing:0;font-weight:700;color:oklch(0.97 0.01 60);background:oklch(0.56 0.13 45);padding:4px 9px;border-radius:100px;align-self:center;">1 of 50 ambassadors</span></span>
+        <span style="font-size:clamp(24px,2.6vw,34px);color:oklch(0.2 0.015 50);">Tower 28</span>
+        <span style="font-size:clamp(24px,2.6vw,34px);color:oklch(0.2 0.015 50);">CapCut</span>
+        <span style="font-size:clamp(24px,2.6vw,34px);color:oklch(0.2 0.015 50);">American Eagle</span>
+        <span style="font-size:clamp(24px,2.6vw,34px);color:oklch(0.2 0.015 50);">Olive &amp; June</span>
+        <span style="font-size:clamp(18px,1.8vw,24px);color:oklch(0.45 0.02 50);">Elevated Faith</span>
+        <span style="font-size:clamp(18px,1.8vw,24px);color:oklch(0.45 0.02 50);">Aggie Mental Health</span>
+        <span style="font-size:clamp(18px,1.8vw,24px);color:oklch(0.45 0.02 50);">Guads</span>
+        <span style="font-size:clamp(18px,1.8vw,24px);color:oklch(0.45 0.02 50);">Volt Coffee</span>
+        <span style="font-size:clamp(18px,1.8vw,24px);color:oklch(0.45 0.02 50);">NaYa Dessert</span>
+        <span style="font-size:clamp(18px,1.8vw,24px);color:oklch(0.45 0.02 50);">Molly Jasmine</span>
+        <span style="font-size:clamp(18px,1.8vw,24px);color:oklch(0.45 0.02 50);">Shabu Shack</span>
+        <span style="font-size:clamp(18px,1.8vw,24px);color:oklch(0.45 0.02 50);">Crazy D’s</span>
+        <span style="font-size:clamp(18px,1.8vw,24px);color:oklch(0.45 0.02 50);">Honey D Cafe</span>
+        <span style="font-size:clamp(18px,1.8vw,24px);color:oklch(0.45 0.02 50);">Urban Plates</span>
+        <span style="font-size:clamp(18px,1.8vw,24px);color:oklch(0.45 0.02 50);">T%</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1200px;margin:0 auto;padding:clamp(48px,6vw,88px) clamp(20px,4vw,40px) clamp(64px,8vw,112px);box-sizing:border-box;">
+    <div style="border-top:1px solid oklch(0.85 0.01 55);padding-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;font-size:14.5px;">
+      <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:11px;letter-spacing:1.6px;font-weight:700;color:oklch(0.5 0.02 50);">ROLE</span><span style="font-weight:600;">Founder, sole operator</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:11px;letter-spacing:1.6px;font-weight:700;color:oklch(0.5 0.02 50);">PLATFORMS</span><span style="font-weight:600;">TikTok + Instagram</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:11px;letter-spacing:1.6px;font-weight:700;color:oklch(0.5 0.02 50);">TIMELINE</span><span style="font-weight:600;">March 2025–present</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:11px;letter-spacing:1.6px;font-weight:700;color:oklch(0.5 0.02 50);">PRESS</span><a href="calaggie-dwm.jpg" style="font-weight:600;">The California Aggie, May 2026 ↗</a></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:clamp(56px,7vw,96px);">
+      <a href="daviswithmaya-full.html" style="font-size:15px;font-weight:700;color:oklch(0.2 0.015 50);border-bottom:1.5px solid oklch(0.82 0.01 55);padding-bottom:3px;" style-hover="border-color:oklch(0.2 0.015 50);color:oklch(0.2 0.015 50);">Read the full breakdown →</a>
+      <a href="daily.html" style="display:flex;align-items:center;gap:20px;color:oklch(0.2 0.015 50);" style-hover="color:oklch(0.5 0.13 45);">
+        <div style="text-align:right;"><div style="font-size:11.5px;letter-spacing:1.8px;font-weight:700;color:oklch(0.5 0.02 50);">NEXT CASE STUDY</div><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(36px,5vw,64px);font-weight:800;letter-spacing:-0.04em;line-height:1;margin-top:8px;">Daily UC Davis</div></div>
+        <div style="width:60px;height:60px;border-radius:50%;border:1.5px solid oklch(0.82 0.01 55);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">→</div>
+      </a>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { step: 0, car: 0 };
+  giveRef = React.createRef();
+  componentDidMount() {
+    const upd = () => {
+      const chs = [...document.querySelectorAll('[data-ch]')];
+      const line = innerWidth <= 860 ? innerHeight * 0.78 : innerHeight * 0.55;
+      let k = 0; chs.forEach((c, i) => { if (c.getBoundingClientRect().top < line) k = i; });
+      if (k !== this.state.step) this.setState({ step: k });
+      this.play(k);
+      const row3 = document.querySelector('[data-row3]'); const rr = row3 && row3.getBoundingClientRect();
+      document.querySelectorAll('video[data-inview]').forEach(v => { const b = v.getBoundingClientRect(); let vis = b.bottom > 0 && b.top < innerHeight && b.right > 0 && b.left < innerWidth; if (vis && rr && row3.contains(v)) vis = b.right > rr.left && b.left < rr.right; v.muted = true; if (vis) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause(); });
+    };
+    this._u = () => { if (this._r) return; this._r = requestAnimationFrame(() => { this._r = 0; upd(); }); };
+    addEventListener('scroll', this._u, { passive: true, capture: true }); addEventListener('resize', this._u);
+    setTimeout(upd, 100);
+    this._poll = setInterval(() => this._u && this._u(), 1200);
+    this._io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; v.muted = true; if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: 0.15 });
+    this._watch = () => document.querySelectorAll('video[data-inview]').forEach(v => { if (!v._w) { v._w = 1; this._io.observe(v); } });
+    this._watch(); this._mo = new MutationObserver(this._watch); this._mo.observe(document.body, { childList: true, subtree: true });
+    this._carT = 0;
+    const row = () => document.querySelector('[data-row3]');
+    let d = null;
+    this._pd = e => { const r = row(); if (!r || !r.contains(e.target) || e.pointerType !== 'mouse') return; d = { x: e.clientX, l: r.scrollLeft, r }; r.style.scrollSnapType = 'none'; r.style.cursor = 'grabbing'; e.preventDefault(); };
+    this._pm = e => { if (d) d.r.scrollLeft = d.l - (e.clientX - d.x); };
+    this._pu = () => { if (d) { d.r.style.scrollSnapType = 'x mandatory'; d.r.style.cursor = 'grab'; d = null; } };
+    addEventListener('pointerdown', this._pd); addEventListener('pointermove', this._pm); addEventListener('pointerup', this._pu);
+    this._ci = setInterval(() => { const st = this.state.step; const C3 = -1; if (st !== C3 || Date.now() - this._carT < 4000) return; this.setState(s => ({ car: (s.car + 1) % 9 })); }, 2200);
+  }
+  play(k) {
+    document.querySelectorAll('[data-scr]').forEach((el, i) => {
+      const v = el.querySelector('video'); if (!v) return;
+      v.muted = true;
+      if (i === k) { if (v.preload !== 'auto') v.preload = 'auto'; if (v.paused) { const p = () => v.play().catch(() => {}); p(); v.addEventListener('canplay', p, { once: true }); } } else if (!v.paused) v.pause();
+    });
+  }
+  componentWillUnmount() { clearInterval(this._ci); clearInterval(this._poll); removeEventListener('pointerdown', this._pd); removeEventListener('pointermove', this._pm); removeEventListener('pointerup', this._pu); this._io && this._io.disconnect(); this._mo && this._mo.disconnect(); removeEventListener('scroll', this._u, { capture: true }); removeEventListener('resize', this._u); }
+  renderVals() {
+    const C = [
+      { n: '01', kicker: 'DavisWithMaya · Solo-run media brand', title: 'From zero to 5.4M profile views in one month.', body: 'A UC Davis lifestyle account I built from nothing: student life, food, friendship, and faith. Everything here was done by me.', stats: [{ v: '5.4M', l: 'profile views in one month' }, { v: '30+', l: 'paid brand partnerships' }],
+        scr: { type: 'video', src: 'dwm-side-quests.mp4' }, tag: ['2.3M', 'views on this reel'], receipts: 'Featured in The California Aggie, May 2026' },
+      { n: '02', kicker: 'What I did · Content system', title: 'A system built to repeat.', body: 'Two posts a week, every week. I tested hooks and covers, cut anything that lost people in 3 seconds, and designed carousels with a consistent type system.', stats: [{ v: '2×', l: 'posts a week, every week' }, { v: '3.4M', l: 'views on the top TikTok' }],
+        scr: { type: 'video', src: 'dwm-system.mp4' }, tag: ['5', 'posts over 1M views'], receipts: '3.4M on the top TikTok · reels and designed carousels' },
+      { n: '03', kicker: 'What happened · Reach', title: 'It travels past my followers.', body: 'Most people who see my posts don’t follow me yet. That reach is what makes the account worth paying for. This college-life reel is still climbing.', stats: [{ v: '94.5%', l: 'of views from non-followers' }, { v: '2.73M', l: 'accounts reached in 30 days' }],
+        receipts: '5.47M views Nov 23–Dec 22 (Instagram Insights) · 841K in the last 90 days',
+        scr: { type: 'video', src: 'dwm-college-life.mp4' }, tag: ['945K', 'views · still climbing'] },
+      { n: '04', kicker: 'What I did · Giveaways', title: 'Viewers who show up, not just watch.', body: 'I ran giveaways with local restaurants and shops. Entering meant following the business and tagging a friend, so each post sent real customers their way.', stats: [{ v: '7,040', l: 'entries across 9 giveaways' }, { v: '11%', l: 'of viewers entered the Aggie Mental Health giveaway' }],
+        receipts: '128.9K views total · Guads 970 entries, plus ~1K new followers for the restaurant',
+        scr: { type: 'video', src: 'gv-aggie-mental-health.mp4' }, tag: ['2.2K', 'entries · Aggie Mental Health'] },
+      { n: '05', kicker: 'What I did · Brand deals', title: 'Turning trust into brand work.', body: 'I pitch, sign, shoot, edit, post, and report back on every deal. For Hero Cosmetics I’m one of 50 national ambassadors and run campus pop-ups.', stats: [{ v: '100+', l: 'students at the first pop-up' }, { v: '400K+', l: 'views on the top collab' }],
+        scr: { type: 'video', src: 'hero-line.mp4' }, tag: ['1 of 50', 'Hero Cosmetics ambassadors'], receipts: '5+ Hero activations · also Tower 28, CapCut, American Eagle, Olive & June' },
+      { n: '06', kicker: 'What I did · Products', title: 'Turning repeated DMs into products.', body: 'Students kept asking the same questions, so I wrote and designed a 29-page free guide to Davis that leads into paid ones. Scroll it on the phone.', stats: [{ v: '131', l: 'paid guide purchases' }, { v: '127', l: 'emails from the free guide' }],
+        scr: { type: 'guide' }, tag: ['4 guides', '+ a free course'] },
+    ];
+    const k = this.state.step;
+    return {
+      chapters: C.map(c => ({ ...c, receipts: c.receipts || '', hasR: !!c.receipts })),
+      carSlides: [1,2,3,4,5,6,7,8,9].map((n, i) => ({ src: 'dwm-carousel-' + n + '.png', tf: 'translateX(' + ((i - this.state.car) * 100) + '%)' })),
+      carDots: [1,2,3,4,5,6,7,8,9].map((n, i) => ({ w: i === this.state.car ? '14px' : '5px', o: i === this.state.car ? 1 : 0.5, go: () => { this.setState({ car: i }); this._carT = Date.now(); } })),
+      carNext: () => { this.setState(s => ({ car: (s.car + 1) % 9 })); this._carT = Date.now(); },
+      carCount: (this.state.car + 1) + '/9',
+      guidePages: [1,2,3,4,5,6,7,8].map(n => 'guide-p' + n + '.png'),
+      posts: [
+        { file: 'dwm-side-quests.mp4', views: '2.3M', title: 'Side quests' },
+        { file: 'dwm-faith-in-jesus.mp4', views: '3.5M', title: 'Faith in Jesus' },
+        { file: 'dwm-friends.mp4', views: '2.4M', title: 'Friends' },
+        { file: 'dwm-thankfulness.mp4', views: '2.2M', title: 'Thankfulness' },
+      ],
+      gives: [
+        { name: 'Aggie Mental Health', entries: '2.2K', views: '20K views', viewsShort: '20K', file: 'gv-aggie-mental-health.mp4', poster: 'gv-aggie-mental-health.jpg', hasVid: true, hasImg: false },
+        { name: 'Guads', entries: '970', views: '19.8K views', viewsShort: '19.8K', file: 'gv-guads.mp4', poster: '', hasVid: true, hasImg: false },
+        { name: 'Volt Coffee', entries: '840', views: '18.9K views', viewsShort: '18.9K', file: 'gv-volt.mp4', poster: '', hasVid: true, hasImg: false },
+        { name: 'NaYa', entries: '570', views: '16.7K views', viewsShort: '16.7K', file: 'gv-naya.mp4', poster: 'gv-naya.jpg', hasVid: true, hasImg: false },
+        { name: 'Jasmine Tea', entries: '660', views: '13.8K views', viewsShort: '13.8K', file: 'gv-jasmine-tea.mp4', poster: 'gv-jasmine-tea.jpg', hasVid: true, hasImg: false },
+        { name: 'T%', entries: '600', views: '11K views', viewsShort: '11K', file: 'gv-t-percent.mp4', poster: 'gv-t-percent.jpg', hasVid: true, hasImg: false },
+        { name: 'Little Gem', entries: '500', views: '10.1K views', viewsShort: '10.1K', file: 'gv-little-gem.mp4', poster: '', hasVid: true, hasImg: false },
+        { name: 'Crazy D’s', entries: '300', views: '9.6K views', viewsShort: '9.6K', file: 'gv-crazy-hot-chicken.mp4', poster: 'gv-crazy-hot-chicken.jpg', hasVid: true, hasImg: false },
+        { name: 'Shabu Shack', entries: '400', views: '9K views', viewsShort: '9K', file: 'gv-shabu-shack.mp4', poster: 'gv-shabu-shack.jpg', hasVid: true, hasImg: false },
+      ],
+      giveRef: this.giveRef,
+      givePrev: () => { const el = document.querySelector('[data-row3]'); if (el) el.scrollBy({ left: -el.clientWidth * 0.8, behavior: 'smooth' }); },
+      giveNext: () => { const el = document.querySelector('[data-row3]'); if (el) el.scrollBy({ left: el.clientWidth * 0.8, behavior: 'smooth' }); },
+      screens: C.map((c, i) => ({ ...c.scr, ph: c.scr.ph || '', isVideo: c.scr.type === 'video', isImage: c.scr.type === 'image', isGuide: c.scr.type === 'guide', isCar: c.scr.type === 'carousel', alt: c.scr.alt || '', fit: c.scr.fit || 'cover', bg: c.scr.type === 'carousel' ? '#000' : c.scr.type === 'guide' ? 'oklch(0.96 0.012 70)' : '#000', pe: i === k ? 'auto' : 'none', op: i === k ? 1 : 0, tf: i === k ? 'none' : (i < k ? 'translateY(-4%) scale(0.98)' : 'translateY(4%) scale(0.98)') })),
+      tagV: C[k].tag[0], tagL: C[k].tag[1],
+      dots: C.map((_, i) => ({ h: i === k ? '28px' : '8px', c: i === k ? 'oklch(0.56 0.13 45)' : 'oklch(0.85 0.01 55)' })),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -80,6 +80,8 @@ new MutationObserver(function(){document.querySelectorAll('video').forEach(m);})
     [data-activations]{grid-template-columns:1fr !important;}
     [data-herorow]{grid-template-columns:1fr !important;}
   }
+@media (max-width:700px){[data-feed]{grid-template-columns:minmax(0,1fr) !important;}}
+@media (max-width:860px){[data-camp]{grid-template-columns:minmax(0,1fr) !important;}}
 </style>
 </helmet>
 <div style="font-family:'Public Sans',sans-serif;background:oklch(0.97 0.01 60);color:oklch(0.2 0.015 50);min-height:100vh;overflow-x:hidden;">
@@ -95,156 +97,99 @@ new MutationObserver(function(){document.querySelectorAll('video').forEach(m);})
 
     <section style="padding:clamp(88px,9vw,124px) clamp(20px,4vw,44px) clamp(40px,4.6vw,62px);max-width:1200px;margin:0 auto;">
       <div style="display:flex;flex-wrap:wrap;gap:clamp(30px,5vw,76px);align-items:flex-end;">
-        <div style="flex:1 1 470px;min-width:0;">
-          <div data-rev="" style="transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1);font-size:11px;letter-spacing:2.2px;font-weight:800;color:oklch(0.5 0.13 45);margin-bottom:clamp(18px,2.2vw,26px);">MARKETING &amp; GROWTH</div>
+        <div style="flex:1 1 380px;min-width:0;">
+          <div data-rev="" style="transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1);font-size:11px;letter-spacing:2px;font-weight:800;color:oklch(0.5 0.02 50);margin-bottom:clamp(18px,2.2vw,26px);">MARKETING &amp; GROWTH</div>
           <h1 data-rev="" style="transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1);transition-delay:.06s;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(38px,5.8vw,72px);font-weight:800;letter-spacing:-3.4px;line-height:0.91;margin:0 0 clamp(22px,2.6vw,32px);max-width:15ch;text-wrap:pretty;">Campaigns that end in a number.</h1>
           <p data-rev="" style="transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1);transition-delay:.12s;color:oklch(0.35 0.02 50);font-size:clamp(15px,1.5vw,17.5px);max-width:50ch;line-height:1.6;margin:0;text-wrap:pretty;">I build campaigns around one audience behavior: make the creative myself, put it where that audience already is, and measure what they do next.</p>
         </div>
-        <div data-rev="" style="transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1);transition-delay:.18s;flex:0 1 320px;min-width:250px;border-bottom:1px solid oklch(0.86 0.02 55);">
-          <sc-for list="{{ proofBar }}" as="m" hint-placeholder-count="4">
-            <div style="display:flex;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid oklch(0.86 0.02 55);">
-              <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(21px,2.1vw,26px);font-weight:800;color:oklch(0.2 0.015 50);line-height:1;letter-spacing:-1.4px;flex:0 0 92px;">{{ m.num }}</div>
+        <div data-rev="" style="transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1);transition-delay:.18s;flex:0 1 440px;min-width:280px;border-bottom:1px solid oklch(0.86 0.02 55);">
+          <div style="font-size:11px;letter-spacing:2px;font-weight:800;color:oklch(0.5 0.02 50);padding-bottom:10px;">WHAT MY WORK HAS DONE</div>
+          <sc-for list="{{ heroWow }}" as="m" hint-placeholder-count="4">
+            <div onClick="{{ m.go }}" style="cursor:pointer;display:flex;align-items:center;gap:18px;padding:18px 0;border-top:1px solid oklch(0.86 0.02 55);" style-hover="background:oklch(0.94 0.015 60);">
+              <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(40px,4.4vw,58px);font-weight:800;color:oklch(0.56 0.13 45);line-height:0.95;letter-spacing:-2.4px;flex:0 0 clamp(140px,13vw,190px);white-space:nowrap;">{{ m.num }}</div>
               <div style="min-width:0;">
-                <div style="font-size:9.5px;letter-spacing:1.5px;font-weight:800;color:oklch(0.5 0.13 45);">{{ m.cat }}</div>
-                <div style="font-size:12px;color:oklch(0.45 0.02 50);margin-top:5px;line-height:1.4;font-weight:600;">{{ m.label }}</div>
+                <div style="font-size:11px;letter-spacing:2px;font-weight:800;color:oklch(0.5 0.02 50);">{{ m.cat }}</div>
+                <div style="font-size:14px;color:oklch(0.32 0.02 50);margin-top:5px;line-height:1.4;font-weight:600;text-wrap:pretty;">{{ m.label }}</div>
               </div>
+              <div style="margin-left:auto;font-size:15px;color:oklch(0.5 0.13 45);padding-right:4px;">→</div>
             </div>
           </sc-for>
         </div>
       </div>
     </section>
 
-    <section style="padding:0 clamp(20px,4vw,44px) clamp(44px,5vw,70px);max-width:1200px;margin:0 auto;">
-      <div style="display:flex;flex-wrap:wrap;gap:clamp(22px,4vw,56px);">
-        <div data-rev="" style="transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1);flex:0 0 clamp(130px,14vw,170px);">
-          <div style="font-size:11px;letter-spacing:2.2px;font-weight:800;color:oklch(0.5 0.13 45);">SELECTED CAMPAIGNS</div>
-          <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:700;color:oklch(0.3 0.02 50);margin-top:12px;line-height:1.35;letter-spacing:-0.4px;">Demand.<br>Attention.<br>Distribution.</div>
-          <div style="font-size:12px;color:oklch(0.52 0.02 50);margin-top:12px;line-height:1.5;">One case each. Open one to read the strategy.</div>
-        </div>
-        <div style="flex:1 1 540px;min-width:0;">
-          <sc-for list="{{ mktCases }}" as="c" hint-placeholder-count="3">
-            <div data-project="{{ c.id }}" data-rev="" onClick="{{ c.cardClick }}" style="{{ c.cardStyle }}">
-
-              <div onClick="{{ c.toggle }}" data-cs-head="" style="cursor:pointer;display:flex;flex-wrap:wrap;gap:clamp(16px,2.4vw,30px);align-items:center;">
-                <div style="flex:0 0 clamp(160px,19vw,228px);position:relative;height:clamp(102px,10.5vw,134px);border-radius:10px;overflow:hidden;background:oklch(0.94 0.018 60);">
-                  <img decoding="async" data-fit="{{ c.cardFit }}" src="{{ c.cardImage }}" loading="lazy" alt="{{ c.title }}" style="width:100%;height:100%;object-fit:cover;object-position:{{ c.cardPos }};transition:transform .6s cubic-bezier(.2,.7,.3,1);" style-hover="transform:scale(1.04);">
-                  <div style="position:absolute;left:10px;top:10px;background:oklch(0.2 0.015 50 / 0.86);color:oklch(0.97 0.01 60);font-family:'Bricolage Grotesque',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:1.2px;padding:4px 8px;border-radius:4px;">{{ c.num }}</div>
-                </div>
-                <div style="flex:1 1 280px;min-width:0;">
-                  <div style="font-size:9.5px;letter-spacing:1.6px;font-weight:800;color:oklch(0.5 0.13 45);margin-bottom:9px;">{{ c.competency }}</div>
-                  <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(20px,2.1vw,26px);font-weight:800;letter-spacing:-1.2px;line-height:1.02;">{{ c.title }}</div>
-                  <div style="font-size:13.5px;color:oklch(0.4 0.02 50);line-height:1.5;margin-top:10px;max-width:46ch;text-wrap:pretty;">{{ c.proposition }}</div>
-                </div>
-                <div style="flex:0 0 clamp(150px,17vw,206px);display:flex;align-items:center;gap:14px;">
-                  <div style="min-width:0;flex:1 1 auto;">
-                    <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(19px,1.9vw,23px);font-weight:800;color:oklch(0.5 0.13 45);line-height:1;letter-spacing:-1.1px;">{{ c.headNum }}</div>
-                    <div style="font-size:11px;color:oklch(0.4 0.02 50);font-weight:600;line-height:1.4;margin-top:8px;">{{ c.headNumLabel }}</div>
-                  </div>
-                  <div style="flex:0 0 34px;width:34px;height:34px;border-radius:50%;border:1.5px solid oklch(0.82 0.02 55);color:oklch(0.3 0.02 50);display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;transition:background .25s,border-color .25s,color .25s;" style-hover="background:oklch(0.2 0.015 50);border-color:oklch(0.2 0.015 50);color:oklch(0.97 0.01 60);">{{ c.toggleIcon }}</div>
-                </div>
-              </div>
-
-              <sc-if value="{{ c.isOpen }}" hint-placeholder-val="{{ false }}">
-                <div style="margin:clamp(22px,2.6vw,32px) 0 clamp(6px,1vw,10px);border-radius:14px;overflow:hidden;border:1px solid oklch(0.86 0.02 55);">
-
-                  <div style="background:oklch(0.2 0.015 50);color:oklch(0.97 0.01 60);padding:clamp(26px,3.2vw,44px) clamp(22px,3vw,44px);">
-                    <div style="font-size:10.5px;letter-spacing:2px;font-weight:800;color:oklch(0.78 0.13 45);">{{ c.tag }}</div>
-                    <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(23px,2.8vw,36px);font-weight:800;letter-spacing:-1.8px;line-height:1.05;margin:clamp(14px,1.8vw,20px) 0 0;max-width:30ch;text-wrap:pretty;">{{ c.question }}</h3>
-                    <div style="display:flex;flex-wrap:wrap;gap:clamp(24px,3.4vw,54px);margin-top:clamp(26px,3vw,40px);padding-top:clamp(22px,2.6vw,30px);border-top:1px solid oklch(0.34 0.02 50);">
-                      <div style="flex:1 1 330px;min-width:0;">
-                        <div style="font-size:10.5px;letter-spacing:2px;font-weight:800;color:oklch(0.78 0.13 45);">THE SITUATION</div>
-                        <p style="font-size:14px;color:oklch(0.87 0.01 55);line-height:1.62;margin:13px 0 0;text-wrap:pretty;">{{ c.context }}</p>
-                        <p style="font-size:14px;color:oklch(0.76 0.01 55);line-height:1.62;margin:11px 0 0;text-wrap:pretty;">{{ c.audience }}</p>
-                      </div>
-                      <div style="flex:1 1 250px;min-width:0;">
-                        <div style="font-size:10.5px;letter-spacing:2px;font-weight:800;color:oklch(0.78 0.13 45);">THE INSIGHT</div>
-                        <p style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(17px,1.8vw,22px);font-weight:600;color:oklch(0.87 0.1 45);line-height:1.34;letter-spacing:-0.6px;margin:13px 0 0;text-wrap:pretty;">{{ c.noticed }}</p>
-                        <p style="font-size:13.5px;color:oklch(0.82 0.01 55);line-height:1.6;margin:16px 0 0;padding-top:15px;border-top:1px solid oklch(0.34 0.02 50);text-wrap:pretty;">{{ c.decision }}</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div style="background:oklch(0.995 0.004 60);padding:clamp(26px,3.2vw,44px) clamp(22px,3vw,44px);">
-                    <div style="font-size:11px;letter-spacing:2.2px;font-weight:800;color:oklch(0.5 0.13 45);margin-bottom:clamp(20px,2.4vw,30px);">THE WORK</div>
-                    <div data-creative="" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,28px);align-items:start;">
-                      <sc-for list="{{ c.creative }}" as="cv" hint-placeholder-count="3">
-                        <div style="min-width:0;">
-                          <div onClick="{{ cv.open }}" style="position:relative;border-radius:12px;overflow:hidden;background:oklch(0.15 0.01 50);aspect-ratio:{{ cv.aspect }};{{ cv.frameCursor }}">
-                            <sc-if value="{{ cv.isVideo }}" hint-placeholder-val="{{ false }}"><video ref="{{ cv.vidRef }}" src="{{ cv.video }}" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;"></video></sc-if>
-                            <sc-if value="{{ cv.isImg }}" hint-placeholder-val="{{ true }}"><img decoding="async" src="{{ cv.src }}" alt="{{ cv.anno }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></sc-if>
-                            <sc-if value="{{ cv.isCarousel }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:10px;bottom:10px;background:oklch(0.2 0.015 50 / 0.86);color:oklch(0.97 0.01 60);font-family:'Bricolage Grotesque',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;padding:5px 9px;border-radius:999px;">{{ cv.counter }}</div></sc-if>
-                            <div style="{{ cv.playStyle }}"><div style="width:0;height:0;border-left:14px solid oklch(0.2 0.015 50);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px;"></div></div>
-                          </div>
-                          <div style="font-size:9.5px;letter-spacing:1.5px;font-weight:800;color:oklch(0.5 0.13 45);margin:13px 0 7px;">{{ cv.anno }}</div>
-                          <div style="font-size:12.5px;color:oklch(0.4 0.02 50);line-height:1.5;text-wrap:pretty;">{{ cv.annoText }}</div>
-                        </div>
-                      </sc-for>
-                    </div>
-                    <sc-if value="{{ c.hasField }}" hint-placeholder-val="{{ false }}">
-                      <div style="margin-top:clamp(28px,3.4vw,44px);padding-top:clamp(22px,2.6vw,32px);border-top:1px solid oklch(0.9 0.012 60);">
-                        <div style="font-size:11px;letter-spacing:2.2px;font-weight:800;color:oklch(0.5 0.13 45);margin-bottom:clamp(16px,2vw,22px);">OFF THE FEED</div>
-                        <div style="display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:clamp(12px,1.8vw,22px);align-items:stretch;">
-                          <img decoding="async" src="asucd-booth-team.jpg" alt="The ASUCD marketing team at the tabling booth" loading="lazy" style="width:100%;height:100%;min-height:0;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;">
-                          <img decoding="async" src="asucd-booth-maya.jpg" alt="Maya holding the Scan to Follow sign" loading="lazy" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 60%;border-radius:12px;display:block;">
-                        </div>
-                        <div style="font-size:12.5px;color:oklch(0.4 0.02 50);line-height:1.5;margin-top:13px;text-wrap:pretty;max-width:620px;">Welcome-week tabling on the Quad. The QR sign in my hands went straight to @ASUCDofficial — the in-person half of the follow ask.</div>
-                      </div>
-                    </sc-if>
-                  </div>
-
-                                                      <div style="background:oklch(0.945 0.014 58);padding:clamp(26px,3.2vw,44px) clamp(22px,3vw,44px);">
-                      <div style="margin-bottom:clamp(26px,3vw,40px);padding-bottom:clamp(24px,2.8vw,34px);border-bottom:1px solid oklch(0.87 0.02 55);">
-                        <div style="font-size:11px;letter-spacing:2.2px;font-weight:800;color:oklch(0.5 0.13 45);margin-bottom:clamp(18px,2.2vw,26px);">RESULTS</div>
-                        <div data-stagegrid="" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);">
-                          <sc-for list="{{ c.metrics }}" as="m" hint-placeholder-count="4">
-                            <div style="min-width:0;">
-                              <div style="font-size:9.5px;letter-spacing:1.5px;font-weight:800;color:oklch(0.5 0.13 45);margin-bottom:11px;">{{ m.cat }}</div>
-                              <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,2.5vw,31px);font-weight:800;color:oklch(0.2 0.015 50);line-height:1;letter-spacing:-1.8px;">{{ m.num }}</div>
-                              <div style="font-size:12px;color:oklch(0.3 0.02 50);font-weight:700;margin-top:10px;line-height:1.35;">{{ m.label }}</div>
-                              <div style="font-size:12px;color:oklch(0.48 0.02 50);margin-top:7px;line-height:1.5;text-wrap:pretty;">{{ m.mean }}</div>
-                            </div>
-                          </sc-for>
-                        </div>
-                      </div>
-                    <div style="display:flex;flex-wrap:wrap;gap:clamp(26px,3.4vw,54px);align-items:flex-start;">
-                      <div style="flex:1 1 320px;min-width:0;">
-                        <div style="font-size:11px;letter-spacing:2.2px;font-weight:800;color:oklch(0.5 0.13 45);margin-bottom:16px;">MY READ</div>
-                        <div style="display:flex;flex-direction:column;gap:11px;">
-                          <sc-for list="{{ c.taught }}" as="t" hint-placeholder-count="3">
-                            <div style="font-size:13.5px;color:oklch(0.32 0.02 50);line-height:1.55;padding-left:18px;position:relative;text-wrap:pretty;"><span style="position:absolute;left:0;color:oklch(0.5 0.13 45);">—</span>{{ t }}</div>
-                          </sc-for>
-                        </div>
-                      </div>
-                      <div style="flex:1 1 260px;min-width:0;">
-                        <div style="font-size:11px;letter-spacing:2.2px;font-weight:800;color:oklch(0.5 0.13 45);margin-bottom:16px;">MY ROLE</div>
-                        <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(15px,1.6vw,18px);font-weight:600;color:oklch(0.24 0.02 50);line-height:1.5;letter-spacing:-0.3px;">{{ c.rolesLine }}</div>
-                        <div style="font-size:11.5px;color:oklch(0.48 0.02 50);margin-top:13px;">{{ c.role }} · {{ c.timeline }}</div>
-                        <div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:20px;">
-                          <sc-if value="{{ c.hasDeck }}" hint-placeholder-val="{{ false }}">
-                            <div onClick="{{ c.deckOpen }}" style="cursor:pointer;font-size:13px;font-weight:700;color:oklch(0.5 0.13 45);border-bottom:1.5px solid oklch(0.5 0.13 45);padding-bottom:3px;">{{ c.deckLabel }} ↗</div>
-                          </sc-if>
-                          <sc-if value="{{ c.hasLink }}" hint-placeholder-val="{{ false }}">
-                            <a href="{{ c.link }}" target="_blank" style="font-size:13px;font-weight:700;color:oklch(0.35 0.02 50);border-bottom:1.5px solid oklch(0.8 0.02 55);padding-bottom:3px;">{{ c.linkLabel }} ↗</a>
-                          </sc-if>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-              </sc-if>
-            </div>
-          </sc-for>
-        </div>
+    <section style="padding:0 clamp(20px,4vw,44px) clamp(40px,4.6vw,60px);max-width:1200px;margin:0 auto;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px clamp(22px,3.4vw,44px);padding:20px 0;border-top:1px solid oklch(0.86 0.02 55);border-bottom:1px solid oklch(0.86 0.02 55);">
+        <div style="font-size:11px;letter-spacing:2px;font-weight:800;color:oklch(0.5 0.02 50);">WORKED WITH</div>
+        <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(16px,1.7vw,20px);font-weight:800;letter-spacing:-0.6px;color:oklch(0.3 0.02 50);white-space:nowrap;">Hero Cosmetics</div>
+        <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(16px,1.7vw,20px);font-weight:800;letter-spacing:-0.6px;color:oklch(0.3 0.02 50);white-space:nowrap;">CapCut</div>
+        <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(16px,1.7vw,20px);font-weight:800;letter-spacing:-0.6px;color:oklch(0.3 0.02 50);white-space:nowrap;">Tower 28 Beauty</div>
+        <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(16px,1.7vw,20px);font-weight:800;letter-spacing:-0.6px;color:oklch(0.3 0.02 50);white-space:nowrap;">Olive &amp; June</div>
+        <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(16px,1.7vw,20px);font-weight:800;letter-spacing:-0.6px;color:oklch(0.3 0.02 50);white-space:nowrap;">BeachWaver</div>
+        <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(16px,1.7vw,20px);font-weight:800;letter-spacing:-0.6px;color:oklch(0.3 0.02 50);white-space:nowrap;">ASUCD</div>
       </div>
     </section>
 
-    <section style="padding:0 clamp(20px,4vw,44px) clamp(40px,4.6vw,62px);max-width:1200px;margin:0 auto;">
+    <section id="campaigns" style="padding:clamp(20px,3vw,36px) clamp(20px,4vw,44px) clamp(40px,5vw,64px);max-width:1200px;margin:0 auto;scroll-margin-top:90px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 24px;margin-bottom:clamp(8px,1vw,14px);">
+        <div style="font-size:11px;letter-spacing:2px;font-weight:800;color:oklch(0.5 0.02 50);">01 · CAMPAIGNS</div>
+        <div style="font-size:13px;color:oklch(0.45 0.02 50);font-weight:600;">Three campaigns. Each one: the insight, the work, the result.</div>
+      </div>
+      <sc-for list="{{ mktCases }}" as="c" hint-placeholder-count="3">
+        <article data-project="{{ c.id }}" data-camp="" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4.5vw,64px);align-items:start;padding:clamp(32px,4vw,52px) 0;border-top:1px solid oklch(0.2 0.015 50);scroll-margin-top:90px;">
+          <div style="display:flex;flex-direction:column;gap:clamp(16px,1.8vw,22px);min-width:0;">
+            <div style="display:flex;gap:12px;align-items:baseline;font-size:11px;letter-spacing:2px;font-weight:800;color:oklch(0.5 0.02 50);"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;letter-spacing:0;color:oklch(0.5 0.13 45);">{{ c.num }}</span>{{ c.competency }}</div>
+            <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(32px,3.8vw,50px);font-weight:800;letter-spacing:-0.045em;line-height:0.95;margin:0;">{{ c.title }}</h2>
+            <p style="font-size:15px;line-height:1.55;color:oklch(0.38 0.02 50);margin:0;max-width:46ch;text-wrap:pretty;">{{ c.context }}</p>
+            <div>
+              <div style="font-size:11px;letter-spacing:2px;font-weight:800;color:oklch(0.5 0.02 50);">THE INSIGHT</div>
+              <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(19px,2vw,24px);font-weight:700;letter-spacing:-0.6px;line-height:1.2;margin-top:6px;color:oklch(0.2 0.015 50);text-wrap:pretty;">{{ c.insight }}</div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px;padding-top:clamp(14px,1.6vw,20px);border-top:1px solid oklch(0.86 0.02 55);">
+              <sc-for list="{{ c.topMetrics }}" as="mt" hint-placeholder-count="3">
+                <div style="min-width:0;">
+                  <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(26px,2.6vw,34px);font-weight:800;letter-spacing:-1.6px;line-height:1;color:oklch(0.2 0.015 50);">{{ mt.num }}</div>
+                  <div style="font-size:13px;font-weight:600;color:oklch(0.42 0.02 50);margin-top:7px;line-height:1.35;">{{ mt.label }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="font-size:13px;line-height:1.55;color:oklch(0.38 0.02 50);"><span style="font-weight:800;color:oklch(0.2 0.015 50);">{{ c.role }}</span> · {{ c.timeline }}<br>{{ c.rolesLine }}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:18px;">
+              <sc-if value="{{ c.hasDeck }}" hint-placeholder-val="{{ false }}"><div onClick="{{ c.deckOpen }}" style="cursor:pointer;font-size:13px;font-weight:700;color:oklch(0.5 0.13 45);border-bottom:1.5px solid oklch(0.5 0.13 45);padding-bottom:3px;">{{ c.deckLabel }} ↗</div></sc-if>
+              <sc-if value="{{ c.hasLink }}" hint-placeholder-val="{{ false }}"><a href="{{ c.link }}" target="_blank" style="font-size:13px;font-weight:700;color:oklch(0.35 0.02 50);border-bottom:1.5px solid oklch(0.8 0.02 55);padding-bottom:3px;">{{ c.linkLabel }} ↗</a></sc-if>
+            </div>
+          </div>
+          <div data-creative="" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,14px);min-width:0;">
+            <sc-for list="{{ c.creative }}" as="cv" hint-placeholder-count="3">
+              <div style="min-width:0;">
+                <div onClick="{{ cv.open }}" style="position:relative;border-radius:10px;overflow:hidden;background:oklch(0.15 0.01 50);aspect-ratio:9/16;{{ cv.frameCursor }}">
+                  <sc-if value="{{ cv.isVideo }}" hint-placeholder-val="{{ false }}"><video ref="{{ cv.vidRef }}" src="{{ cv.video }}" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;"></video></sc-if>
+                  <sc-if value="{{ cv.isImg }}" hint-placeholder-val="{{ true }}"><img decoding="async" src="{{ cv.src }}" alt="{{ cv.anno }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></sc-if>
+                  <sc-if value="{{ cv.isCarousel }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:8px;bottom:8px;background:oklch(0.2 0.015 50 / 0.86);color:oklch(0.97 0.01 60);font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;">{{ cv.counter }}</div></sc-if>
+                  <div style="{{ cv.playStyle }}"><div style="width:0;height:0;border-left:14px solid oklch(0.2 0.015 50);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px;"></div></div>
+                </div>
+                <div style="font-size:11px;letter-spacing:2px;font-weight:800;color:oklch(0.5 0.02 50);margin:10px 0 4px;">{{ cv.anno }}</div>
+                <div style="font-size:13px;color:oklch(0.42 0.02 50);line-height:1.45;text-wrap:pretty;">{{ cv.annoText }}</div>
+              </div>
+            </sc-for>
+            <sc-if value="{{ c.hasField }}" hint-placeholder-val="{{ false }}">
+              <div style="grid-column:1 / -1;min-width:0;">
+                <img decoding="async" src="asucd-booth-team.jpg" alt="The ASUCD marketing team tabling on the Quad" loading="lazy" style="width:100%;height:clamp(180px,18vw,240px);object-fit:cover;object-position:center 45%;border-radius:10px;display:block;">
+                <div style="font-size:11px;letter-spacing:2px;font-weight:800;color:oklch(0.5 0.02 50);margin:10px 0 4px;">OFF THE FEED</div>
+                <div style="font-size:13px;color:oklch(0.42 0.02 50);line-height:1.45;text-wrap:pretty;">Welcome Week tabling on the Quad. The QR sign sent students straight to @ASUCDofficial.</div>
+              </div>
+            </sc-if>
+          </div>
+        </article>
+      </sc-for>
+    </section>
+
+    <section id="partnerships" style="padding:clamp(28px,3vw,40px) clamp(20px,4vw,44px) clamp(40px,4.6vw,62px);max-width:1200px;margin:0 auto;border-top:1px solid oklch(0.86 0.02 55);scroll-margin-top:80px;">
       <div style="display:flex;flex-wrap:wrap;gap:clamp(22px,4vw,56px);">
-        <div data-rev="" style="transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1);flex:0 0 clamp(130px,14vw,170px);">
-          <div style="font-size:11px;letter-spacing:2.2px;font-weight:800;color:oklch(0.5 0.13 45);">PARTNERSHIPS</div>
+        <div data-rev="" style="transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1);flex:1 1 100%;max-width:640px;">
+          <div style="font-size:11px;letter-spacing:2px;font-weight:800;color:oklch(0.5 0.02 50);">02 · PARTNERSHIPS</div>
           <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:700;color:oklch(0.3 0.02 50);margin-top:12px;line-height:1.35;letter-spacing:-0.4px;">A brand, off the screen and in someone&rsquo;s hands.</div>
-          <div style="font-size:12px;color:oklch(0.52 0.02 50);margin-top:14px;line-height:1.55;text-wrap:pretty;">Also creator and ambassador work for CapCut, Tower&nbsp;28 Beauty, Olive&nbsp;&amp; June, BeachWaver and Elevated Faith.</div>
+          
         </div>
         <div data-activations="" style="flex:1 1 540px;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,2.6vw,34px);">
           <sc-for list="{{ activations }}" as="a" hint-placeholder-count="1">
@@ -260,8 +205,8 @@ new MutationObserver(function(){document.querySelectorAll('video').forEach(m);})
                 </sc-if>
               </div>
               <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:800;letter-spacing:-0.7px;margin-top:16px;">{{ a.brand }}</div>
-              <div style="font-size:10px;color:oklch(0.5 0.13 45);font-weight:800;letter-spacing:1.2px;margin-top:7px;">{{ a.role }}</div>
-              <div style="font-size:12.5px;color:oklch(0.4 0.02 50);line-height:1.55;margin-top:12px;text-wrap:pretty;">{{ a.did }}</div>
+              <div style="font-size:11px;color:oklch(0.5 0.02 50);font-weight:800;letter-spacing:2px;margin-top:7px;">{{ a.role }}</div>
+              <div style="font-size:13px;color:oklch(0.4 0.02 50);line-height:1.55;margin-top:12px;text-wrap:pretty;">{{ a.did }}</div>
               <div style="margin-top:auto;padding-top:14px;">
                 <div style="border-top:1px solid oklch(0.86 0.02 55);padding-top:12px;display:flex;align-items:baseline;gap:10px;">
                   <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(19px,1.9vw,23px);font-weight:800;color:oklch(0.5 0.13 45);line-height:1;letter-spacing:-1.1px;">{{ a.result }}</div>
@@ -270,44 +215,37 @@ new MutationObserver(function(){document.querySelectorAll('video').forEach(m);})
               </div>
             </div>
           </sc-for>
-        </div>
-      </div>
-    </section>
-
-    <section style="padding:0 clamp(20px,4vw,44px) clamp(44px,5vw,70px);max-width:1200px;margin:0 auto;">
-      <div style="display:flex;flex-wrap:wrap;gap:clamp(22px,4vw,56px);">
-        <div data-rev="" style="transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1);flex:0 0 clamp(130px,14vw,170px);">
-          <div style="font-size:11px;letter-spacing:2.2px;font-weight:800;color:oklch(0.5 0.13 45);">BUILT, NOT BORROWED</div>
-          <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:700;color:oklch(0.3 0.02 50);margin-top:12px;line-height:1.35;letter-spacing:-0.4px;">Two audiences I built from zero.</div>
-        </div>
-        <div style="flex:1 1 540px;min-width:0;">
-          <sc-for list="{{ builtAudiences }}" as="b" hint-placeholder-count="2">
-            <div data-rev="" style="transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1);display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,44px);align-items:center;border-top:1px solid oklch(0.86 0.02 55);padding:clamp(24px,3vw,36px) 0;">
-              <div style="flex:1 1 300px;min-width:0;">
-                <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(20px,2.1vw,26px);font-weight:800;letter-spacing:-1.2px;line-height:1.02;">{{ b.name }}</div>
-                <div style="font-size:11px;color:oklch(0.5 0.13 45);font-weight:800;letter-spacing:1.2px;margin-top:9px;">{{ b.role }}</div>
-                <p style="font-size:13.5px;color:oklch(0.38 0.02 50);line-height:1.6;margin:15px 0 0;max-width:44ch;text-wrap:pretty;">{{ b.mechanic }}</p>
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:14px 22px;margin-top:20px;">
-                  <sc-for list="{{ b.stats }}" as="st" hint-placeholder-count="3">
-                    <div style="min-width:0;border-top:1px solid oklch(0.86 0.02 55);padding-top:11px;">
-                      <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(18px,1.8vw,22px);font-weight:800;color:oklch(0.5 0.13 45);line-height:1;letter-spacing:-1px;">{{ st.num }}</div>
-                      <div style="font-size:11px;color:oklch(0.45 0.02 50);margin-top:8px;line-height:1.4;font-weight:600;">{{ st.label }}</div>
-                    </div>
-                  </sc-for>
-                </div>
-              </div>
-              <div style="flex:0 1 300px;min-width:230px;border-radius:12px;overflow:hidden;background:oklch(0.94 0.018 60);">
-                <img decoding="async" src="{{ b.image }}" alt="{{ b.name }}" loading="lazy" style="display:block;width:100%;height:clamp(180px,17vw,220px);object-fit:{{ b.fit }};background:{{ b.bg }};transition:transform .6s cubic-bezier(.2,.7,.3,1);" style-hover="transform:scale(1.03);">
+          <div data-partners2="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(24px,3vw,44px);">
+            <div style="display:grid;grid-template-columns:minmax(120px,0.62fr) minmax(0,1fr);gap:clamp(16px,2vw,26px);align-items:stretch;min-width:0;padding-top:clamp(20px,2.4vw,28px);border-top:1px solid oklch(0.86 0.02 55);">
+              <div style="aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:oklch(0.15 0.01 50);"><video ref="{{ autoVid }}" src="beachwaver.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;"></video></div>
+              <div style="display:flex;flex-direction:column;gap:10px;min-width:0;">
+                <div style="font-size:11px;color:oklch(0.5 0.02 50);font-weight:800;letter-spacing:2px;">CAMPUS AMBASSADOR</div>
+                <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(22px,2.2vw,28px);font-weight:800;letter-spacing:-0.9px;line-height:1;">BeachWaver Co.</div>
+                <div style="font-size:14px;color:oklch(0.4 0.02 50);line-height:1.55;text-wrap:pretty;">Hair-tool content for a college audience: real routines, filmed the way students actually get ready.</div>
+                
+                <div style="margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:4px;"><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(34px,3.6vw,46px);font-weight:800;color:oklch(0.5 0.13 45);line-height:0.95;letter-spacing:-1.6px;">#1</div><div style="font-size:13px;color:oklch(0.38 0.02 50);font-weight:600;line-height:1.35;">Ambassador of the Month, March</div></div>
               </div>
             </div>
-          </sc-for>
+            <div style="display:grid;grid-template-columns:minmax(120px,0.62fr) minmax(0,1fr);gap:clamp(16px,2vw,26px);align-items:stretch;min-width:0;padding-top:clamp(20px,2.4vw,28px);border-top:1px solid oklch(0.86 0.02 55);">
+              <div style="aspect-ratio:9/16;border-radius:14px;background:oklch(0.2 0.015 50);color:oklch(0.97 0.01 60);padding:clamp(16px,1.8vw,22px);box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:14px;"><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:44px;font-weight:800;line-height:0.6;color:oklch(0.72 0.13 45);">&ldquo;</div><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(15px,1.5vw,18px);font-weight:700;line-height:1.3;letter-spacing:-0.3px;text-wrap:pretty;">You brought in an impressive amount of sign-ups last quarter&hellip; our team is really proud of the work you&rsquo;ve done.</div><div style="font-size:12px;line-height:1.4;color:oklch(0.82 0.01 60);"><strong style="color:oklch(0.97 0.01 60);">Jasmine Nguyen</strong><br>Content Ops Manager, CapCut</div></div>
+              <div style="display:flex;flex-direction:column;gap:10px;min-width:0;">
+                <div style="font-size:11px;color:oklch(0.5 0.02 50);font-weight:800;letter-spacing:2px;">PARTNERSHIP AMBASSADOR</div>
+                <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(22px,2.2vw,28px);font-weight:800;letter-spacing:-0.9px;line-height:1;">CapCut</div>
+                <div style="font-size:14px;color:oklch(0.4 0.02 50);line-height:1.55;text-wrap:pretty;">Tabled and promoted CapCut on campus, then followed up with content that turned interest into referral sign-ups.</div>
+                
+                <div style="margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:4px;"><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(34px,3.6vw,46px);font-weight:800;color:oklch(0.5 0.13 45);line-height:0.95;letter-spacing:-1.6px;">#1</div><div style="font-size:13px;color:oklch(0.38 0.02 50);font-weight:600;line-height:1.35;">in referral sign-ups among CapCut partnership ambassadors</div></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section style="padding:0 clamp(20px,4vw,44px) clamp(36px,4vw,52px);max-width:1200px;margin:0 auto;">
-      <div style="border-top:1px solid oklch(0.86 0.02 55);padding-top:24px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:baseline;">
-        <div style="font-size:13.5px;color:oklch(0.4 0.02 50);flex:1;min-width:220px;line-height:1.5;">The accounts behind this work live on <a href="storytelling.html" style="font-weight:700;">Storytelling</a>, the product work on <a href="design.html" style="font-weight:700;">Design</a>.</div>
+    
+    <section style="max-width:1200px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(20px,4vw,44px) clamp(56px,7vw,96px);box-sizing:border-box;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-top:1px solid oklch(0.85 0.01 55);padding-top:28px;">
+        <div style="font-size:15px;color:oklch(0.4 0.02 50);line-height:1.6;max-width:360px;">The accounts behind this work live on <a href="storytelling.html" style="font-weight:700;">Content</a>. Hiring for marketing? <a href="mailto:{{ email }}" style="font-weight:700;">Email me</a> or <a href="maya-yoo-resume.pdf" download="MayaYoo_Resume.pdf" style="font-weight:700;">grab my résumé ↓</a>.</div>
+        
       </div>
     </section>
 
@@ -317,7 +255,7 @@ new MutationObserver(function(){document.querySelectorAll('video').forEach(m);})
         <div role="img" aria-label="{{ slideLightbox.label }}" style="width:100%;height:76vh;border-radius:8px;background-image:url('{{ slideLightbox.src }}');background-size:contain;background-position:center;background-repeat:no-repeat;"></div>
         <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;color:#fff;">
           <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:700;">{{ slideLightbox.label }}</div>
-          <div style="font-size:12.5px;color:oklch(0.65 0.02 55);flex-shrink:0;">{{ slideLightbox.counter }}</div>
+          <div style="font-size:13px;color:oklch(0.65 0.02 55);flex-shrink:0;">{{ slideLightbox.counter }}</div>
         </div>
       </div>
       <div onClick="{{ prevSlide }}" style="position:absolute;left:18px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:oklch(1 0 0 / 0.1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;transition:background .2s;" style-hover="background:oklch(1 0 0 / 0.2);">‹</div>
@@ -336,14 +274,14 @@ new MutationObserver(function(){document.querySelectorAll('video').forEach(m);})
           <sc-if value="{{ activeVideo.noEmbed }}" hint-placeholder-val="{{ false }}">
             <a href="{{ activeVideo.link }}" target="_blank" rel="noopener" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:26px;text-align:center;background-image:linear-gradient(oklch(0.15 0.02 50 / 0.1),oklch(0.15 0.02 50 / 0.85)),url('{{ activeVideo.tileCover }}');background-size:cover;background-position:center;color:oklch(0.97 0.01 60);">
               <span style="width:58px;height:58px;border-radius:50%;background:oklch(0.72 0.13 45);color:oklch(0.15 0.02 50);display:flex;align-items:center;justify-content:center;font-size:20px;padding-left:4px;">▶</span>
-              <span style="font-size:13.5px;font-weight:700;color:oklch(0.97 0.01 60);">Watch on {{ activeVideo.platform }} ↗</span>
+              <span style="font-size:13px;font-weight:700;color:oklch(0.97 0.01 60);">Watch on {{ activeVideo.platform }} ↗</span>
             </a>
           </sc-if>
         </div>
         <div style="margin-top:16px;color:#fff;">
           <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:700;">{{ activeVideo.title }}</div>
           <div style="font-size:13px;color:oklch(0.65 0.02 55);margin-top:4px;">{{ activeVideo.views }} · {{ activeVideo.subStat }}</div>
-          <a href="{{ activeVideo.link }}" target="_blank" style="display:inline-block;margin-top:12px;font-size:12.5px;color:oklch(0.72 0.13 45);font-weight:700;">Open original ↗</a>
+          <a href="{{ activeVideo.link }}" target="_blank" style="display:inline-block;margin-top:12px;font-size:13px;color:oklch(0.72 0.13 45);font-weight:700;">Open original ↗</a>
         </div>
         <div onClick="{{ closeVideo }}" style="position:absolute;top:-38px;right:0;color:#fff;font-size:26px;font-weight:300;cursor:pointer;">×</div>
       </div>
@@ -354,9 +292,9 @@ new MutationObserver(function(){document.querySelectorAll('video').forEach(m);})
     <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:26px;">
       <div>
         <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:17px;margin-bottom:8px;">Maya Faith Yoo</div>
-        <div style="font-size:12.5px;color:oklch(0.5 0.02 50);">Marketing · Design · Business · AI</div>
+        <div style="font-size:13px;color:oklch(0.5 0.02 50);">Marketing · Design · Business · AI</div>
       </div>
-      <div style="display:flex;gap:22px;font-size:12.5px;color:oklch(0.5 0.02 50);flex-wrap:wrap;">
+      <div style="display:flex;gap:22px;font-size:13px;color:oklch(0.5 0.02 50);flex-wrap:wrap;">
         <a href="mailto:{{ email }}">{{ email }}</a>
         <a href="photography.html">Photography</a>
         <a href="http://www.linkedin.com/in/mayayoo" target="_blank">LinkedIn</a>
@@ -372,7 +310,7 @@ new MutationObserver(function(){document.querySelectorAll('video').forEach(m);})
 <script type="text/x-dc" data-dc-script data-props="{&quot;showFaithWork&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Tweaks&quot;},&quot;resumeUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;maya-yoo-resume.pdf&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Tweaks&quot;},&quot;contactEmail&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;maya.faith.yoo@gmail.com&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Tweaks&quot;}}">
 const IMG = 'https://images.squarespace-cdn.com/content/v1/67a1585e91654d42a21cd470/';
 const CURRENT_PAGE = 'marketing';
-const PAGE_HREFS = {"home":"index.html","marketing":"marketing.html","design":"design.html","ventures":"ventures.html","content":"storytelling.html","storytelling":"storytelling.html","photography":"photography.html","about":"about.html"};
+const PAGE_HREFS = {"home":"index.html","marketing":"marketing.html","design":"design.html","ventures":"daviswithmaya.html","content":"storytelling.html","storytelling":"storytelling.html","photography":"photography.html","about":"about.html"};
 const PROJECT_PAGE = {asucd:'marketing',daily:'ventures',tmg:'marketing',worship:'marketing',nonprofit:'design',vintage:'design',quickbite:'design',nova:'design',green:'design'};
 
 class Component extends DCLogic {
@@ -380,6 +318,7 @@ class Component extends DCLogic {
 
   componentDidMount() {
     this.setupStatsObserver();
+    if (!/^#p-/.test(location.hash || '') && this.state.openProject == null) this.setState({ openProject: 'tmg' });
     this.motionSetup();
     const hid = (location.hash || '').slice(1);
     if (hid && !/^p-/.test(hid)) { let tries = 0; const jump = () => { const el = document.getElementById(hid); if (el) { window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 110, behavior: 'smooth' }); } else if (tries++ < 40) requestAnimationFrame(jump); }; requestAnimationFrame(jump); }
@@ -440,8 +379,7 @@ class Component extends DCLogic {
       if (el.dataset.revShown === '1') { el.style.opacity = '1'; el.style.transform = 'none'; return; }
       if (!el.dataset.revInit) {
         el.dataset.revInit = '1';
-        if (r.top < vh * 0.94) { el.dataset.revShown = '1'; el.style.opacity = '1'; el.style.transform = 'none'; return; }
-        el.style.opacity = '0'; el.style.transform = hidden; return;
+        el.dataset.revShown = '1'; el.style.opacity = '1'; el.style.transform = 'none'; return;
       }
       if (r.top < vh * 0.9) { el.dataset.revShown = '1'; el.style.opacity = '1'; el.style.transform = 'none'; }
     });
@@ -559,7 +497,7 @@ class Component extends DCLogic {
     const t = this.state.t;
     const page = CURRENT_PAGE;
     const pages = ['ventures', 'marketing', 'design', 'storytelling', 'about'];
-    const labels = { home: 'Home', marketing: 'Marketing', storytelling: 'Content', design: 'Design', ventures: 'Ventures', about: 'About' };
+    const labels = { home: 'Home', marketing: 'Marketing', storytelling: 'Content', design: 'Design', ventures: 'Work', about: 'About' };
     const navItems = pages.map(id => ({ label: labels[id], onClick: () => { if (id !== CURRENT_PAGE) window.location.href = PAGE_HREFS[id]; }, style: this.navStyle(page === id || (id === 'storytelling' && page === 'photography')) }));
     const goto = {};
     pages.concat(['home','content','photography']).forEach(id => { goto[id] = () => { if (id !== CURRENT_PAGE) window.location.href = PAGE_HREFS[id]; }; });
@@ -599,7 +537,7 @@ class Component extends DCLogic {
     ];
 
     const featuredProjects = [
-      { id: 'daily', title: 'DailyDavis', tag: 'MEDIA · GROWTH', stat: '1.2M+ views in the first 30 days from zero', role: 'Founder', skills: 'Content strategy, partnerships', image: 'slide1.jpg' },
+      { id: 'daily', title: 'DailyDavis', tag: 'MEDIA · GROWTH', stat: '3.3M views in the first 90 days from zero', role: 'Founder', skills: 'Content strategy, partnerships', image: 'slide1.jpg' },
       { id: 'tmg', title: 'The Midnight Grind', tag: 'MARKETING · PARTNERSHIPS', stat: '382 RSVPs at a single event across 20+ events run', role: 'Business Lead', skills: 'Event marketing, funnels', image: 'screenshot-2026-07-07-at-5-06-46-pm.jpg' },
       { id: 'vintage', title: 'Yesterday Vintage', tag: 'UI/UX DESIGN', stat: 'End-to-end app & web redesign for a Davis retailer', role: 'UI/UX Designer', skills: 'Figma, visual identity', image: '1-3-30-45-pm-cc774448.jpg' },
       { id: 'nonprofit', title: 'Fourth & Hope', tag: 'UI/UX DESIGN · RESEARCH', stat: 'Nonprofit site redesign: 80% of testers struggled to navigate the old one', role: 'UX/UI Designer', skills: 'Research, Figma, mobile', image: 'fh-01.jpg' },
@@ -670,7 +608,7 @@ class Component extends DCLogic {
       { src: U + 'herocosmetics.jpg', label: 'Hero Cosmetics campus activation' },
     ];
     const allProjects = [
-      mk('asucd', { tag: 'STUDENT GOVERNMENT · CONTENT STRATEGY', title: 'ASUCD Marketing', hook: 'Two repeatable content formats for a 14K-follower student government — built, shipped and measured over one summer.', role: 'Marketing Staff, one of four leads', timeline: 'Jun 2026 – Present', overview: 'Students use ASUCD every day — Unitrans, the CoHo, Aggie Reuse, The Pantry — and don\u2019t know it exists. The account posted announcements, which are useful once and forgettable immediately. With fall quarter as the deadline, I built two formats that give students a reason to follow: Davis Hacks, a numbered POV video series, and Did You Know, a two-card carousel that turns a campus fact into a guessing game.', bullets: ['Owned short-form video and the campus-fact carousel series end to end — strategy, production, design, and publishing in Loomly', '17,257 plays and 9,743 accounts reached on the first Davis Hacks episode, over a summer when campus is empty', '1.8\u00d7 plays per person reached, a 5.3% engagement rate against reach, and 89 saves — the metric the format was built for', 'Designed inside ASUCD\u2019s brand system: navy on gold, type in solid blocks, logo on payoff frames only'], image: U + 'screenshot-2026-09-02-at-8-34-25-pm.png', imagePos: 'center', screenImage: U + '07-the-series.jpg', visual: 'mockup', mockupType: 'computer', gallery: [
+      mk('asucd', { tag: 'STUDENT GOVERNMENT · CONTENT STRATEGY', title: 'ASUCD Marketing', hook: 'Two repeatable content formats for a 14K-follower student government — built, shipped and measured over one summer.', role: 'Marketing Staff, one of four leads', timeline: 'Jun 2026 – Present', overview: 'Students use ASUCD every day — Unitrans, the CoHo, Aggie Reuse, The Pantry — and don\u2019t know it exists. The account posted announcements, which are useful once and forgettable immediately. With fall quarter as the deadline, I built two formats that give students a reason to follow: Davis Hacks, a numbered POV video series, and Did You Know, a two-card carousel that turns a campus fact into a guessing game.', bullets: ['Owned short-form video and the campus-fact carousel series end to end — strategy, production, design, and publishing in Loomly', '19.4K views on the first Davis Hacks episode, over a summer when campus is empty', '43K views on the Pantry episode as the series kept growing, and 89 saves on episode one — the metric the format was built for', 'Designed inside ASUCD\u2019s brand system: navy on gold, type in solid blocks, logo on payoff frames only'], image: U + 'screenshot-2026-09-02-at-8-34-25-pm.png', imagePos: 'center', screenImage: U + '07-the-series.jpg', visual: 'mockup', mockupType: 'computer', gallery: [
         {src:U+'01-title-c7e7fd85.jpg',label:'ASUCD Marketing \u2014 portfolio case study'},
         {src:U+'02-at-a-glance.jpg',label:'At a glance \u2014 17,257 plays, 9,743 reached, 89 saves'},
         {src:U+'03-opportunity.jpg',label:'The opportunity \u2014 students use ASUCD and don\u2019t know it'},
@@ -682,7 +620,7 @@ class Component extends DCLogic {
         {src:U+'09-the-system.jpg',label:'The system \u2014 Aggie blue, Aggie gold, white'},
         {src:U+'10-whats-next.jpg',label:'What\u2019s next'}
       ], hasLink: true, link: 'https://www.instagram.com/asucd', linkLabel: 'View @asucd' }),
-      mk('daily', { tag: 'MEDIA · GROWTH', title: 'Daily UC Davis', hook: 'Built, branded and grown from zero to 1.2M views in 30 days.', role: 'Founder & Marketing Lead', timeline: '2025 – Present', overview: 'UC Davis had demand without a home — students hunting campus news, events and food across scattered group chats, existing pages posting irregularly with no recognizable voice, and local businesses with no trusted student channel to buy. I built Daily UC Davis to fill that gap at scale, running brand, content, growth, partnerships and operations end to end.', bullets: ['1.2M+ views in the first 30 days from zero \u2014 then 3.3M views and 608K accounts reached (+53%) across the first 90 days', '57.8% of views came from non-followers — reach well beyond the existing audience', '6K+ followers, fully organic, and a 98% click rate on the link hub', '20+ business collaborations sourced and delivered, from local shops to national ambassadorships'], image: U + 'slide1.jpg', screenImage: U + 'slide7.jpg', visual: 'mockup', mockupType: 'computer', gallery: [
+      mk('daily', { tag: 'MEDIA · GROWTH', title: 'Daily UC Davis', hook: 'Built, branded and grown from zero to 3.3M views in its first 90 days.', role: 'Founder & Marketing Lead', timeline: '2025 – Present', overview: 'UC Davis had demand without a home — students hunting campus news, events and food across scattered group chats, existing pages posting irregularly with no recognizable voice, and local businesses with no trusted student channel to buy. I built Daily UC Davis to fill that gap at scale, running brand, content, growth, partnerships and operations end to end.', bullets: ['3.3M views in the first 90 days from zero \u2014 then 3.3M views and 608K accounts reached (+53%) across the first 90 days', '57.8% of views came from non-followers — reach well beyond the existing audience', '6K+ followers, fully organic, and a 98% click rate on the link hub', '20+ business collaborations sourced and delivered, from local shops to national ambassadorships'], image: U + 'slide1.jpg', screenImage: U + 'slide7.jpg', visual: 'mockup', mockupType: 'computer', gallery: [
         {src:U + 'slide1.jpg',label:'Daily UC Davis — portfolio case study'},
         {src:U + 'slide2.jpg',label:'At a glance — first 90 days at scale'},
         {src:U + 'slide3.jpg',label:'The opportunity — the gap nobody was running'},
@@ -800,7 +738,7 @@ class Component extends DCLogic {
     const brandPartners = [
       { name: 'Hero Cosmetics', role: 'College Campus Ambassador', desc: 'Brought 100+ students consistently to monthly skincare activations on campus.', image: 'https://unavatar.io/herocosmetics.com' },
       { name: 'BeachWaver Co', role: 'College Campus Ambassador', desc: 'Named Ambassador of the Month for March — shared hair tools through relatable, college-first content.', image: 'https://unavatar.io/beachwaver.com' },
-      { name: 'CapCut', role: 'College Campus Ambassador', desc: 'Tabled and promoted CapCut on campus, driving 30+ referral signups in a single month.', image: 'https://unavatar.io/capcut.com' },
+      { name: 'CapCut', role: 'College Campus Ambassador', desc: 'Tabled and promoted CapCut on campus \u2014 16 referral signups, the highest among partnership ambassadors.', image: 'https://unavatar.io/capcut.com' },
       { name: 'Olive & June', role: 'College Campus Ambassador', desc: 'Created nail-care content translating the brand into everyday campus life.', image: 'https://unavatar.io/oliveandjune.com' },
       { name: 'Elevated Faith', role: 'Ambassador Since 2021', desc: 'Named Ambassador of the Month in June — a five-year partnership that aligns with my own faith and how I share it.', image: 'https://unavatar.io/elevatedfaith.com' },
       { name: 'Tower 28 Beauty', role: 'Freelance Content Creator', desc: 'Created content across TikTok and Instagram, generating 15K+ engagements for the brand.', image: 'https://unavatar.io/tower28beauty.com' },
@@ -879,13 +817,13 @@ class Component extends DCLogic {
     const featuredVideos = featPick.map(f => { const v = this.allVideos.find(x => x.link === f.link); return v ? { ...f, title: v.title, tileCover: v.tileCover, open: v.open } : null; }).filter(Boolean);
     const scrollToId = (id) => () => { const el = document.getElementById(id); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 110, behavior: 'smooth' }); };
     const mktHighlights = [
-      { brand: 'ASUCD \u00b7 MARKETING LEAD', num: '17,257', text: 'plays on the first Davis Hacks episode, posted over a summer when campus is empty. 89 saves \u2014 the metric the format was built for.', cta: 'Open case study \u2192', open: () => this.openProjectDirect('asucd') },
+      { brand: 'ASUCD \u00b7 MARKETING LEAD', num: '43K', text: 'views on the Davis Hacks Pantry episode. Episode one did 19.4K over a summer when campus was empty. 89 saves \u2014 the metric the format was built for.', cta: 'Open case study \u2192', open: () => this.openProjectDirect('asucd') },
       { brand: 'WORSHIP ON THE LAWN \u00b7 FOUNDER', num: '100+', text: 'at the inaugural gathering and 60+ every month since \u2014 marketing and logistics coordinated across five partner fellowships.', cta: 'Open case study \u2192', open: () => this.openProjectDirect('worship') },
-      { brand: 'HERO COSMETICS & CAPCUT \u00b7 AMBASSADOR', num: '100+', text: 'students at monthly skincare activations, plus 30+ CapCut referral signups from one month of tabling.', cta: 'See the ambassadorships \u2192', open: () => { window.location.href = 'storytelling.html#mkt-amb'; } },
+      { brand: 'HERO COSMETICS & CAPCUT \u00b7 AMBASSADOR', num: '100+', text: 'students at monthly skincare activations, plus 16 CapCut referral signups, the highest among partnership ambassadors.', cta: 'See the ambassadorships \u2192', open: () => { window.location.href = 'storytelling.html#mkt-amb'; } },
     ];
     const mktApproach = [
       { n: '01', title: 'Find the gap', desc: 'Start where demand already exists and nobody is serving it well.', proof: 'Daily UC Davis: scattered group chats \u2192 one page, 6K followers, fully organic' },
-      { n: '02', title: 'Make the format repeatable', desc: 'One shape the audience recognizes and the team can keep producing without me.', proof: 'ASUCD: Davis Hacks + Did You Know, 1.8\u00d7 plays per person reached' },
+      { n: '02', title: 'Make the format repeatable', desc: 'One shape the audience recognizes and the team can keep producing without me.', proof: 'ASUCD: Davis Hacks grew from 19.4K on episode one to 43K on Pantry' },
       { n: '03', title: 'Get people to show up', desc: 'Content that ends in a room, a sign-up, or a sale \u2014 not just a view.', proof: 'TMG: 380+ RSVPs at peak \u00b7 DWM: 131 guides sold' },
       { n: '04', title: 'Read the numbers, then adjust', desc: 'Non-follower reach, saves, click-through: the metrics that predict growth, not vanity.', proof: 'DWM: 94.5% non-follower reach \u00b7 Daily: 98% link-hub click rate' },
     ];
@@ -903,23 +841,23 @@ class Component extends DCLogic {
     const CASE = {
       tmg: {
         cardImage: 'tmg-matcha.png', cardPos: 'center 45%',
-        headline: '310 RSVPs in under a week, for a caf\u00e9 nobody had heard of.',
-        bigResult: '310', bigResultLabel: 'RSVPs for one themed caf\u00e9 night',
+        headline: '380+ RSVPs for a caf\u00e9 nobody had heard of.',
+        bigResult: '380+', bigResultLabel: 'RSVPs at our highest-turnout night',
         challenge: 'UC Davis had nowhere to study or hang out with food after 7pm, and The Midnight Grind was a brand-new student-run caf\u00e9 with no audience. Every event had to earn its own crowd from scratch.',
         insight: 'Students weren\u2019t looking for another study space \u2014 they were looking for something to do that night, with people. So the campaign had to sell the feeling of the night, not the venue.',
         did: 'Led creative direction and video for the Big Bang pitch, then gave every event the same campaign shape: one reel, three stories, one link. Everything routed through a single Linktree so RSVPs and clicks were traceable, not guessed.'
       },
       asucd: {
         cardImage: 'asucd-booth-team.jpg', cardPos: 'center 45%',
-        headline: '17,257 plays from a format that didn\u2019t exist three weeks earlier.',
-        bigResult: '17,257', bigResultLabel: 'plays on the first Davis Hacks episode',
+        headline: '43K views from a format that didn\u2019t exist three weeks earlier.',
+        bigResult: '43K', bigResultLabel: 'views on the Davis Hacks Pantry episode',
         challenge: 'Students use ASUCD every day \u2014 Unitrans, the CoHo, The Pantry \u2014 and don\u2019t know it exists. The account posted announcements: useful once, forgettable immediately.',
         insight: 'An announcement gives nobody a reason to follow. A numbered series does, because the next one is implied \u2014 and a campus fact lands harder as a guess than as a statement.',
         did: 'Built two repeatable formats end to end \u2014 Davis Hacks, a numbered POV video series, and Did You Know, a two-card carousel \u2014 designed inside ASUCD\u2019s navy-and-gold system and published on a schedule through Loomly.'
       },
       worship: {
         cardImage: 'img-1777.jpg', cardPos: 'center 42%',
-        headline: '100+ students at the first event. Still running monthly.',
+        headline: 'The first organized public worship on the UC Davis Quad. Still running monthly.',
         bigResult: '100+', bigResultLabel: 'at launch \u2014 and 60+ every month since',
         challenge: 'Five Christian fellowships on campus, no shared public gathering, and no audience at all for an event that didn\u2019t exist yet.',
         insight: 'Nobody shows up for a poster. They show up because someone they already trust invited them \u2014 so promotion had to run through five fellowships\u2019 own channels instead of one account.',
@@ -939,9 +877,9 @@ class Component extends DCLogic {
         num: '01', competency: 'DEMAND',
         tag: 'MARKETING · PARTNERSHIPS · DEMAND GENERATION',
         proposition: 'A newly launched student caf\u00e9 building demand from zero \u2014 every event had to earn its own crowd.',
-        headNum: '310', headNumLabel: 'RSVPs for one themed caf\u00e9 night',
+        headNum: '380+', headNumLabel: 'RSVPs at our highest-turnout night',
         question: 'How do you make students care about a caf\u00e9 they\u2019ve never tried?',
-        context: 'UC Davis had nowhere to study or eat with people after 7pm. The Midnight Grind opened as a student-run caf\u00e9 with no audience, no list and no habit for anyone to fall back on.',
+        context: 'Davis had nowhere to hang out after 7pm. A new student caf\u00e9 opened with no audience and no list.',
         audience: 'Undergrads deciding what to do tonight \u2014 not people shopping for a study space.',
         noticed: 'They weren\u2019t looking for another caf\u00e9. They were looking for a reason to leave the apartment with friends.',
         insight: 'Sell the night, not the caf\u00e9.',
@@ -951,16 +889,15 @@ class Component extends DCLogic {
           { k: 'THE CONTENT', v: '4 posts', n: 'one reel, three stories, one link' },
           { k: 'CLICK', v: '97.5%', n: 'link click-through \u2014 one path, not five' },
           { k: 'RSVP', v: '310', n: 'in under a week' },
-          { k: 'SHOW UP', v: '130+', n: 'in the room \u2014 a 42% show-up rate' }
+          { k: 'SHOW UP', v: '130+', n: 'in the room' }
         ],
         metrics: [
-          { cat: 'INTENT', num: '310', label: 'RSVPs', mean: 'Interest turned into a named commitment.' },
-          { cat: 'ACTION', num: '130+', label: 'attendees', mean: '42% of RSVPs actually walked in.' },
-          { cat: 'INTENT', num: '97.5%', label: 'link click-through', mean: 'One path: story \u2192 Linktree \u2192 RSVP.' },
-          { cat: 'SCALE', num: '380+', label: 'RSVPs at our highest-turnout event', mean: 'Across 20+ events and 6+ partnerships.' }
+          { cat: 'INTENT', num: '380+', label: 'RSVPs at our biggest night', mean: 'Interest turned into a named commitment.' },
+          { cat: 'CLICK', num: '97.5%', label: 'link click-through', mean: 'One path: story \u2192 Linktree \u2192 RSVP.' },
+          { cat: 'SCALE', num: '20+', label: 'events run on the same playbook', mean: 'Across 6+ partnerships.' }
         ],
         taught: [
-          'A 42% show-up rate says the RSVP was real intent, not a polite tap.',
+          'One link, one path: a 97.5% click-through says the funnel didn\u2019t leak at the tap.',
           'The gap between 310 and 130 is where the campaign still leaks \u2014 the next thing I\u2019d test is a reminder story 24 hours out.'
         ],
         roles: ['Strategy','Creative direction','Video','Partnerships','Publishing','Analytics'],
@@ -971,23 +908,22 @@ class Component extends DCLogic {
         num: '02', competency: 'RECOGNITION',
         tag: 'STUDENT GOVERNMENT · CONTENT STRATEGY · AUDIENCE ENGAGEMENT',
         proposition: 'A 14K-follower account students already relied on \u2014 without knowing whose it was.',
-        headNum: '17,257', headNumLabel: 'plays on episode one of a format that didn\u2019t exist three weeks earlier',
+        headNum: '43K', headNumLabel: 'views on one episode of a format that didn\u2019t exist three weeks earlier',
         question: 'How do you get students to recognize a brand they already use every day?',
-        context: 'Unitrans, the CoHo, The Pantry \u2014 students use ASUCD services constantly. The account posted announcements: useful once, forgettable immediately.',
+        context: 'I manage ASUCD\u2019s 17K+ follower Instagram. Students use its services daily, but the account only posted announcements nobody remembered.',
         audience: 'Students already using the services, who never connect them to the organization behind them.',
         noticed: 'An announcement gives nobody a reason to follow. A numbered series does, because the next one is implied.',
         insight: 'Students were already using the brand. They just didn\u2019t know it was the brand.',
         decision: 'Turn announcements into episodes \u2014 two repeatable formats, built inside ASUCD\u2019s navy-and-gold system and published on a schedule.',
         diagram: 'system', diagramLabel: 'ISOLATED POSTS \u2192 A FORMAT THAT REPEATS',
         metrics: [
-          { cat: 'AWARENESS', num: '17,257', label: 'plays, episode one', mean: 'Posted over a summer, when campus is empty.' },
-          { cat: 'AWARENESS', num: '9,743', label: 'accounts reached', mean: 'Well past the people already following.' },
-          { cat: 'ENGAGEMENT', num: '1.8\u00d7', label: 'plays per person reached', mean: 'People watched it more than once.' },
+          { cat: 'PEAK', num: '43K', label: 'views, Pantry episode', mean: 'The format kept growing after launch.' },
+          { cat: 'LAUNCH', num: '19.4K', label: 'views, episode one', mean: 'Posted over a summer, when campus is empty.' },
           { cat: 'ENGAGEMENT', num: '89', label: 'saves', mean: 'Saves suggest the content was useful, not just seen.' }
         ],
         taught: [
           '89 saves says the utility mattered, not just the reach \u2014 people kept it to use later.',
-          '1.8\u00d7 plays per person and 5.3% engagement against reach say the format held attention rather than borrowing it. Episode three is the real test.'
+          'Episode one did 19.4K; the Pantry episode did 43K in the same shape. The format held up past launch.'
         ],
         roles: ['Strategy','Creative direction','Video','Design','Copy','Publishing','Analytics'],
         deckLabel: 'View the full strategy deck'
@@ -998,7 +934,7 @@ class Component extends DCLogic {
         proposition: 'An event with no audience yet \u2014 and five separate communities who each already had one.',
         headNum: '100+', headNumLabel: 'students at the launch \u2014 and 60+ every month since',
         question: 'How do you fill a lawn for an event that doesn\u2019t exist yet?',
-        context: 'Five Christian fellowships on campus, no shared public gathering, and no audience at all for something that hadn\u2019t happened.',
+        context: 'I built it from scratch: the first organized public worship on the UC Davis Quad, run with five campus fellowships.',
         audience: 'Students already inside one of five fellowship communities \u2014 reachable through people they trust, not through a new account.',
         noticed: 'Nobody shows up for a poster. They show up because someone they already know invited them.',
         insight: 'Borrow trust before building reach.',
@@ -1010,7 +946,7 @@ class Component extends DCLogic {
           { k: 'REPEAT', v: '60+', n: 'at every gathering since' }
         ],
         metrics: [
-          { cat: 'DISTRIBUTION', num: '5', label: 'partner fellowships', mean: 'Five trusted channels instead of one new account.' },
+          { cat: 'FIRST', num: '1st', label: 'organized public worship on the Quad', mean: 'Nothing like it had run on campus before.' },
           { cat: 'ACTION', num: '100+', label: 'students at the launch', mean: 'A first event with no audience to start from.' },
           { cat: 'RETENTION', num: '60+', label: 'at every gathering since', mean: 'They came back without a new campaign each time.' }
         ],
@@ -1030,12 +966,12 @@ class Component extends DCLogic {
         { src: 'tmg-kdvs.jpg', anno: 'THE IN-BETWEEN', annoText: 'Food content on quiet weeks kept the page worth following between events.' }
       ],
       asucd: [
-        { video: 'asucd-dh-ep1.mp4', anno: 'THE FORMAT \u00b7 18.1K VIEWS', annoText: 'Episode one: numbered POV, Aggie navy on gold, the same sticker every time.' },
-        { video: 'asucd-dh-ep4.mp4', anno: 'THE REPEAT \u00b7 9.5K VIEWS', annoText: 'Episode four, identical shape \u2014 built so the team can keep making it without me.' },
+        { video: 'asucd-dh-ep1.mp4', anno: 'THE FORMAT \u00b7 19.4K VIEWS', annoText: 'Episode one: numbered POV, Aggie navy on gold, the same sticker every time.' },
+        { video: 'asucd-dh-pantry.mp4', anno: 'THE PEAK \u00b7 43K VIEWS', annoText: 'The Pantry episode, same shape as episode one. The format kept growing after launch.' },
         { slides: ['asucd-ec-01.png','asucd-ec-02.png','asucd-ec-03.png','asucd-ec-04.png','asucd-ec-05.png'], anno: 'MY ENTERTAINMENT \u00b7 32.7K VIEWS', annoText: 'One template per ASUCD unit \u2014 event photo, logo, mascot, one line on what it does.' }
       ],
       worship: [
-        { src: 'wotl-launch-teaser.jpg', isReel: true, anno: 'THE TEASER', annoText: 'Made before the event existed, so five fellowships had something to share.' },
+        { video: 'wotl-recap.mp4?v=2', anno: 'THE RECAP', annoText: 'The event recap from the first gathering.' },
         { video: 'wotl-booth.mp4', anno: 'THE ASK', annoText: 'Open worship for everyone \u2014 tabled on the Quad so the invite came from a person, not a feed.' },
         { video: 'wotl-lawn.mp4', anno: 'THE PROOF', annoText: 'A full lawn was the only asset the second gathering needed.' }
       ]
@@ -1060,10 +996,11 @@ class Component extends DCLogic {
         creative,
         hasField: p.id === 'asucd',
         hasChain: m.diagram === 'chain', hasSystem: m.diagram === 'system',
-        hasDeck: !!(m.deckLabel && p.hasGallery),
+        hasDeck: false,
         deckOpen: p.hasGallery ? p.gallery[0].open : () => {},
         cardClick: () => {},
         rolesLine: (m.roles || []).join(' \u00b7 '),
+        topMetrics: (m.metrics || []).slice(0, 3),
         toggleIcon: p.isOpen ? '\u2212' : '+',
         openLabel: p.isOpen ? 'Close case' : 'Open the case',
         cardStyle: { background: 'transparent', borderTop: '1px solid ' + (p.isOpen ? 'oklch(0.2 0.015 50)' : 'oklch(0.86 0.02 55)'), padding: 'clamp(22px,2.6vw,32px) 0 clamp(22px,2.6vw,32px)', transition: 'border-color .3s ease' }
@@ -1072,14 +1009,14 @@ class Component extends DCLogic {
     const proofBar = [
       { cat: 'ATTENTION', num: '30K+', label: 'views on a new campaign' },
       { cat: 'AUDIENCE BUILT', num: '3.3M', label: 'views in 90 days on a page I founded' },
-      { cat: 'INTENT', num: '310', label: 'RSVPs for one caf\u00e9 night' },
+      { cat: 'INTENT', num: '380+', label: 'RSVPs for one caf\u00e9 night' },
       { cat: 'TURNOUT', num: '100+', label: 'at an event I started from nothing' }
     ];
     const spine = ['Find the insight','Build the idea','Make the creative','Build distribution','Get people to act','Read the numbers'];
     const osStages = [
       { n: '01', title: 'Find the gap', desc: 'Start where demand already exists and nobody is serving it well.', proof: 'Worship on the Lawn: five fellowships, no shared gathering \u2192 100+ at the first one' },
-      { n: '02', title: 'Make it repeatable', desc: 'One shape the audience recognizes and the team can keep producing without me.', proof: 'ASUCD: Davis Hacks + Did You Know \u2014 1.8\u00d7 plays per person reached' },
-      { n: '03', title: 'Get people to act', desc: 'Content that ends in a room, a sign-up or a sale \u2014 not a view.', proof: 'The Midnight Grind: 310 RSVPs \u2192 130+ in the room, from four posts' },
+      { n: '02', title: 'Make it repeatable', desc: 'One shape the audience recognizes and the team can keep producing without me.', proof: 'ASUCD: Davis Hacks grew from 19.4K on episode one to 43K on Pantry' },
+      { n: '03', title: 'Get people to act', desc: 'Content that ends in a room, a sign-up or a sale \u2014 not a view.', proof: 'The Midnight Grind: 380+ RSVPs at our biggest night, from four posts' },
       { n: '04', title: 'Read the numbers', desc: 'Saves, non-follower reach, click-through \u2014 the metrics that predict the next post, not the last one.', proof: 'ASUCD: 89 saves, not the play count, was the metric the format was built for' }
     ];
     const builtAudiences = [
@@ -1091,7 +1028,7 @@ class Component extends DCLogic {
         stats: [ { num: '5.4M+', label: 'profile views in a single month' }, { num: '94.5%', label: 'non-follower reach' }, { num: '131', label: 'guides sold' } ] }
     ];
     const activations = [
-      { brand: 'Hero Cosmetics', role: 'College Campus Ambassador', image: 'hero-maya-table.jpg', videos: ['hero-line.mp4','hero-product.mp4','hero-handoff.mp4'],
+      { brand: 'Hero Cosmetics', role: '1 of 50 national college campus ambassadors', image: 'hero-maya-table.jpg', videos: ['hero-line.mp4','hero-product.mp4','hero-handoff.mp4'],
         objective: 'Get product into students\u2019 hands, monthly, on a campus with no retail presence.',
         did: 'Ran recurring skincare tabling on the Quad \u2014 setup, sampling, conversation, follow-up content.',
         result: '100+', resultLabel: 'students at monthly activations' },
@@ -1113,7 +1050,12 @@ class Component extends DCLogic {
       displayGuides: Math.round(131 * t) + '',
       storyBeats, pillars, featuredProjects, storyAndSpoonTags, dwmTags, spoonProcess, dwmProcess, spoonProcessDetail, dwmProcessDetail, spoonStats, dwmStats, spoonImages, dwmImages, spoonDeck, dwmPress, spoonImage0: spoonImages[0].src, dwmImage0: dwmImages[0].src, brandLogos, homeContentStats,
       allProjects, contentAccounts, featuredVideos, mktHighlights, mktApproach, brandPartners, socialAccounts, photoCategories, skillGroups,
-      mktCases, proofBar, spine, osStages, builtAudiences, activations,
+      mktCases, proofBar, heroWow: [
+        { num: '43K', cat: 'ASUCD', label: 'views on one episode of Davis Hacks, a series I created', go: () => { const el = document.querySelector('[data-project="asucd"]'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' }); } },
+        { num: '1 of 50', cat: 'HERO COSMETICS', label: 'national campus ambassadors, running pop-ups for 100+ students', go: () => { const el = document.querySelector('#partnerships'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' }); } },
+        { num: '#1', cat: 'CAPCUT', label: 'in referral sign-ups among partnership ambassadors', go: () => { const el = document.querySelector('#partnerships'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' }); } },
+        { num: '100+', cat: 'WORSHIP ON THE LAWN', label: 'students at launch, 60+ every month since', go: () => { const el = document.querySelector('[data-project="worship"]'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' }); } }
+      ], spine, osStages, builtAudiences, activations, autoVid,
     };
   }
 }

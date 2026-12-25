@@ -17,6 +17,31 @@ document.addEventListener('play',function(e){if(e.target&&e.target.tagName==='VI
 document.addEventListener('volumechange',function(e){var v=e.target;if(v&&v.tagName==='VIDEO'&&!v.hasAttribute('controls')&&!v.muted)m(v);},true);
 new MutationObserver(function(){document.querySelectorAll('video').forEach(m);}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
 <script data-force-download>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[download]');if(!a)return;var href=a.getAttribute('href');if(!href||!/\.pdf($|\?)/i.test(href))return;e.preventDefault();var name=a.getAttribute('download')||'download.pdf';fetch(a.href).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){var u=URL.createObjectURL(b),t=document.createElement('a');t.href=u;t.download=name;document.body.appendChild(t);t.click();t.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}).catch(function(){window.location.href=a.href;});},true);</script>
+<style>
+.ab{max-width:1080px;margin:0 auto;padding:clamp(100px,9vw,132px) clamp(20px,4vw,40px) clamp(56px,6vw,80px);box-sizing:border-box;}
+.ab-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);grid-template-areas:"head photo" "lead photo";column-gap:clamp(36px,6vw,80px);}
+.ab-head{grid-area:head;align-self:end;} .ab-lead{grid-area:lead;align-self:start;}
+html body .ab h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(40px,4.4vw,58px) !important;font-weight:800;line-height:1 !important;letter-spacing:-0.035em !important;margin:0 0 28px;}
+html body .ab p{margin:0 0 18px;line-height:1.65 !important;font-size:17px !important;color:oklch(0.35 0.02 50);text-wrap:pretty;}
+html body .ab .ab-lead p{font-size:20px !important;line-height:1.55 !important;}
+html body .ab .ab-lead p:last-child{color:oklch(0.2 0.015 50);font-weight:700;margin:0;}
+.ab-photo{grid-area:photo;align-self:center;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:28px;display:block;}
+.ab-story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px);margin-top:clamp(48px,6vw,80px);}
+.ab-story p:last-child{margin-bottom:0 !important;}
+html body .ab .ab-belief{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(26px,3.3vw,42px) !important;font-weight:800;line-height:1.14 !important;letter-spacing:-0.03em;color:oklch(0.2 0.015 50);max-width:none;margin:clamp(48px,6vw,80px) 0;text-wrap:balance;}
+.ab-belief span{color:oklch(0.56 0.13 45);display:block;}
+.ab-end{max-width:600px;}
+@media (max-width:760px){
+  html body .ab{padding:92px 20px 48px !important;}
+  .ab-top{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "photo" "lead";}
+  html body .ab h1{font-size:clamp(33px,10vw,44px) !important;margin-bottom:20px;}
+  .ab-photo{aspect-ratio:1/1;object-position:center 12%;border-radius:22px;margin-bottom:24px;}
+  html body .ab p{font-size:16px !important;line-height:1.6 !important;}
+  html body .ab .ab-lead p{font-size:18px !important;}
+  .ab-story{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:32px;}
+  html body .ab .ab-belief{margin:40px 0;}
+}
+</style>
 </head>
 <body>
 <x-dc>
@@ -85,21 +110,36 @@ new MutationObserver(function(){document.querySelectorAll('video').forEach(m);})
   <details class="mnav"><summary><span class="m">Menu</span><span class="o">Close</span></summary><div class="mlist"><a href="daviswithmaya.html">Work</a><a href="marketing.html">Marketing</a><a href="design.html">Design</a><a href="storytelling.html">Content</a><a href="about.html" aria-current="page">About</a><a class="mres" href="maya-yoo-resume.pdf" download="MayaYoo_Resume.pdf">Download résumé</a></div></details>
     </nav>
 
-    <section style="padding:clamp(82px,9vw,110px) clamp(20px,4vw,40px) 80px;max-width:1000px;margin:0 auto;">
-      <div style="font-size:13px;letter-spacing:1.5px;color:oklch(0.56 0.13 45);font-weight:700;margin-bottom:12px;">ABOUT</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(24px,4vw,50px);align-items:start;">
-        <div>
-          <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-size:40px;font-weight:700;margin:0 0 22px;">Hi, I'm Maya.</h1>
-          <p style="color:oklch(0.35 0.02 50);line-height:1.7;font-size:16px;margin:0 0 18px;">I'm a design student at UC Davis, but most of what I know I learned by just starting things — a media account with no plan, a spreadsheet I decided to sell, a studio I co-founded because I noticed a gap. I build audience-first experiences by combining strategy, research, and design, and I care more about whether something actually works than whether it looks impressive in a deck.</p>
-          <p style="color:oklch(0.35 0.02 50);line-height:1.7;font-size:16px;margin:0 0 18px;">I also direct marketing for ASUCD, UC Davis' student government — one of four students setting strategy for a 14K-follower account, running voter-engagement campaigns and DavisFest promotion.</p>
-      <p style="color:oklch(0.35 0.02 50);line-height:1.7;font-size:16px;margin:0 0 18px;">I've scaled platforms to millions of views, designed interfaces people can actually use, co-founded <a href="https://storyandspoon.co" target="_blank">Story &amp; Spoon</a>, and leaned into AI as another tool in the kit rather than something to be afraid of. What ties it together is a genuine interest in people — what makes them stop scrolling, what makes them trust a brand, what makes them show up to something in person.</p>
-          <p style="color:oklch(0.35 0.02 50);line-height:1.7;font-size:16px;margin:0 0 18px;">I'm looking for roles in media, entertainment, and tech — anywhere data, design, and story actually meet. Let's connect.</p>
-          <div class="about-now" style="display:inline-flex;align-items:center;gap:8px;background:oklch(0.94 0.014 55);padding:9px 16px;border-radius:100px;font-size:13px;font-weight:700;color:oklch(0.56 0.13 45);"><span style="width:7px;height:7px;border-radius:50%;background:oklch(0.56 0.13 45);"></span>Currently: open to internships for 2027 — summer preferred, fall considered</div>
+    <section class="ab">
+      <div class="ab-top">
+        <div class="ab-head">
+          <div style="font-size:13px;letter-spacing:1.5px;color:oklch(0.53 0.13 45);font-weight:700;margin-bottom:14px;">ABOUT</div>
+          <h1>Hi, I’m Maya.<br><span style="color:oklch(0.56 0.13 45);">I make people care.</span></h1>
         </div>
-        <img decoding="async" class="about-photo" alt="Maya Yoo" src="maya-portrait-fall.jpg" style="width:100%;border-radius:12px;object-fit:cover;aspect-ratio:3/4;">
+        <img class="ab-photo" src="maya-about.jpg" alt="Maya Yoo" decoding="async">
+        <div class="ab-lead">
+          <p>Think about the last movie that really got you. For two hours, nothing else in the world mattered. Then you walked out wanting to call your mom, hold your people closer, or finally go do the thing you’d been putting off.</p>
+          <p>A story did that. I’ve been chasing that power ever since I understood it.</p>
+        </div>
+      </div>
+      <div class="ab-story">
+        <div>
+          <p>I got to college feeling lost, living through all the parts of growing up that no one teaches you. I wanted to be the bridge I couldn’t find. So I started a media account with no plan and said the things no one was saying.</p>
+          <p>People showed up. DavisWithMaya and DailyUCDavis have passed 6.6 million views, and what I learned became guides that students bought.</p>
+        </div>
+        <div>
+          <p>So I kept starting things. I co-founded <a href="https://storyandspoon.co" target="_blank">Story &amp; Spoon</a>, a studio that helps small restaurants tell the stories behind their food. I was one of four students setting strategy for ASUCD, UC Davis’ student government, where I ran voter-engagement campaigns and promoted DavisFest to 17K+ followers.</p>
+          <p>I’ve designed interfaces, worked with 30+ brands, and learned most of it by jumping in before I felt ready.</p>
+        </div>
+      </div>
+      <p class="ab-belief">All of it comes back to one belief: when people feel something, they stop living only for themselves. <span>They vote. They show up. They hold each other closer.</span></p>
+      <div class="ab-end">
+        <p>That’s the work I want to do for the rest of my life, and I want to do it with people who believe in it too.</p>
+        <p>I’m looking for roles in media, entertainment, and tech. If you’re making something worth caring about, let’s make people feel it.</p>
+        <div class="about-now" style="display:inline-flex;align-items:center;gap:8px;background:oklch(0.94 0.014 55);padding:9px 16px;border-radius:100px;font-size:13px;font-weight:700;color:oklch(0.56 0.13 45);"><span style="width:7px;height:7px;border-radius:50%;background:oklch(0.56 0.13 45);"></span>Currently: open to internships for 2027 — summer preferred, fall considered</div>
       </div>
     </section>
-    <section style="padding:0 clamp(20px,4vw,40px) 64px;max-width:1000px;margin:0 auto;">
+    <section style="padding:0 clamp(20px,4vw,40px) 64px;max-width:1080px;margin:0 auto;box-sizing:border-box;">
       <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:700;margin:0 0 24px;">Skills &amp; tools</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;">
         <sc-for list="{{ skillGroups }}" as="g" hint-placeholder-count="4">
@@ -110,7 +150,7 @@ new MutationObserver(function(){document.querySelectorAll('video').forEach(m);})
         </sc-for>
       </div>
     </section>
-    <section style="padding:0 clamp(20px,4vw,40px) 64px;max-width:1000px;margin:0 auto;">
+    <section style="padding:0 clamp(20px,4vw,40px) 64px;max-width:1080px;margin:0 auto;box-sizing:border-box;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:16px;">
         <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:700;margin:0;">Photography</h2>
         <a href="photography.html" style="font-size:13.5px;font-weight:700;color:oklch(0.56 0.13 45);">See the full gallery →</a>
@@ -132,7 +172,7 @@ new MutationObserver(function(){document.querySelectorAll('video').forEach(m);})
       </div>
     </section>
 
-    <section style="padding:0 clamp(20px,4vw,40px) 92px;max-width:1000px;margin:0 auto;">
+    <section style="padding:0 clamp(20px,4vw,40px) 92px;max-width:1080px;margin:0 auto;box-sizing:border-box;">
       <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:700;margin:0 0 24px;">Let's connect</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
         <a href="mailto:{{ email }}" style="display:flex;align-items:center;justify-content:space-between;background:oklch(0.2 0.015 50);color:oklch(0.97 0.01 60);padding:24px;border-radius:14px;font-weight:700;font-size:16px;" style-hover="background:oklch(0.56 0.13 45);">Email <span>→</span></a>
@@ -458,7 +498,7 @@ class Component extends DCLogic {
       { src: U + 'herocosmetics.jpg', label: 'Hero Cosmetics campus activation' },
     ];
     const allProjects = [
-      mk('asucd', { tag: 'STUDENT GOVERNMENT · CONTENT STRATEGY', title: 'ASUCD Marketing', hook: 'Two repeatable content formats for a 14K-follower student government — built, shipped and measured over one summer.', role: 'Marketing Staff, one of four leads', timeline: 'Jun 2026 – Present', overview: 'Students use ASUCD every day — Unitrans, the CoHo, Aggie Reuse, The Pantry — and don\u2019t know it exists. The account posted announcements, which are useful once and forgettable immediately. With fall quarter as the deadline, I built two formats that give students a reason to follow: Davis Hacks, a numbered POV video series, and Did You Know, a two-card carousel that turns a campus fact into a guessing game.', bullets: ['Owned short-form video and the campus-fact carousel series end to end — strategy, production, design, and publishing in Loomly', '17,257 plays and 9,743 accounts reached on the first Davis Hacks episode, over a summer when campus is empty', '1.8\u00d7 plays per person reached, a 5.3% engagement rate against reach, and 89 saves — the metric the format was built for', 'Designed inside ASUCD\u2019s brand system: navy on gold, type in solid blocks, logo on payoff frames only'], image: U + 'screenshot-2026-09-02-at-8-34-25-pm.png', imagePos: 'center', screenImage: U + '07-the-series.jpg', visual: 'mockup', mockupType: 'computer', gallery: [
+      mk('asucd', { tag: 'STUDENT GOVERNMENT · CONTENT STRATEGY', title: 'ASUCD Marketing', hook: 'Two repeatable content formats for a 17K+ follower student government — built, shipped and measured over one summer.', role: 'Marketing Staff, one of four leads', timeline: 'Jun – Dec 2026', overview: 'Students use ASUCD every day — Unitrans, the CoHo, Aggie Reuse, The Pantry — and don\u2019t know it exists. The account posted announcements, which are useful once and forgettable immediately. With fall quarter as the deadline, I built two formats that give students a reason to follow: Davis Hacks, a numbered POV video series, and Did You Know, a two-card carousel that turns a campus fact into a guessing game.', bullets: ['Owned short-form video and the campus-fact carousel series end to end — strategy, production, design, and publishing in Loomly', '17,257 plays and 9,743 accounts reached on the first Davis Hacks episode, over a summer when campus is empty', '1.8\u00d7 plays per person reached, a 5.3% engagement rate against reach, and 89 saves — the metric the format was built for', 'Designed inside ASUCD\u2019s brand system: navy on gold, type in solid blocks, logo on payoff frames only'], image: U + 'screenshot-2026-09-02-at-8-34-25-pm.png', imagePos: 'center', screenImage: U + '07-the-series.jpg', visual: 'mockup', mockupType: 'computer', gallery: [
         {src:U+'01-title-c7e7fd85.jpg',label:'ASUCD Marketing \u2014 portfolio case study'},
         {src:U+'02-at-a-glance.jpg',label:'At a glance \u2014 17,257 plays, 9,743 reached, 89 saves'},
         {src:U+'03-opportunity.jpg',label:'The opportunity \u2014 students use ASUCD and don\u2019t know it'},
@@ -493,7 +533,7 @@ class Component extends DCLogic {
         {src:U+'fh-19.jpg',label:'Meet the team \u2014 7-person #include team'},
         {src:U+'fh-21.jpg',label:'Development \u2014 live demo'}
       ] }),
-      mk('tmg', { tag: 'MARKETING · PARTNERSHIPS', title: 'The Midnight Grind', hook: 'Turned a "nowhere to study after 7pm" complaint into a funded campus business.', role: 'Business Lead & Video Marketing Coordinator', timeline: '2025 – Present', overview: 'UC Davis had no late-night, social study space with food after 7pm. I led marketing and partnerships across TMG\u2019s Big Bang pitch, then built the marketing and partnerships behind its launch as a student-run "third space" between nightlife and productivity.', bullets: ['Led creative direction and video production for the Big Bang business pitch', 'Team hit 380+ RSVPs at our highest-turnout event, across 20+ events and 6+ partnerships', 'Love & Lattes case highlight: 310 RSVPs converted to 130+ attendees \u2014 a 42% show-up rate', 'Drove a 97.5% Linktree click-through rate across campaign content'], image: 'screenshot-2026-07-07-at-5-06-46-pm.jpg', imagePos: 'center top', screenImage: U + '10-58d1200d.jpg', visual: 'mockup', mockupType: 'computer', gallery: [{src:U+'3-2d3e649a.jpg',label:'The problem'},{src:U+'4-67ef5fed.jpg',label:'The opportunity'},{src:U+'8-3e961705.jpg',label:'The solution'},{src:U+'6-e2d14c31.jpg',label:'My role'},{src:U+'5-c0993875.jpg',label:'Big Bang pitch video'},{src:U+'9-ed8139c3.jpg',label:'Impact'},{src:U+'10-58d1200d.jpg',label:'Case highlight — Love & Lattes'}], hasLink: true, link: 'https://www.instagram.com/tmgatdavis', linkLabel: 'View @tmgatdavis' }),
+      mk('tmg', { tag: 'MARKETING · PARTNERSHIPS', title: 'The Midnight Grind', hook: 'Turned a "nowhere to study after 7pm" complaint into a funded campus business.', role: 'Business Lead & Video Marketing Coordinator', timeline: 'Mar 2025 – Jun 2026', overview: 'UC Davis had no late-night, social study space with food after 7pm. I led marketing and partnerships across TMG\u2019s Big Bang pitch, then built the marketing and partnerships behind its launch as a student-run "third space" between nightlife and productivity.', bullets: ['Led creative direction and video production for the Big Bang business pitch', 'Team hit 380+ RSVPs at our highest-turnout event, across 20+ events and 6+ partnerships', 'Love & Lattes case highlight: 310 RSVPs converted to 130+ attendees \u2014 a 42% show-up rate', 'Drove a 97.5% Linktree click-through rate across campaign content'], image: 'screenshot-2026-07-07-at-5-06-46-pm.jpg', imagePos: 'center top', screenImage: U + '10-58d1200d.jpg', visual: 'mockup', mockupType: 'computer', gallery: [{src:U+'3-2d3e649a.jpg',label:'The problem'},{src:U+'4-67ef5fed.jpg',label:'The opportunity'},{src:U+'8-3e961705.jpg',label:'The solution'},{src:U+'6-e2d14c31.jpg',label:'My role'},{src:U+'5-c0993875.jpg',label:'Big Bang pitch video'},{src:U+'9-ed8139c3.jpg',label:'Impact'},{src:U+'10-58d1200d.jpg',label:'Case highlight — Love & Lattes'}], hasLink: true, link: 'https://www.instagram.com/tmgatdavis', linkLabel: 'View @tmgatdavis' }),
       mk('green', { tag: 'RESEARCH · SUSTAINABILITY', title: 'Green Haven', hook: 'Made climate action feel hopeful instead of hopeless — with a seed packet.', image: U + 'screenshot-2026-09-02-at-8-33-55-pm.jpg', imagePos: 'center', visual: 'mockup', mockupType: 'computer', role: 'Design Researcher', timeline: 'Sep 2024 – Apr 2025', overview: 'Designed a community-centered, seed-based wildfire prevention concept — reframing sustainability around optimism instead of guilt, grounded in real research rather than symbolism.', bullets: ['Researched native plants, wildfire risk, and barriers to sustainable-planting education', 'Designed a seed-kit concept that reframes sustainability as preventative care, not sacrifice', 'Moved from annotated sketches to low-fidelity prototypes testing physical interaction and accessibility', 'Presented at the 2025 UC Davis Undergraduate Research Conference'], gallery: [
         {src:U+'2-3-47-05-pm.jpg',label:'Project overview'},
         {src:U+'3-3-47-05-pm.jpg',label:'The problem — optimism over fear'},

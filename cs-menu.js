@@ -7,7 +7,7 @@ const GROUPS = [
     ['Story & Spoon', 'Marketing studio · first client signed', 'story-and-spoon.html'],
   ]},
   { label: 'Marketing', items: [
-    ['ASUCD Marketing', 'Two content formats for 14K followers', 'marketing.html#p-asucd'],
+    ['ASUCD Marketing', 'Two content formats for 17K+ followers', 'marketing.html#p-asucd'],
     ['The Midnight Grind', '382 RSVPs at a single event', 'marketing.html#p-tmg'],
     ['Worship on the Lawn', 'Founded a monthly campus event', 'marketing.html#p-worship'],
   ]},

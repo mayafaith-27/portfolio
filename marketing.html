@@ -10,6 +10,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg">
 <script src="./support.js"></script>
+<link rel="stylesheet" href="phone.css">
+<script src="phone.js"></script>
 <script data-mute-all>(function(){function m(v){if(!v.hasAttribute('controls')){v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.volume=0;}}
 document.addEventListener('play',function(e){if(e.target&&e.target.tagName==='VIDEO')m(e.target);},true);
 document.addEventListener('volumechange',function(e){var v=e.target;if(v&&v.tagName==='VIDEO'&&!v.hasAttribute('controls')&&!v.muted)m(v);},true);
@@ -87,13 +89,14 @@ new MutationObserver(function(){document.querySelectorAll('video').forEach(m);})
 <div style="font-family:'Public Sans',sans-serif;background:oklch(0.97 0.01 60);color:oklch(0.2 0.015 50);min-height:100vh;overflow-x:hidden;">
   <nav style="position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px clamp(16px,3vw,40px);background:oklch(0.97 0.01 60 / 0.88);backdrop-filter:blur(14px);border-bottom:1px solid oklch(0.85 0.01 55);">
     <div onClick="{{ goHome }}" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:19px;letter-spacing:0.2px;cursor:pointer;">Maya Yoo</div>
-    <div style="display:flex;align-items:center;gap:clamp(14px,2vw,30px);flex-wrap:wrap;">
+    <div class="dnav" style="display:flex;align-items:center;gap:clamp(14px,2vw,30px);flex-wrap:wrap;">
       <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="5">
         <div onClick="{{ item.onClick }}" style="{{ item.style }}">{{ item.label }}</div>
       </sc-for>
       <a href="{{ resumeUrl }}" download="MayaYoo_Resume.pdf" style="background:oklch(0.2 0.015 50);color:oklch(0.97 0.01 60);padding:10px 20px;border-radius:100px;font-weight:700;font-size:13px;" style-hover="background:oklch(0.56 0.13 45);">Résumé ↓</a>
     </div>
-  </nav>
+  <details class="mnav"><summary><span class="m">Menu</span><span class="o">Close</span></summary><div class="mlist"><a href="daviswithmaya.html">Work</a><a href="marketing.html" aria-current="page">Marketing</a><a href="design.html">Design</a><a href="storytelling.html">Content</a><a href="about.html">About</a><a class="mres" href="maya-yoo-resume.pdf" download="MayaYoo_Resume.pdf">Download résumé</a></div></details>
+    </nav>
 
     <section style="padding:clamp(88px,9vw,124px) clamp(20px,4vw,44px) clamp(40px,4.6vw,62px);max-width:1200px;margin:0 auto;">
       <div style="display:flex;flex-wrap:wrap;gap:clamp(30px,5vw,76px);align-items:flex-end;">
@@ -174,7 +177,7 @@ new MutationObserver(function(){document.querySelectorAll('video').forEach(m);})
             </sc-for>
             <sc-if value="{{ c.hasField }}" hint-placeholder-val="{{ false }}">
               <div style="grid-column:1 / -1;min-width:0;">
-                <img decoding="async" src="asucd-booth-team.jpg" alt="The ASUCD marketing team tabling on the Quad" loading="lazy" style="width:100%;height:clamp(180px,18vw,240px);object-fit:cover;object-position:center 45%;border-radius:10px;display:block;">
+                <img decoding="async" src="web/asucd-booth-team-photo.jpg" alt="The ASUCD marketing team tabling on the Quad" loading="lazy" style="width:100%;height:clamp(180px,18vw,240px);object-fit:cover;object-position:center 45%;border-radius:10px;display:block;">
                 <div style="font-size:11px;letter-spacing:2px;font-weight:800;color:oklch(0.5 0.02 50);margin:10px 0 4px;">OFF THE FEED</div>
                 <div style="font-size:13px;color:oklch(0.42 0.02 50);line-height:1.45;text-wrap:pretty;">Welcome Week tabling on the Quad. The QR sign sent students straight to @ASUCDofficial.</div>
               </div>
@@ -217,7 +220,7 @@ new MutationObserver(function(){document.querySelectorAll('video').forEach(m);})
           </sc-for>
           <div data-partners2="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(24px,3vw,44px);">
             <div style="display:grid;grid-template-columns:minmax(120px,0.62fr) minmax(0,1fr);gap:clamp(16px,2vw,26px);align-items:stretch;min-width:0;padding-top:clamp(20px,2.4vw,28px);border-top:1px solid oklch(0.86 0.02 55);">
-              <div style="aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:oklch(0.15 0.01 50);"><video ref="{{ autoVid }}" src="beachwaver.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;"></video></div>
+              <div style="aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:oklch(0.15 0.01 50);"><video ref="{{ autoVid }}" src="web/beachwaver.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;"></video></div>
               <div style="display:flex;flex-direction:column;gap:10px;min-width:0;">
                 <div style="font-size:11px;color:oklch(0.5 0.02 50);font-weight:800;letter-spacing:2px;">CAMPUS AMBASSADOR</div>
                 <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(22px,2.2vw,28px);font-weight:800;letter-spacing:-0.9px;line-height:1;">BeachWaver Co.</div>
@@ -227,7 +230,7 @@ new MutationObserver(function(){document.querySelectorAll('video').forEach(m);})
               </div>
             </div>
             <div style="display:grid;grid-template-columns:minmax(120px,0.62fr) minmax(0,1fr);gap:clamp(16px,2vw,26px);align-items:stretch;min-width:0;padding-top:clamp(20px,2.4vw,28px);border-top:1px solid oklch(0.86 0.02 55);">
-              <div style="aspect-ratio:9/16;border-radius:14px;background:oklch(0.2 0.015 50);color:oklch(0.97 0.01 60);padding:clamp(16px,1.8vw,22px);box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:14px;"><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:44px;font-weight:800;line-height:0.6;color:oklch(0.72 0.13 45);">&ldquo;</div><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(15px,1.5vw,18px);font-weight:700;line-height:1.3;letter-spacing:-0.3px;text-wrap:pretty;">You brought in an impressive amount of sign-ups last quarter&hellip; our team is really proud of the work you&rsquo;ve done.</div><div style="font-size:12px;line-height:1.4;color:oklch(0.82 0.01 60);"><strong style="color:oklch(0.97 0.01 60);">Jasmine Nguyen</strong><br>Content Ops Manager, CapCut</div></div>
+              <div class="qcard" style="aspect-ratio:9/16;border-radius:14px;background:oklch(0.2 0.015 50);color:oklch(0.97 0.01 60);padding:clamp(16px,1.8vw,22px);box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:14px;"><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:44px;font-weight:800;line-height:0.6;color:oklch(0.72 0.13 45);">&ldquo;</div><div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(15px,1.5vw,18px);font-weight:700;line-height:1.3;letter-spacing:-0.3px;text-wrap:pretty;">You brought in an impressive amount of sign-ups last quarter&hellip; our team is really proud of the work you&rsquo;ve done.</div><div style="font-size:12px;line-height:1.4;color:oklch(0.82 0.01 60);"><strong style="color:oklch(0.97 0.01 60);">Jasmine Nguyen</strong><br>Content Ops Manager, CapCut</div></div>
               <div style="display:flex;flex-direction:column;gap:10px;min-width:0;">
                 <div style="font-size:11px;color:oklch(0.5 0.02 50);font-weight:800;letter-spacing:2px;">PARTNERSHIP AMBASSADOR</div>
                 <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(22px,2.2vw,28px);font-weight:800;letter-spacing:-0.9px;line-height:1;">CapCut</div>
@@ -633,7 +636,7 @@ class Component extends DCLogic {
         {src:U + 'slide10.jpg',label:'Community response — unprompted student DMs'},
         {src:U + 'slide11.jpg',label:'Takeaways'}
       ], hasLink: true, link: 'https://www.instagram.com/dailyucdavis', linkLabel: 'View @dailyucdavis' }),
-      mk('worship', { tag: 'FOUNDER · EVENT MARKETING', title: 'Worship on the Lawn', hook: 'Founded a campus event now running monthly, a year later.', role: 'Founder', timeline: 'Dec 2025 – Jun 2026', overview: 'Founded and launched a monthly student-led worship gathering on the UC Davis Quad, leading vision, planning, and execution while partnering with five Christian fellowships on programming, marketing, logistics, and volunteers.', bullets: ['Grew a founding idea into a recurring monthly campus event', 'Coordinated marketing and logistics across 5 partner fellowships', '100+ attendees at the inaugural event', '60+ students at every gathering since, sustained through consistent promotion'], image: 'img-1777.jpg', visual: 'stat', stats: [['100+', 'launch attendees'], ['60+', 'monthly, ongoing']], hasLink: true, link: 'https://www.instagram.com/worshiponthelawn.ucd/', linkLabel: 'View @worshiponthelawn.ucd' }),
+      mk('worship', { tag: 'FOUNDER · EVENT MARKETING', title: 'Worship on the Lawn', hook: 'Founded a campus event now running monthly, a year later.', role: 'Founder', timeline: 'Dec 2025 – Jun 2026', overview: 'Founded and launched a monthly student-led worship gathering on the UC Davis Quad, leading vision, planning, and execution while partnering with five Christian fellowships on programming, marketing, logistics, and volunteers.', bullets: ['Grew a founding idea into a recurring monthly campus event', 'Coordinated marketing and logistics across 5 partner fellowships', '100+ attendees at the inaugural event', '60+ students at every gathering since, sustained through consistent promotion'], image: 'web/img-1777-photo.jpg', visual: 'stat', stats: [['100+', 'launch attendees'], ['60+', 'monthly, ongoing']], hasLink: true, link: 'https://www.instagram.com/worshiponthelawn.ucd/', linkLabel: 'View @worshiponthelawn.ucd' }),
       mk('nonprofit', { embed: 'https://fourth-and-hope-demo.vercel.app/', embedType: 'site', embedLabel: 'fourth-and-hope-demo.vercel.app · live build', tag: 'UI/UX DESIGN · RESEARCH', title: 'Fourth & Hope', hook: 'Redesigned a nonprofit\u2019s site so giving and volunteering take one click, not five.', role: 'UX/UI Designer & Researcher, 7-person team', timeline: 'Sep 2024 – Mar 2025', overview: 'Redesigned the website and mobile experience for Fourth & Hope, a Sacramento nonprofit, restructuring Home, Programs, Events, Get Involved, and Donate around clearer calls-to-action for both desktop and mobile.', bullets: ['Cut homepage navigation down to fewer, clearer items built around mission and programs', 'Designed a full parallel mobile-view system alongside the desktop redesign', 'Added a donation progress bar, program certifications, and "impact by the numbers" to build donor trust', 'Simplified Get Involved and Contact flows to make volunteering and giving easier to start'], image: U + 'fh-01.jpg', screenImage: U + 'fh-home-screen.jpg', visual: 'mockup', mockupType: 'computer', gallery: [
         {src:U+'fh-01.jpg',label:'Fourth & Hope \u00d7 #include \u2014 website design'},
         {src:U+'fh-02.jpg',label:'About the client \u2014 services'},
@@ -718,7 +721,7 @@ class Component extends DCLogic {
           { title: 'Café Promotion', views: 'Brand awareness', subStat: 'Digital push', link: 'https://www.instagram.com/reel/DWy2Md6SLeF/', cover: 'tmg-cafe-promo.jpg' },
           { title: 'Love & Lattes Event', views: 'Themed event', subStat: 'Turnout campaign', link: 'https://www.instagram.com/reel/DXwqP9qKF-g/', cover: 'tmg-love-lattes.jpg' },
         ] },
-      { name: 'Worship on the Lawn', handle: 'DCF Outreach', role: 'Founder, Event Promotion', desc: 'Student-led public worship initiative making faith more accessible, hosted with 5 campus fellowships.', cover: 'img-1777.jpg', impact: [{ num: '100+', label: 'launch attendees' }, { num: '60+', label: 'monthly, ongoing' }],
+      { name: 'Worship on the Lawn', handle: 'DCF Outreach', role: 'Founder, Event Promotion', desc: 'Student-led public worship initiative making faith more accessible, hosted with 5 campus fellowships.', cover: 'web/img-1777-photo.jpg', impact: [{ num: '100+', label: 'launch attendees' }, { num: '60+', label: 'monthly, ongoing' }],
         videos: [
           { title: 'Worship Preview', views: 'Launch teaser', subStat: 'Campaign video', link: 'https://www.instagram.com/reel/DVKOFytAVWT/', cover: 'wotl-launch-teaser.jpg' },
           { title: 'Event Promotion', views: 'Awareness push', subStat: 'Campaign video', link: 'https://www.instagram.com/reel/DWxMYSJjzRQ/', cover: 'wotl-awareness-push.jpg' },
@@ -774,7 +777,7 @@ class Component extends DCLogic {
         { src: IMG + 'f64d2992-6c6c-4867-afa8-831be4e22d4d/9ED52C42-62E0-455E-B886-CE870D370746.jpg', style: 'aspect-ratio:4/5;', caption: 'North Star, Tahoe', desc: 'Ski weekend with friends. The best photos from trips are never the ones on the mountain.' },
         { src: IMG + '4242369f-f0a6-461d-94b2-fabdd94c8210/79589E6F-8DF2-42D4-8876-3CA71CA0A822.jpg', style: 'aspect-ratio:4/5;', caption: "Levi's Stadium", desc: 'A gameday I shot for me \u2014 no client, no brief, just practice on a moving crowd.' },
         { src: IMG + 'ffe8ad85-0f0a-406e-9cc5-e58e980747fe/6055F301-530A-47D1-9634-2182C069F6C1.jpg', style: 'aspect-ratio:4/5;', caption: 'UC Davis Arboretum', desc: 'Where I go when a paper isn\u2019t happening. I\u2019ve shot this path more times than I can count.' },
-        { src: '9e098e6a-f8d7-43c1-aafa-ad68aad07f66.jpg', style: 'aspect-ratio:4/5;', caption: 'Las Vegas, Nevada', desc: 'Cirque show in Vegas. Handheld, way too dark, and still one of my favorites.' },
+        { src: 'web/9e098e6a-f8d7-43c1-aafa-ad68aad07f66-photo.jpg', style: 'aspect-ratio:4/5;', caption: 'Las Vegas, Nevada', desc: 'Cirque show in Vegas. Handheld, way too dark, and still one of my favorites.' },
         { src: 'b27a60a7-ac1c-4aee-8503-0e9cd779fab4.jpg', style: 'aspect-ratio:4/5;', caption: 'Las Vegas, Nevada', desc: 'Same night, a few minutes later. I liked the color enough to keep both.' },
         { src: 'img-4808.jpg', style: 'aspect-ratio:4/5;', caption: 'Wedding, Bay Area', desc: 'Between the ceremony and the reception \u2014 when everyone\u2019s just standing around and the light is best.' },
         { src: IMG + 'db40376d-c7b9-42ef-9d3a-7926c994c271/IMG_2241.JPG', style: 'aspect-ratio:4/5;', caption: 'Twelvemonth', desc: 'A styled shoot for a local brand. Their brief was one line; the rest was mine.' },
@@ -840,7 +843,7 @@ class Component extends DCLogic {
     const byId = {}; allProjects.forEach(p => { byId[p.id] = p; });
     const CASE = {
       tmg: {
-        cardImage: 'tmg-matcha.png', cardPos: 'center 45%',
+        cardImage: 'web/tmg-matcha-photo.jpg', cardPos: 'center 45%',
         headline: '380+ RSVPs for a caf\u00e9 nobody had heard of.',
         bigResult: '380+', bigResultLabel: 'RSVPs at our highest-turnout night',
         challenge: 'UC Davis had nowhere to study or hang out with food after 7pm, and The Midnight Grind was a brand-new student-run caf\u00e9 with no audience. Every event had to earn its own crowd from scratch.',
@@ -848,7 +851,7 @@ class Component extends DCLogic {
         did: 'Led creative direction and video for the Big Bang pitch, then gave every event the same campaign shape: one reel, three stories, one link. Everything routed through a single Linktree so RSVPs and clicks were traceable, not guessed.'
       },
       asucd: {
-        cardImage: 'asucd-booth-team.jpg', cardPos: 'center 45%',
+        cardImage: 'web/asucd-booth-team-photo.jpg', cardPos: 'center 45%',
         headline: '43K views from a format that didn\u2019t exist three weeks earlier.',
         bigResult: '43K', bigResultLabel: 'views on the Davis Hacks Pantry episode',
         challenge: 'Students use ASUCD every day \u2014 Unitrans, the CoHo, The Pantry \u2014 and don\u2019t know it exists. The account posted announcements: useful once, forgettable immediately.',
@@ -856,7 +859,7 @@ class Component extends DCLogic {
         did: 'Built two repeatable formats end to end \u2014 Davis Hacks, a numbered POV video series, and Did You Know, a two-card carousel \u2014 designed inside ASUCD\u2019s navy-and-gold system and published on a schedule through Loomly.'
       },
       worship: {
-        cardImage: 'img-1777.jpg', cardPos: 'center 42%',
+        cardImage: 'web/img-1777-photo.jpg', cardPos: 'center 42%',
         headline: 'The first organized public worship on the UC Davis Quad. Still running monthly.',
         bigResult: '100+', bigResultLabel: 'at launch \u2014 and 60+ every month since',
         challenge: 'Five Christian fellowships on campus, no shared public gathering, and no audience at all for an event that didn\u2019t exist yet.',
@@ -961,19 +964,19 @@ class Component extends DCLogic {
     };
     const CREATIVE = {
       tmg: [
-        { video: 'tmg-hook.mp4', anno: 'THE HOOK', annoText: 'Opens on the night itself \u2014 the room, the drinks, the people. Never the storefront.' },
+        { video: 'web/tmg-hook.mp4', anno: 'THE HOOK', annoText: 'Opens on the night itself \u2014 the room, the drinks, the people. Never the storefront.' },
         { src: 'tmg-cafe-promo.jpg', anno: 'THE PRODUCT', annoText: 'Shot the way the night felt \u2014 warm, homemade, worth leaving the apartment for.' },
         { src: 'tmg-kdvs.jpg', anno: 'THE IN-BETWEEN', annoText: 'Food content on quiet weeks kept the page worth following between events.' }
       ],
       asucd: [
-        { video: 'asucd-dh-ep1.mp4', anno: 'THE FORMAT \u00b7 19.4K VIEWS', annoText: 'Episode one: numbered POV, Aggie navy on gold, the same sticker every time.' },
-        { video: 'asucd-dh-pantry.mp4', anno: 'THE PEAK \u00b7 43K VIEWS', annoText: 'The Pantry episode, same shape as episode one. The format kept growing after launch.' },
-        { slides: ['asucd-ec-01.png','asucd-ec-02.png','asucd-ec-03.png','asucd-ec-04.png','asucd-ec-05.png'], anno: 'MY ENTERTAINMENT \u00b7 32.7K VIEWS', annoText: 'One template per ASUCD unit \u2014 event photo, logo, mascot, one line on what it does.' }
+        { video: 'web/asucd-dh-ep1.mp4', anno: 'THE FORMAT \u00b7 19.4K VIEWS', annoText: 'Episode one: numbered POV, Aggie navy on gold, the same sticker every time.' },
+        { video: 'web/asucd-dh-pantry.mp4', anno: 'THE PEAK \u00b7 43K VIEWS', annoText: 'The Pantry episode, same shape as episode one. The format kept growing after launch.' },
+        { slides: ['web/asucd-ec-01-photo.jpg','web/asucd-ec-02-photo.jpg','web/asucd-ec-03-photo.jpg','web/asucd-ec-04-photo.jpg','web/asucd-ec-05-photo.jpg'], anno: 'MY ENTERTAINMENT \u00b7 32.7K VIEWS', annoText: 'One template per ASUCD unit \u2014 event photo, logo, mascot, one line on what it does.' }
       ],
       worship: [
-        { video: 'wotl-recap.mp4?v=2', anno: 'THE RECAP', annoText: 'The event recap from the first gathering.' },
-        { video: 'wotl-booth.mp4', anno: 'THE ASK', annoText: 'Open worship for everyone \u2014 tabled on the Quad so the invite came from a person, not a feed.' },
-        { video: 'wotl-lawn.mp4', anno: 'THE PROOF', annoText: 'A full lawn was the only asset the second gathering needed.' }
+        { video: 'web/wotl-recap.mp4?v=2', anno: 'THE RECAP', annoText: 'The event recap from the first gathering.' },
+        { video: 'web/wotl-booth.mp4', anno: 'THE ASK', annoText: 'Open worship for everyone \u2014 tabled on the Quad so the invite came from a person, not a feed.' },
+        { video: 'web/wotl-lawn.mp4', anno: 'THE PROOF', annoText: 'A full lawn was the only asset the second gathering needed.' }
       ]
     };
     const REEL_OPEN = { tmg: clip1.open, worship: clipWotl.open };
@@ -1020,7 +1023,7 @@ class Component extends DCLogic {
       { n: '04', title: 'Read the numbers', desc: 'Saves, non-follower reach, click-through \u2014 the metrics that predict the next post, not the last one.', proof: 'ASUCD: 89 saves, not the play count, was the metric the format was built for' }
     ];
     const builtAudiences = [
-      { name: 'Daily UC Davis', role: 'Founder & Marketing Lead \u00b7 2025\u2013present', image: 'dud-grid.png', fit: 'cover', bg: 'transparent',
+      { name: 'Daily UC Davis', role: 'Founder & Marketing Lead \u00b7 2025\u2013present', image: 'web/dud-grid-photo.jpg', fit: 'cover', bg: 'transparent',
         mechanic: 'Campus news lived in group chats. I gave it one page, one posting rhythm and one link hub \u2014 then sold local businesses a channel to reach it.',
         stats: [ { num: '1.2M+', label: 'views in the first 30 days, from zero' }, { num: '57.8%', label: 'of views from non-followers' }, { num: '20+', label: 'business collaborations delivered' } ] },
       { name: 'DavisWithMaya', role: 'Founder \u00b7 2025\u2013present', image: 'dwm-top-videos.png', fit: 'contain', bg: '#0f1216',
@@ -1028,7 +1031,7 @@ class Component extends DCLogic {
         stats: [ { num: '5.4M+', label: 'profile views in a single month' }, { num: '94.5%', label: 'non-follower reach' }, { num: '131', label: 'guides sold' } ] }
     ];
     const activations = [
-      { brand: 'Hero Cosmetics', role: '1 of 50 national college campus ambassadors', image: 'hero-maya-table.jpg', videos: ['hero-line.mp4','hero-product.mp4','hero-handoff.mp4'],
+      { brand: 'Hero Cosmetics', role: '1 of 50 national college campus ambassadors', image: 'web/hero-maya-table-photo.jpg', videos: ['web/hero-line.mp4','web/hero-product.mp4','web/hero-handoff.mp4'],
         objective: 'Get product into students\u2019 hands, monthly, on a campus with no retail presence.',
         did: 'Ran recurring skincare tabling on the Quad \u2014 setup, sampling, conversation, follow-up content.',
         result: '100+', resultLabel: 'students at monthly activations' },

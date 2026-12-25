@@ -1,0 +1,82 @@
+/* Shared phone styles for every page except the homepage (which has its own). */
+.mnav{display:none;}
+@media (max-width:760px){
+  html body nav{height:60px;box-sizing:border-box;padding:0 20px !important;flex-wrap:nowrap !important;}
+  html body nav .dnav{display:none !important;}
+  html body nav>:first-child{font-size:19px !important;}
+  .mnav{display:block;}
+  .mnav summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding-left:16px;font-weight:700;font-size:15px;}
+  .mnav summary::-webkit-details-marker{display:none;}
+  .mnav[open] summary::after{content:"";position:fixed;inset:60px 0 0;height:100vh;background:oklch(0.2 0.015 50 / 0.35);}
+  .mnav .o{display:none;} .mnav[open] .o{display:inline;} .mnav[open] .m{display:none;}
+  .mlist{position:absolute;z-index:2;top:60px;left:0;right:0;background:oklch(0.98 0.008 60);padding:4px 20px 24px;border-bottom:1px solid oklch(0.85 0.01 55);}
+  html body nav .mlist a{position:static !important;display:flex;align-items:center;min-height:54px;padding:0 !important;border-bottom:1px solid oklch(0.88 0.01 55);font-size:19px !important;font-weight:600;color:oklch(0.2 0.015 50);box-shadow:none !important;}
+  html body nav .mlist a[aria-current]{color:oklch(0.5 0.13 45);}
+  html body nav .mlist a.mres{justify-content:center;min-height:48px;margin-top:20px;border:0;border-radius:100px;background:oklch(0.2 0.015 50);color:oklch(0.97 0.01 60);font-size:15px !important;font-weight:700;}
+
+  html body nav+section{padding-top:92px !important;}
+  [style*="font-size: 11px"]{font-size:12px !important;}
+  footer a{display:inline-flex;align-items:center;min-height:44px;}
+  footer div{row-gap:0 !important;}
+
+  /* rows you swipe sideways instead of long uneven grids */
+  html body [data-creative],html body [data-vgrid]{display:flex !important;gap:14px !important;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -18px;padding:0 18px 4px;scroll-padding:0 18px;}
+  [data-creative]::-webkit-scrollbar,[data-vgrid]::-webkit-scrollbar{display:none;}
+  html body [data-creative]>*{flex:0 0 42%;scroll-snap-align:start;min-width:0;}
+  html body [data-vgrid]>*{flex:0 0 42%;scroll-snap-align:start;min-width:0;}
+
+  html body [data-creative]>[style*="grid-column"]{flex-basis:74%;}
+  [data-vgrid] [style*="font-size: 22px"],[data-vgrid] [style*="clamp(20px"],[data-vgrid] [style*="clamp(18px"]{font-size:18px !important;}
+
+  /* smaller, tighter screens */
+  .leadvid{max-width:230px !important;border-radius:16px !important;}
+  .leadvid [style*="clamp(40px"]{font-size:32px !important;letter-spacing:-1px !important;}
+  .leadvid [style*="font-size: 14px"],.leadvid [style*="font-size: 13px"]{font-size:12px !important;}
+  section[data-screen-label="Cover"]>div{padding-top:36px !important;padding-bottom:36px !important;gap:28px !important;}
+  section[data-screen-label="Cover"] div:has(>[style*="min(300px"]){display:none !important;}
+  section[data-screen-label="Cover"] img[src*="founder"]{object-position:center 85%;}
+  section[data-screen-label="Cover"] div:has(>img[src*="founder"]){aspect-ratio:5/4 !important;}
+  html body [data-row4]{display:flex !important;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px;}
+  html body [data-row4]>*{flex:0 0 38%;scroll-snap-align:start;}
+  html body [data-row3]>*{flex-basis:38% !important;}
+  [data-row4] span,[data-row3] span{font-size:13px !important;}
+  html body .reelrow{margin-left:-20px;margin-right:-20px;margin-bottom:0 !important;padding:0 20px 12px;scroll-padding:0 20px;}
+  html body .reelrow>*{flex:0 0 148px !important;}
+  .reelrow span{font-size:13.5px !important;}
+  html body [data-photo-grid]{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:6px !important;}
+  [data-photo-grid]>*{border-radius:8px !important;}
+  html body [style*="minmax(160px"]{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:8px !important;}
+  html body [style*="minmax(190px"],html body [style*="minmax(210px"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important;}
+  html body [style*="minmax(210px"]>a{padding:16px !important;font-size:14.5px !important;overflow-wrap:anywhere;}
+  #design-work section[data-project]{padding-top:48px !important;}
+  .mrow{display:grid !important;grid-template-columns:104px minmax(0,1fr);column-gap:16px !important;row-gap:6px !important;padding:20px 0;border-top:1px solid oklch(0.86 0.02 55);}
+  .mrow>*{grid-column:2;}
+  .mrow>:first-child{grid-column:1;grid-row:1/span 4;aspect-ratio:1/1 !important;align-self:start;}
+  .mrow h3{font-size:19px !important;} .mrow p{font-size:14px !important;line-height:1.45 !important;}
+
+  /* about */
+  .about-photo{order:-1;aspect-ratio:5/4 !important;object-position:center 45%;}
+  .about-now{border-radius:16px !important;align-items:baseline !important;line-height:1.45;}
+  .about-now span{flex:0 0 7px;transform:translateY(-1px);}
+
+  /* marketing quote card */
+  .qcard{aspect-ratio:auto !important;min-width:0;}
+
+  .cat-desc{text-align:left !important;}
+  .dtabs{top:60px !important;}
+  .dtabs>div>div>span:first-child{display:none;}
+  #design-work>section:first-of-type,.dtabs+#design-work section:first-of-type{padding-top:36px !important;}
+
+  /* case studies */
+  .casebar{gap:0 !important;justify-content:space-between;padding:0 20px !important;}
+  .casebar>span:first-child,.casebar span span,.casebar a span{display:none !important;}
+  .casebar>*{font-size:13.5px !important;min-height:44px;align-items:center !important;padding:0 !important;box-sizing:border-box;}
+  header~section:not([data-screen-label="Cover"]){padding-top:52px !important;}
+  header~section:last-of-type{padding-bottom:72px !important;}
+  html body [data-stage]{top:105px !important;padding:12px 0 14px !important;}
+  html body [data-phone]{width:136px !important;border-radius:26px !important;padding:6px !important;}
+  html body [data-phone]>div{border-radius:21px !important;}
+  html body [data-ch]{min-height:46vh !important;padding:28px 0 !important;}
+  .reelrow{padding-bottom:12px;}
+  .logo-tag{left:10px !important;}
+}

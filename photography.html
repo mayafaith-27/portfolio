@@ -10,6 +10,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg">
 <script src="./support.js"></script>
+<link rel="stylesheet" href="phone.css">
+<script src="phone.js"></script>
 <script data-mute-all>(function(){function m(v){if(!v.hasAttribute('controls')){v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.volume=0;}}
 document.addEventListener('play',function(e){if(e.target&&e.target.tagName==='VIDEO')m(e.target);},true);
 document.addEventListener('volumechange',function(e){var v=e.target;if(v&&v.tagName==='VIDEO'&&!v.hasAttribute('controls')&&!v.muted)m(v);},true);
@@ -76,13 +78,14 @@ new MutationObserver(function(){document.querySelectorAll('video').forEach(m);})
 
   <nav style="position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px clamp(16px,3vw,40px);background:oklch(0.97 0.01 60 / 0.88);backdrop-filter:blur(14px);border-bottom:1px solid oklch(0.85 0.01 55);">
     <div onClick="{{ goHome }}" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:19px;letter-spacing:0.2px;cursor:pointer;">Maya Yoo</div>
-    <div style="display:flex;align-items:center;gap:clamp(14px,2vw,30px);flex-wrap:wrap;">
+    <div class="dnav" style="display:flex;align-items:center;gap:clamp(14px,2vw,30px);flex-wrap:wrap;">
       <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="5">
         <div onClick="{{ item.onClick }}" style="{{ item.style }}">{{ item.label }}</div>
       </sc-for>
       <a href="{{ resumeUrl }}" download="MayaYoo_Resume.pdf" style="background:oklch(0.2 0.015 50);color:oklch(0.97 0.01 60);padding:10px 20px;border-radius:100px;font-weight:700;font-size:13px;" style-hover="background:oklch(0.56 0.13 45);">Résumé ↓</a>
     </div>
-  </nav>
+  <details class="mnav"><summary><span class="m">Menu</span><span class="o">Close</span></summary><div class="mlist"><a href="daviswithmaya.html">Work</a><a href="marketing.html">Marketing</a><a href="design.html">Design</a><a href="storytelling.html" aria-current="page">Content</a><a href="about.html">About</a><a class="mres" href="maya-yoo-resume.pdf" download="MayaYoo_Resume.pdf">Download résumé</a></div></details>
+    </nav>
 
     <section style="padding:clamp(82px,9vw,110px) clamp(20px,4vw,40px) 20px;max-width:1200px;margin:0 auto;">
       <div style="display:flex;gap:8px;align-items:center;font-size:13px;letter-spacing:1.5px;font-weight:700;margin-bottom:12px;"><a href="storytelling.html" style="color:oklch(0.5 0.02 50);text-decoration:none;" style-hover="color:oklch(0.56 0.13 45);">CONTENT</a><span style="color:oklch(0.6 0.02 50);">/</span><span style="color:oklch(0.56 0.13 45);">PHOTOGRAPHY</span></div>
@@ -93,7 +96,7 @@ new MutationObserver(function(){document.querySelectorAll('video').forEach(m);})
       <section style="padding:56px clamp(20px,4vw,40px);max-width:1200px;margin:0 auto;border-top:1px solid oklch(0.85 0.01 55);">
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px;flex-wrap:wrap;gap:10px;">
           <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:700;margin:0;">{{ cat.title }}</h2>
-          <div style="font-size:13px;color:oklch(0.45 0.02 50);max-width:440px;text-align:right;">{{ cat.desc }}</div>
+          <div class="cat-desc" style="font-size:13px;color:oklch(0.45 0.02 50);max-width:440px;text-align:right;">{{ cat.desc }}</div>
         </div>
         <div data-photo-grid="" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;">
           <sc-for list="{{ cat.images }}" as="im" hint-placeholder-count="8">
@@ -467,7 +470,7 @@ class Component extends DCLogic {
         {src:U + 'slide10.jpg',label:'Community response — unprompted student DMs'},
         {src:U + 'slide11.jpg',label:'Takeaways'}
       ], hasLink: true, link: 'https://www.instagram.com/dailyucdavis', linkLabel: 'View @dailyucdavis' }),
-      mk('worship', { tag: 'FOUNDER · EVENT MARKETING', title: 'Worship on the Lawn', hook: 'Founded a campus event now running monthly, a year later.', role: 'Founder', timeline: 'Dec 2025 – Jun 2026', overview: 'Founded and launched a monthly student-led worship gathering on the UC Davis Quad, leading vision, planning, and execution while partnering with five Christian fellowships on programming, marketing, logistics, and volunteers.', bullets: ['Grew a founding idea into a recurring monthly campus event', 'Coordinated marketing and logistics across 5 partner fellowships', '100+ attendees at the inaugural event', '60+ students at every gathering since, sustained through consistent promotion'], image: 'img-1777.jpg', visual: 'stat', stats: [['100+', 'launch attendees'], ['60+', 'monthly, ongoing']], hasLink: true, link: 'https://www.instagram.com/worshiponthelawn.ucd/', linkLabel: 'View @worshiponthelawn.ucd' }),
+      mk('worship', { tag: 'FOUNDER · EVENT MARKETING', title: 'Worship on the Lawn', hook: 'Founded a campus event now running monthly, a year later.', role: 'Founder', timeline: 'Dec 2025 – Jun 2026', overview: 'Founded and launched a monthly student-led worship gathering on the UC Davis Quad, leading vision, planning, and execution while partnering with five Christian fellowships on programming, marketing, logistics, and volunteers.', bullets: ['Grew a founding idea into a recurring monthly campus event', 'Coordinated marketing and logistics across 5 partner fellowships', '100+ attendees at the inaugural event', '60+ students at every gathering since, sustained through consistent promotion'], image: 'web/img-1777-photo.jpg', visual: 'stat', stats: [['100+', 'launch attendees'], ['60+', 'monthly, ongoing']], hasLink: true, link: 'https://www.instagram.com/worshiponthelawn.ucd/', linkLabel: 'View @worshiponthelawn.ucd' }),
       mk('nonprofit', { embed: 'https://fourth-and-hope-demo.vercel.app/', embedType: 'site', embedLabel: 'fourth-and-hope-demo.vercel.app · live build', tag: 'UI/UX DESIGN · RESEARCH', title: 'Fourth & Hope', hook: 'Redesigned a nonprofit\u2019s site so giving and volunteering take one click, not five.', role: 'UX/UI Designer & Researcher, 7-person team', timeline: 'Sep 2024 – Mar 2025', overview: 'Redesigned the website and mobile experience for Fourth & Hope, a Sacramento nonprofit, restructuring Home, Programs, Events, Get Involved, and Donate around clearer calls-to-action for both desktop and mobile.', bullets: ['Cut homepage navigation down to fewer, clearer items built around mission and programs', 'Designed a full parallel mobile-view system alongside the desktop redesign', 'Added a donation progress bar, program certifications, and "impact by the numbers" to build donor trust', 'Simplified Get Involved and Contact flows to make volunteering and giving easier to start'], image: U + 'fh-01.jpg', screenImage: U + 'fh-home-screen.jpg', visual: 'mockup', mockupType: 'computer', gallery: [
         {src:U+'fh-01.jpg',label:'Fourth & Hope \u00d7 #include \u2014 website design'},
         {src:U+'fh-02.jpg',label:'About the client \u2014 services'},
@@ -552,7 +555,7 @@ class Component extends DCLogic {
           { title: 'Café Promotion', views: 'Brand awareness', subStat: 'Digital push', link: 'https://www.instagram.com/reel/DWy2Md6SLeF/', cover: 'tmg-cafe-promo.jpg' },
           { title: 'Love & Lattes Event', views: 'Themed event', subStat: 'Turnout campaign', link: 'https://www.instagram.com/reel/DXwqP9qKF-g/', cover: 'tmg-love-lattes.jpg' },
         ] },
-      { name: 'Worship on the Lawn', handle: 'DCF Outreach', role: 'Founder, Event Promotion', desc: 'Student-led public worship initiative making faith more accessible, hosted with 5 campus fellowships.', cover: 'img-1777.jpg', impact: [{ num: '100+', label: 'launch attendees' }, { num: '60+', label: 'monthly, ongoing' }],
+      { name: 'Worship on the Lawn', handle: 'DCF Outreach', role: 'Founder, Event Promotion', desc: 'Student-led public worship initiative making faith more accessible, hosted with 5 campus fellowships.', cover: 'web/img-1777-photo.jpg', impact: [{ num: '100+', label: 'launch attendees' }, { num: '60+', label: 'monthly, ongoing' }],
         videos: [
           { title: 'Worship Preview', views: 'Launch teaser', subStat: 'Campaign video', link: 'https://www.instagram.com/reel/DVKOFytAVWT/', cover: 'wotl-launch-teaser.jpg' },
           { title: 'Event Promotion', views: 'Awareness push', subStat: 'Campaign video', link: 'https://www.instagram.com/reel/DWxMYSJjzRQ/', cover: 'wotl-awareness-push.jpg' },
@@ -615,7 +618,7 @@ class Component extends DCLogic {
         { src: 'img-0305-vsco.jpg', style: 'aspect-ratio:4/5;', caption: 'Shinjuku, Japan', desc: 'Tokyo, first night there. Every sign was a different typeface and I couldn\u2019t stop looking up.' },
         { src: IMG + 'ffe8ad85-0f0a-406e-9cc5-e58e980747fe/6055F301-530A-47D1-9634-2182C069F6C1.jpg', style: 'aspect-ratio:4/5;', caption: 'UC Davis Arboretum', desc: 'Where I go when a paper isn\u2019t happening. I\u2019ve shot this path more times than I can count.' },
         { src: IMG + 'f64d2992-6c6c-4867-afa8-831be4e22d4d/9ED52C42-62E0-455E-B886-CE870D370746.jpg', style: 'aspect-ratio:4/5;', caption: 'North Star, Tahoe', desc: 'Ski weekend with friends. The best photos from trips are never the ones on the mountain.' },
-        { src: '9e098e6a-f8d7-43c1-aafa-ad68aad07f66.jpg', style: 'aspect-ratio:4/5;', caption: 'Las Vegas, Nevada', desc: 'Cirque show in Vegas. Handheld, way too dark, and still one of my favorites.' },
+        { src: 'web/9e098e6a-f8d7-43c1-aafa-ad68aad07f66-photo.jpg', style: 'aspect-ratio:4/5;', caption: 'Las Vegas, Nevada', desc: 'Cirque show in Vegas. Handheld, way too dark, and still one of my favorites.' },
       ] },
     ];
     let photoIdx = 0;
